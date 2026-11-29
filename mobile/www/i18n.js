@@ -53,7 +53,7 @@
   function giro(r) {
     if (!r) return;
     if (r.nodeType === 3) { if (!r.parentNode || !SALTA.has(r.parentNode.nodeName)) testo(r); return; }
-    if (r.nodeType !== 1 || SALTA.has(r.nodeName) || (r.closest && r.closest('[translate="no"],.maplibregl-canvas-container'))) return;
+    if (r.nodeType !== 1 || SALTA.has(r.nodeName) || (r.closest && r.closest('[translate="no"]:not(html),.maplibregl-canvas-container'))) return;
     attributi(r);
     const w = document.createTreeWalker(r, NodeFilter.SHOW_ELEMENT | NodeFilter.SHOW_TEXT, { acceptNode: (n) => n.nodeType === 1 ? (SALTA.has(n.nodeName) || n.getAttribute('translate') === 'no' ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT) : NodeFilter.FILTER_ACCEPT });
     let n; while ((n = w.nextNode())) { if (n.nodeType === 3) testo(n); else attributi(n); }
