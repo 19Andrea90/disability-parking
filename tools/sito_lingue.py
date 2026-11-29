@@ -75,7 +75,8 @@ T = [
  ("'Posti in mappa per regione · aggiornato il ' + g.toLocaleDateString('it-IT'", "'Spaces on the map by region · updated ' + g.toLocaleDateString('en-GB'", "'Parkplätze auf der Karte nach Region · aktualisiert am ' + g.toLocaleDateString('de-DE'"),
 ]
 # percorsi relativi: la pagina tradotta sta in sito/<lingua>/
-PERCORSI = [('href="icona.png"', 'href="../icona.png"'), ('src="icona.png"', 'src="../icona.png"'), ('url(atkinson-', 'url(../atkinson-')]
+PERCORSI = [('https://19andrea90.github.io/disability-parking/sito/icona.png', 'https://sostabile.it/icona.png'),  # pubblica.py non accetta indirizzi github.io nelle pagine del dominio
+            ('href="icona.png"', 'href="../icona.png"'), ('src="icona.png"', 'src="../icona.png"'), ('url(atkinson-', 'url(../atkinson-')]
 
 src = open(SRC, encoding='utf-8').read()
 manca = [r[0] for r in T if r[0] not in src]
