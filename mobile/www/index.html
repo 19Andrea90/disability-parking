@@ -48,6 +48,13 @@
     <symbol id="i-farmacia" viewBox="0 0 24 24"><path d="M9 3h6v6h6v6h-6v6H9v-6H3V9h6z"/></symbol>
     <symbol id="i-carrello" viewBox="0 0 24 24"><path d="M3 4h3l2.5 11h9L20 7H7"/><circle cx="10" cy="19" r="1.5"/><circle cx="17" cy="19" r="1.5"/></symbol>
     <symbol id="i-scuola" viewBox="0 0 24 24"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11.5V16c0 1.5 3 3 6 3s6-1.5 6-3v-4.5"/></symbol>
+    <symbol id="i-scarica" viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></symbol>
+    <symbol id="i-nonet" viewBox="0 0 24 24"><path d="M2 8.5a15 15 0 0 1 20 0M5 12a10 10 0 0 1 14 0M8.5 15.5a5 5 0 0 1 7 0M3 3l18 18"/></symbol>
+    <symbol id="i-cestino" viewBox="0 0 24 24"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></symbol>
+    <symbol id="i-aggiorna" viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-2.3 5.7M20 4v7h-7"/></symbol>
+    <symbol id="i-stella" viewBox="0 0 24 24"><path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.5 6.7 19.4l1.2-6L3.4 9.3l6-.7z"/></symbol>
+    <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></symbol>
+    <symbol id="i-mappa" viewBox="0 0 24 24"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2z"/><path d="M9 4v14M15 6v14"/></symbol>
   </defs>
 </svg>
 
@@ -127,6 +134,7 @@
     <button data-k="casa"><svg class="ic"><use href="#i-casa"/></svg><span>Casa</span></button>
     <button data-k="lavoro"><svg class="ic"><use href="#i-lavoro"/></svg><span>Lavoro</span></button>
     <button data-k="salvati"><svg class="ic"><use href="#i-save"/></svg><span>Salvati</span></button>
+    <button data-k="nuovo" aria-label="Aggiungi un posto ai preferiti"><svg class="ic"><use href="#i-plus"/></svg><span>Aggiungi</span></button>
   </div>
   <div id="s-body"></div>
 </div>
@@ -167,10 +175,10 @@
   <section class="sheet tall" aria-label="Scheda del posto">
     <div class="handle"></div>
     <div class="scroll">
-      <h1 id="c-title"></h1>
+      <h1 id="c-title" translate="no"></h1>
       <div id="c-sub" class="muted"></div>
       <div id="c-badges" class="badges"></div>
-      <p id="c-note" class="muted" hidden></p>
+      <p id="c-note" class="muted" translate="no" hidden></p>
       <button id="c-ind" class="lnk" hidden><svg class="ic" aria-hidden="true"><use href="#i-pin"/></svg><span>Cos'è la posizione indicativa?</span></button>
       <button id="c-regole" class="lnk"><svg class="ic"><use href="#i-shield"/></svg><span>Con il contrassegno le strisce blu sono gratis · regole della sosta</span></button>
       <button id="c-nav" class="primary"><svg class="ic"><use href="#i-nav"/></svg><span>Portami lì</span></button>
@@ -323,6 +331,39 @@
   </div>
 </div>
 
+<!-- I tuoi contributi: punti e traguardi (supabase/26_contributi.sql) -->
+<div id="contrib" class="page" hidden aria-labelledby="co-tit">
+  <div class="p-top"><button id="co-back" aria-label="Torna ai tuoi posti"><svg class="ic"><use href="#i-back"/></svg></button><h1 id="co-tit" tabindex="-1">I tuoi contributi</h1></div>
+  <div id="co-body"></div>
+</div>
+
+<!-- Usa senza rete: zone scaricate sul telefono -->
+<div id="zone" class="page" hidden aria-labelledby="z-tit">
+  <div class="p-top"><button id="z-back" aria-label="Torna ai tuoi posti"><svg class="ic"><use href="#i-back"/></svg></button><h1 id="z-tit" tabindex="-1">Usa senza rete</h1></div>
+  <div id="z-body"></div>
+</div>
+
+<!-- Chiedi a SostAbile: assistente guidato (le risposte vengono solo dai dati della mappa) -->
+<div id="assist" class="page" hidden aria-labelledby="as-tit">
+  <div class="p-top"><button id="as-back" aria-label="Torna alla mappa"><svg class="ic"><use href="#i-back"/></svg></button><h1 id="as-tit" tabindex="-1">Chiedi a SostAbile</h1></div>
+  <div id="as-log" class="as-log" role="log" aria-live="polite"></div>
+</div>
+
+<!-- Nuovo posto tra i preferiti (o modifica): nome e icona, poi l'indirizzo dalla ricerca -->
+<div id="velo-luogo" class="velo" hidden>
+  <div class="dlg" role="dialog" aria-modal="true" aria-labelledby="vl-h">
+    <h2 id="vl-h" tabindex="-1">Nuovo posto</h2>
+    <label for="vl-nome" class="lab">Nome</label>
+    <input id="vl-nome" type="text" maxlength="30" autocomplete="off" placeholder="Per esempio: Fisioterapia">
+    <div class="lab" id="vl-ic-l">Icona</div>
+    <div id="vl-ic" class="vl-ic" role="radiogroup" aria-labelledby="vl-ic-l"></div>
+    <div id="vl-msg" class="msg small" role="status"></div>
+    <button class="bp" id="vl-ind">Scegli l'indirizzo</button>
+    <button class="bl" id="vl-salva" hidden>Salva solo nome e icona</button>
+    <button class="bl" id="vl-no">Annulla</button>
+  </div>
+</div>
+
 <!-- Regole della sosta -->
 <div id="regole" class="page" hidden>
   <div class="p-top"><button id="r-back" aria-label="Torna indietro"><svg class="ic"><use href="#i-back"/></svg></button><h1>Regole della sosta</h1></div>
@@ -448,6 +489,8 @@
   </div>
 </div>
 
+<script src="dizionario.js"></script>
+<script src="i18n.js"></script>
 <script src="vendor/maplibre-gl.js"></script>
 <script src="chiavi.js"></script>
 <script src="app.js"></script>

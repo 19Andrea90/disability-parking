@@ -11,7 +11,7 @@ import hashlib, os, re, stat, sys
 
 R = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 W = os.path.join(R, 'mobile', 'www')
-FILES = ['vendor/maplibre-gl.css', 'app.css', 'vendor/maplibre-gl.js', 'chiavi.js', 'app.js']
+FILES = ['vendor/maplibre-gl.css', 'app.css', 'dizionario.js', 'i18n.js', 'vendor/maplibre-gl.js', 'chiavi.js', 'app.js']
 
 if '--aggancio' in sys.argv:
     p = os.path.join(R, '.git', 'hooks', 'pre-commit')

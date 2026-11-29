@@ -26,6 +26,9 @@
     SITO: sitoBase(location.hostname, SITO_NATIVO()), // indirizzo base del sito vetrina (con / finale): vedi sitoBase() qui sopra
   };
   const $ = (s) => document.querySelector(s);
+  const LINGUA = (window.DP_I18N && window.DP_I18N.lingua) || 'it', LOCALE = (window.DP_I18N && window.DP_I18N.locale) || 'it-IT';
+  const T = (t) => (window.DP_I18N ? window.DP_I18N.T(t) : t);
+  const linguaScelta = () => (window.DP_I18N && window.DP_I18N.scelta) || ''; // testi fuori dalla pagina (notifiche, condivisione): quelli a schermo li traduce i18n.js
   const ls = {
     get(k, d) { try { const v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
     set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* spazio pieno o navigazione privata */ } },
@@ -145,7 +148,7 @@
 
   // ---------- utilità ----------
   function dist(a, b, c, d) { const R = 6371000, p = Math.PI / 180, x = (d - b) * p * Math.cos((a + c) * p / 2), y = (c - a) * p; return Math.sqrt(x * x + y * y) * R; }
-  function fmtDist(m) { return m < 1000 ? Math.max(10, Math.round(m / 10) * 10) + ' m' : (m / 1000).toFixed(1).replace('.', ',') + ' km'; }
+  function fmtDist(m) { return m < 1000 ? Math.max(10, Math.round(m / 10) * 10) + ' m' : (m / 1000).toFixed(1).replace('.', LINGUA === 'en' ? '.' : ',') + ' km'; }
   function fmtWalk(m) { return m > 2500 ? '' : Math.max(1, Math.round(m / 80)) + ' min a piedi'; }
   function quando(iso) { const g = Math.floor((Date.now() - new Date(iso).getTime()) / 864e5); return g <= 0 ? 'oggi' : g === 1 ? 'ieri' : g < 60 ? g + ' giorni fa' : Math.round(g / 30) + ' mesi fa'; }
   const nomeVero = (s) => s.nome && !/^Parcheggio con posti riservati$/i.test(s.nome) ? s.nome : '';
@@ -184,9 +187,9 @@
   // e sparisce da solo al ritorno della rete. Sta sopra al pannello in basso (la sua altezza cambia: vedi posizionaOffline).
   const offline = $('#offline'); let reteKO = false;
   const TESTO_OFFLINE = 'Sei offline: vedi solo i posti già caricati';
-  function aggiornaOffline() {
-    const si = !navigator.onLine || reteKO; if (offline.hidden === !si) return;
-    offline.hidden = !si; if (si) { offline.textContent = TESTO_OFFLINE; posizionaOffline(); $('#fg-live').textContent = TESTO_OFFLINE; } else { offline.textContent = ''; $('#fg-live').textContent = 'Sei di nuovo online'; }
+  function aggiornaOffline(testo) { // testo: true = cambiato solo il testo (zone scaricate in uso)
+    const si = !navigator.onLine || reteKO; if (offline.hidden === !si) { if (si && testo && offline.textContent !== testoOffline()) { offline.textContent = testoOffline(); posizionaOffline(); } return; }
+    offline.hidden = !si; if (si) { offline.textContent = testoOffline(); posizionaOffline(); $('#fg-live').textContent = testoOffline(); } else { zoneUsate = null; offline.textContent = ''; $('#fg-live').textContent = 'Sei di nuovo online'; }
   }
   function segnalaRete(ko) { if (reteKO !== ko) { reteKO = ko; aggiornaOffline(); } }
   function posizionaOffline() {
@@ -276,7 +279,10 @@
       if (stalli.size > 30000) stalli.clear();
       for (const x of rows) { const v = stalli.get(x.id); if (v && v._via) x._via = v._via; stalli.set(x.id, x); }
       disegna(); return rows;
-    } catch (err) { erroreDati(err); return []; }
+    } catch (err) {
+      if (err.name !== 'AbortError' && (err instanceof TypeError || !navigator.onLine) && daZone(s, w, n, e)) { disegna(); return attorno((s + n) / 2, (w + e) / 2).map((x) => x.s); } // senza rete: gli stalli delle zone scaricate
+      erroreDati(err); return [];
+    }
   }
   // Tre modi, secondo la vista: 'lontano' (sotto MIN_ZOOM_DATI: totali statici), 'conteggi' (mappa larga: cerchi con i numeri,
   // nessun singolo posto) e 'posti' (vista stretta: i singoli posti, come prima).
@@ -364,7 +370,7 @@
     } catch (e) {}
   }
   const LIVELLI = [['regioni', 7.2, 8.4], ['province', 9.6, 10.6], ['comuni', CFG.MIN_ZOOM_DATI, 14.2]]; // nome, fino a che zoom, zoom dopo il tocco (14,2: la vista è abbastanza stretta per i singoli posti)
-  const num = (n) => String(Math.round(n)).replace(/\B(?=(\d{3})+$)/g, '.');
+  const num = (n) => String(Math.round(n)).replace(/\B(?=(\d{3})+$)/g, LINGUA === 'en' ? ',' : '.');
   function fondoZona(P) { // fondo blu arrotondato che si allarga attorno al testo
     const c = document.createElement('canvas'); c.width = c.height = 64; const x = c.getContext('2d');
     x.beginPath(); x.roundRect(3, 3, 58, 58, 22); x.fillStyle = P.zonaFondo; x.fill(); x.lineWidth = 4; x.strokeStyle = P.zonaBordo; x.stroke();
@@ -480,7 +486,7 @@
     return { src, lay, testi };
   }
   async function caricaStiliEsri() { // un solo stile: «arcgis/imagery» contiene già le immagini e i nomi (chiesti in italiano). Caricare anche «imagery/labels» raddoppiava nomi e livelli e appesantiva lo zoom sul telefono
-    const r = await fetch(ESRI_STILI + 'arcgis/imagery?language=it&token=' + encodeURIComponent(chiaveEsri));
+    const r = await fetch(ESRI_STILI + 'arcgis/imagery?language=' + LINGUA + '&token=' + encodeURIComponent(chiaveEsri));
     if (!r.ok) { const e = new Error('esri'); e.status = r.status; throw e; }
     const A = adattaEsri(await r.json(), 'esri-i-');
     const primo = Object.keys(A.src)[0]; if (!primo || !A.lay.length) throw new Error('esri: stile vuoto');
@@ -769,8 +775,8 @@
   // tasto Indietro del telefono: chiude la scheda; sulla mappa mette l'app in secondo piano
   (function () {
     const cap = window.Capacitor, App = cap && cap.isNativePlatform && cap.isNativePlatform() && cap.Plugins && cap.Plugins.App;
-    if (App) App.addListener('backButton', () => { if (!$('#aggiorna').hidden || !$('#welcome').hidden) App.exitApp(); else if (!$('#velo-ind').hidden) chiudiAvvisoInd(); else if (!$('#velo-n').hidden) $('#vn-no').click(); else if (!$('#velo-nav').hidden) $('#vnv-no').click(); else if (probAperto()) probChiudi(); else if (fgStato) fgChiudi(); else if (!$('#nuova').hidden) $('#nuova').hidden = true; else if (!$('#elimina').hidden) $('#elimina').hidden = true; else if (!$('#fonti').hidden) $('#fonti').hidden = true; else if (!$('#segn').hidden) $('#segn').hidden = true; else if (!$('#sugg').hidden) $('#sugg').hidden = true; else if (!$('#regole').hidden) $('#regole').hidden = true; else if (!$('#voto').hidden) $('#voto').hidden = true; else if (!$('#profilo').hidden) $('#profilo').hidden = true; else if (!$('#search').hidden) { if (catAperta) inizio(); else chiudiRicerca(); } else if (!$('#account').hidden) chiudiAccount(); else if (!$('#menu').hidden) $('#menu').hidden = true; else if (selId) chiudiScheda(true); else if (aggiungo) chiudiAggiungi(); else if (dest) chiudiDest(); else if (App.minimizeApp) App.minimizeApp(); else App.exitApp(); });
-    else window.addEventListener('keydown', (e) => { if (e.key === 'Escape') { if (!$('#velo-ind').hidden) chiudiAvvisoInd(); else if (probAperto()) probChiudi(); else if (fgStato) fgChiudi(); else chiudiScheda(true); } });
+    if (App) App.addListener('backButton', () => { if (!$('#aggiorna').hidden || !$('#welcome').hidden) App.exitApp(); else if (!$('#velo-ind').hidden) chiudiAvvisoInd(); else if (!$('#velo-luogo').hidden) $('#velo-luogo').hidden = true; else if (!$('#regole').hidden) $('#regole').hidden = true; else if (!$('#contrib').hidden) $('#contrib').hidden = true; else if (!$('#zone').hidden) $('#zone').hidden = true; else if (!$('#assist').hidden) $('#assist').hidden = true; else if (!$('#velo-n').hidden) $('#vn-no').click(); else if (!$('#velo-nav').hidden) $('#vnv-no').click(); else if (probAperto()) probChiudi(); else if (fgStato) fgChiudi(); else if (!$('#nuova').hidden) $('#nuova').hidden = true; else if (!$('#elimina').hidden) $('#elimina').hidden = true; else if (!$('#fonti').hidden) $('#fonti').hidden = true; else if (!$('#segn').hidden) $('#segn').hidden = true; else if (!$('#sugg').hidden) $('#sugg').hidden = true; else if (!$('#regole').hidden) $('#regole').hidden = true; else if (!$('#voto').hidden) $('#voto').hidden = true; else if (!$('#profilo').hidden) $('#profilo').hidden = true; else if (!$('#search').hidden) { if (catAperta) inizio(); else chiudiRicerca(); } else if (!$('#account').hidden) chiudiAccount(); else if (!$('#menu').hidden) $('#menu').hidden = true; else if (selId) chiudiScheda(true); else if (aggiungo) chiudiAggiungi(); else if (dest) chiudiDest(); else if (App.minimizeApp) App.minimizeApp(); else App.exitApp(); });
+    else window.addEventListener('keydown', (e) => { if (e.key === 'Escape') { if (!$('#velo-luogo').hidden) $('#velo-luogo').hidden = true; else if (!$('#velo-ind').hidden) chiudiAvvisoInd(); else if (probAperto()) probChiudi(); else if (fgStato) fgChiudi(); else chiudiScheda(true); } });
   })();
   $('#c-close').onclick = () => chiudiScheda(false);
   $('#c-nav').onclick = () => naviga(stalli.get(selId));
@@ -783,11 +789,11 @@
   };
   $('#c-share').onclick = async () => {
     const s = stalli.get(selId); if (!s) return;
-    const url = `https://www.google.com/maps/search/?api=1&query=${s.lat},${s.lon}`, text = `Posto riservato ai disabili: ${titolo(s)}${s.comune ? ', ' + s.comune : ''}`;
+    const url = `https://www.google.com/maps/search/?api=1&query=${s.lat},${s.lon}`, text = T(`Posto riservato ai disabili: ${titolo(s)}${s.comune ? ', ' + s.comune : ''}`);
     const cap = window.Capacitor, Sh = cap && cap.isNativePlatform && cap.isNativePlatform() && cap.Plugins && cap.Plugins.Share;
     traccia('condividi', { comune: s.comune || null });
     try {
-      if (Sh) await Sh.share({ title: 'SostAbile', text, url, dialogTitle: 'Condividi il posto' });
+      if (Sh) await Sh.share({ title: 'SostAbile', text, url, dialogTitle: T('Condividi il posto') });
       else if (navigator.share) await navigator.share({ title: 'SostAbile', text, url });
       else { await navigator.clipboard.writeText(text + ' ' + url); toast('Link copiato'); }
     } catch (e) { /* condivisione annullata */ }
@@ -898,7 +904,8 @@
     dest = d; inCorso = -1; chiudiRicerca(); ricorda(d); $('#d-name').textContent = d.t; seguo = false; mostra();
     $('#a-count').textContent = 'Cerco i posti…'; $('#a-sub').textContent = ''; $('#a-list').innerHTML = ''; $('#a-nav').hidden = true; $('#a-hint').textContent = '';
     map.jumpTo({ center: [d.lon, d.lat], zoom: 16 });
-    await carica(d.lat - 0.012, d.lon - 0.017, d.lat + 0.012, d.lon + 0.017, false); arrivo(true);
+    const righe = await carica(d.lat - 0.012, d.lon - 0.017, d.lat + 0.012, d.lon + 0.017, false); arrivo(true);
+    if (dest === d && zoneAuto() && navigator.onLine && !reteKO && righe.length && !righe.some((x) => x._zona)) salvaZona({ s: d.lat - 0.012, w: d.lon - 0.017, n: d.lat + 0.012, e: d.lon + 0.017 }, righe, { auto: true, nome: 'Destinazione: ' + d.t }); // resta sul telefono per quando manca la rete
     if (dest === d) { // per il cruscotto: le destinazioni senza posti attorno dicono dove mancano dati
       const n = attorno(d.lat, d.lon).filter((x) => x.d <= raggio).length, vic = attorno(d.lat, d.lon)[0];
       traccia('destinazione', { comune: d.comune || (vic && vic.s.comune) || (String(d.sub || '').split(',').map((t) => t.trim()).filter(Boolean).slice(-1)[0]) || null, dettaglio: n ? 'con_posti' : 'senza_posti',
@@ -927,7 +934,7 @@
     $('#a-nav span').textContent = inCorso < 0 ? `Portami al numero ${primo + 1}` : prox < 0 ? 'Riapri il navigatore' : curOcc ? `Portami al numero ${prox + 1}` : `Occupato? Portami al numero ${prox + 1}`;
     $('#a-hint').textContent = inCorso < 0 && lista.length > 1 && prossimoElenco(primo) >= 0 ? `Se è occupato, con un tocco passi al numero ${prossimoElenco(primo) + 1}.` : '';
     numMk.forEach((m) => m.remove()); numMk = []; if (destMk) destMk.remove();
-    const de = document.createElement('div'); de.className = 'mdest'; de.innerHTML = icon(dest.k === 'casa' ? 'casa' : dest.k === 'lavoro' ? 'lavoro' : 'flag'); destMk = new maplibregl.Marker({ element: de }).setLngLat([dest.lon, dest.lat]).addTo(map);
+    const de = document.createElement('div'); de.className = 'mdest'; de.innerHTML = icon(dest.k ? icLuogo(dest.k) : 'flag'); destMk = new maplibregl.Marker({ element: de }).setLngLat([dest.lon, dest.lat]).addTo(map);
     lista.forEach((x, i) => { const el = document.createElement('div'); const occ = occupati.has(x.s.id); el.className = 'mnum' + (i === att ? ' on' : '') + (occ ? ' occ' : ''); if (occ) { el.innerHTML = icon('x'); el.setAttribute('aria-label', 'Posto occupato'); } else el.textContent = i + 1; el.onclick = (e) => { e.stopPropagation(); apriScheda(x.s.id); }; numMk.push(new maplibregl.Marker({ element: el }).setLngLat([x.s.lon, x.s.lat]).addTo(map)); });
     if (inquadra) {
       const b = new maplibregl.LngLatBounds([dest.lon, dest.lat], [dest.lon, dest.lat]); lista.slice(0, 5).forEach((x) => b.extend([x.s.lon, x.s.lat]));
@@ -979,17 +986,53 @@
   let sCtl, sT, scelgo = null; // scelgo: 'casa' o 'lavoro' mentre si imposta la scorciatoia
   let catAperta = null;        // categoria di luogo aperta nella ricerca (es. 'ospedali'), altrimenti null
   const luoghi = () => ls.get('dp.luoghi', {});
+  // Preferiti oltre a Casa e Lavoro: dp.luoghi.altri = [{id, n, ic, t, sub, lat, lon}] (nome, icona, indirizzo). Viaggiano con l'account
+  // insieme a Casa e Lavoro (pacchetto → luoghi). Chiave nei pulsanti e in dest.k: 'p:' + id. Al massimo 30.
+  const ICONE_LUOGO = ['pin', 'ospedale', 'cuore', 'carrello', 'farmacia', 'scuola', 'ufficio', 'treno', 'casa', 'lavoro'];
+  const altriLuoghi = () => { const a = luoghi().altri; return Array.isArray(a) ? a.filter((x) => x && x.id) : []; };
+  const luogoDi = (k) => k === 'casa' || k === 'lavoro' ? (luoghi()[k] || null) : /^p:/.test(k || '') ? (altriLuoghi().find((x) => x.id === k.slice(2)) || null) : null;
+  const nomeLuogo = (k) => k === 'casa' ? 'Casa' : k === 'lavoro' ? 'Lavoro' : ((luogoDi(k) || {}).n || '');
+  const icLuogo = (k) => k === 'casa' ? 'casa' : k === 'lavoro' ? 'lavoro' : (ICONE_LUOGO.includes((luogoDi(k) || {}).ic) ? luogoDi(k).ic : 'pin');
+  function salvaAltri(a) { const l = luoghi(); l.altri = a.slice(0, 30); ls.set('dp.luoghi', l); toccato(); }
+  let luogoNuovo = null; // {id, n, ic}: posto che aspetta l'indirizzo dalla ricerca (nuovo o «Cambia indirizzo»)
+  function chipsRicerca() { // Casa, Lavoro, i preferiti, Salvati, Aggiungi
+    const b = (k, ic, t, extra) => `<button data-k="${esc(k)}"${extra || ''}>${icon(ic)}<span>${esc(t)}</span></button>`;
+    document.querySelector('.s-chips').innerHTML = b('casa', 'casa', 'Casa') + b('lavoro', 'lavoro', 'Lavoro') + altriLuoghi().map((x) => b('p:' + x.id, icLuogo('p:' + x.id), x.n)).join('') +
+      b('salvati', 'save', 'Salvati') + (altriLuoghi().length < 30 ? b('nuovo', 'plus', 'Aggiungi', ' aria-label="Aggiungi un posto ai preferiti"') : '');
+  }
+  function apriLuogoDlg(id) { // nuovo (id null) o modifica di un preferito
+    const x = id ? altriLuoghi().find((y) => y.id === id) : null, v = $('#velo-luogo');
+    v.dataset.id = x ? x.id : ''; $('#vl-h').textContent = x ? 'Modifica posto' : 'Nuovo posto'; $('#vl-nome').value = x ? x.n : ''; $('#vl-msg').textContent = '';
+    $('#vl-ind').textContent = x ? 'Cambia indirizzo' : 'Scegli l\'indirizzo'; $('#vl-salva').hidden = !x;
+    const sc = x ? x.ic : 'pin', NOMI = { pin: 'Luogo', ospedale: 'Salute', cuore: 'Persona cara', carrello: 'Spesa', farmacia: 'Farmacia', scuola: 'Scuola', ufficio: 'Ufficio', treno: 'Stazione', casa: 'Casa', lavoro: 'Lavoro' };
+    $('#vl-ic').innerHTML = ICONE_LUOGO.map((k) => `<button role="radio" aria-checked="${k === sc}" data-ic="${k}" aria-label="${NOMI[k]}">${icon(k)}</button>`).join('');
+    v.hidden = false; $('#vl-h').focus({ preventScroll: true });
+  }
+  function luogoDlgDati() {
+    const n = $('#vl-nome').value.trim().slice(0, 30), b = document.querySelector('#vl-ic [aria-checked="true"]');
+    if (!n) { $('#vl-msg').textContent = 'Scrivi un nome, per esempio «Fisioterapia».'; $('#vl-nome').focus(); return null; }
+    return { id: $('#velo-luogo').dataset.id || uuid().slice(0, 8), n, ic: b ? b.dataset.ic : 'pin' };
+  }
+  $('#vl-ic').addEventListener('click', (e) => { const b = e.target.closest('[data-ic]'); if (!b) return; document.querySelectorAll('#vl-ic button').forEach((x) => x.setAttribute('aria-checked', String(x === b))); });
+  $('#vl-no').onclick = () => { $('#velo-luogo').hidden = true; };
+  $('#velo-luogo').addEventListener('click', (e) => { if (e.target.id === 'velo-luogo') $('#velo-luogo').hidden = true; });
+  $('#vl-salva').onclick = () => { // solo nome e icona: l'indirizzo resta
+    const d = luogoDlgDati(); if (!d) return; salvaAltri(altriLuoghi().map((x) => x.id === d.id ? Object.assign({}, x, { n: d.n, ic: d.ic }) : x));
+    $('#velo-luogo').hidden = true; chipsRicerca(); if (!$('#menu').hidden) menu(); toast(`${d.n}: salvato`);
+  };
+  $('#vl-ind').onclick = () => { const d = luogoDlgDati(); if (!d) return; luogoNuovo = d; $('#velo-luogo').hidden = true; $('#menu').hidden = true; apriRicerca('', 'p:' + d.id); };
+  $('#vl-nome').addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); $('#vl-ind').click(); } });
   function ricorda(d) { const r = ls.get('dp.recenti', []).filter((x) => x.t !== d.t); r.unshift({ t: d.t, sub: d.sub || '', lat: d.lat, lon: d.lon, q: d.q || '' }); ls.set('dp.recenti', r.slice(0, 5)); }
   function apriRicerca(testo, imposta) {
-    $('#search').hidden = false; $('#s-q').value = testo || ''; $('#s-x').hidden = !testo; scelgo = imposta || null;
+    $('#search').hidden = false; $('#s-q').value = testo || ''; $('#s-x').hidden = !testo; scelgo = imposta || null; if (!scelgo || !/^p:/.test(scelgo)) luogoNuovo = null; chipsRicerca();
     if (testo) { chipStato(); cerca(testo); } else inizio();
     setTimeout(() => { $('#s-q').focus(); if (testo) $('#s-q').select(); }, 60);
   }
   function chiudiRicerca() { $('#search').hidden = true; $('#s-q').blur(); if (sCtl) sCtl.abort(); catAperta = null; }
-  function chipStato() { document.querySelectorAll('.s-chips button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.k === scelgo)); $('#s-q').placeholder = scelgo ? `Cerca l'indirizzo ${scelgo === 'casa' ? 'di casa' : 'del lavoro'}` : 'Via, luogo o città'; }
+  function chipStato() { document.querySelectorAll('.s-chips button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.k === scelgo)); $('#s-q').placeholder = scelgo ? (scelgo === 'casa' ? 'Cerca l\'indirizzo di casa' : scelgo === 'lavoro' ? 'Cerca l\'indirizzo del lavoro' : `Cerca l'indirizzo: ${(luogoNuovo && 'p:' + luogoNuovo.id === scelgo ? luogoNuovo.n : nomeLuogo(scelgo))}`) : 'Via, luogo o città'; }
   function inizio() {
     chipStato(); catAperta = null; const r = ls.get('dp.recenti', []);
-    $('#s-body').innerHTML = (scelgo ? `<div class="empty">Scrivi l'indirizzo e toccalo: lo ritrovi qui sopra con un tocco.</div>` : '') +
+    $('#s-body').innerHTML = (scelgo ? `<div class="empty">Scrivi l'indirizzo e toccalo: lo ritrovi qui sopra con un tocco.</div>` : (!$('#s-q').value.trim() ? `<button class="res assist" data-assist="1"><span class="mk">${icon('chat')}</span><span class="t"><b>Chiedi a SostAbile</b><span>Dimmi dove vai e di cosa hai bisogno: ti trovo lo stallo giusto</span></span>${icon('chev')}</button>` : '')) +
       (!scelgo && !$('#s-q').value.trim() ? htmlCategorie() : '') +
       (r.length ? '<div class="eyebrow">Cercati di recente</div>' + r.map((x, i) => `<button class="res rec" data-rec="${i}"><span class="mk">${icon('clock')}</span><span class="t"><b>${esc(x.t)}</b></span></button>`).join('') : (scelgo ? '' : '<div class="empty">Scrivi dove stai andando: ti mostro i posti riservati lì attorno.</div>'));
   }
@@ -1081,7 +1124,10 @@
   $('#s-back').onclick = () => { if (catAperta) { inizio(); $('#s-q').focus(); } else chiudiRicerca(); };
   function scegli(x) {
     const k = scelgo;
-    if (k) { const l = luoghi(); l[k] = { t: x.t, sub: x.sub || '', lat: x.lat, lon: x.lon }; ls.set('dp.luoghi', l); toccato(); toast(`${k === 'casa' ? 'Casa' : 'Lavoro'} impostato: ${x.t}`); scelgo = null; }
+    if (k && /^p:/.test(k)) { // preferito nuovo o con l'indirizzo cambiato
+      const d = luogoNuovo && 'p:' + luogoNuovo.id === k ? luogoNuovo : luogoDi(k); if (d) { const a = altriLuoghi(), v = { id: d.id, n: d.n, ic: d.ic, t: x.t, sub: x.sub || '', lat: x.lat, lon: x.lon }, i = a.findIndex((y) => y.id === d.id); if (i >= 0) a[i] = v; else a.push(v); salvaAltri(a); toast(`${d.n} salvato: ${x.t}`); }
+      luogoNuovo = null; scelgo = null;
+    } else if (k) { const l = luoghi(); l[k] = { t: x.t, sub: x.sub || '', lat: x.lat, lon: x.lon }; ls.set('dp.luoghi', l); toccato(); toast(`${k === 'casa' ? 'Casa' : 'Lavoro'} impostato: ${x.t}`); scelgo = null; }
     vaiA(k ? Object.assign({ k }, x) : x);
   }
   async function apriSalvato(id) {
@@ -1099,6 +1145,7 @@
     const ct = e.target.closest('[data-cat]'); if (ct) { apriCategoria(ct.dataset.cat); return; }
     const lg = e.target.closest('[data-luogo]'); if (lg) { sceltaLuogo(+lg.dataset.luogo); return; }
     if (e.target.closest('[data-cat-fine]')) { inizio(); $('#s-q').focus(); }
+    if (e.target.closest('[data-assist]')) { chiudiRicerca(); apriAssistente(); }
   });
   document.querySelector('.s-chips').addEventListener('click', (e) => {
     const b = e.target.closest('button'); if (!b) return; const k = b.dataset.k;
@@ -1107,8 +1154,9 @@
       $('#s-body').innerHTML = '<div class="eyebrow">I tuoi posti salvati</div>' + (v.length ? v.map((x) => `<button class="res" data-sal="${esc(x.id)}"><span class="mk">${icon('save')}</span><span class="t"><b>${esc(x.t || 'Posto riservato')}</b><span>${esc(x.c || '')}</span></span></button>`).join('') : vuoto('salv', 'Nessun posto salvato', 'Apri un posto sulla mappa e tocca «Salva»: lo ritrovi qui con un tocco.', null, true));
       return;
     }
-    const l = luoghi()[k];
-    if (l && scelgo !== k) { vaiA(Object.assign({ k }, l)); return; }
+    if (k === 'nuovo') { apriLuogoDlg(null); return; }
+    const l = luogoDi(k);
+    if (l && l.lat != null && scelgo !== k) { vaiA(Object.assign({}, l, { k })); return; }
     scelgo = scelgo === k ? null : k; $('#s-q').value = ''; $('#s-x').hidden = true; inizio(); $('#s-q').focus();
   });
 
@@ -1192,10 +1240,10 @@
 
   // --- il foglio in basso (uno solo, con più stati: come, qui, pb, salvata, auto) ---
   let fgStato = null, fgDati = {}, fgFuoco = null, pbMk = [], autoMk = null;
-  const oraDi = (t) => new Date(t).toLocaleTimeString('it-IT', { hour: '2-digit', minute: '2-digit' });
+  const oraDi = (t) => new Date(t).toLocaleTimeString(LOCALE, { hour: '2-digit', minute: '2-digit' });
   function quandoAuto(t) {
     const d = new Date(t), oggi = new Date(), ieri = new Date(Date.now() - 864e5), st = (x) => x.toDateString();
-    return (st(d) === st(oggi) ? 'oggi' : st(d) === st(ieri) ? 'ieri' : 'il ' + d.toLocaleDateString('it-IT', { day: 'numeric', month: 'long' })) + ' alle ' + oraDi(t);
+    return (st(d) === st(oggi) ? 'oggi' : st(d) === st(ieri) ? 'ieri' : 'il ' + d.toLocaleDateString(LOCALE, { day: 'numeric', month: 'long' })) + ' alle ' + oraDi(t);
   }
   function trascorso(ms) {
     const m = Math.floor(ms / 60000); if (m < 1) return 'proprio adesso'; if (m < 60) return (m === 1 ? '1 minuto' : m + ' minuti') + ' fa';
@@ -1404,8 +1452,8 @@
   async function preparaNotifiche() { // canali e azioni; si rifà a ogni uso, è leggero e idempotente
     const L = LN(); if (!L) return false;
     try {
-      await L.createChannel({ id: 'arrivo', name: 'Arrivo al posto', description: 'Ti avvisa quando sei vicino al posto riservato', importance: 4, visibility: 1, vibration: true });
-      await L.registerActionTypes({ types: [{ id: 'ARRIVO', actions: [{ id: 'parcheggiato', title: 'Ho parcheggiato' }, { id: 'occupato', title: 'Occupato' }] }] });
+      await L.createChannel({ id: 'arrivo', name: T('Arrivo al posto'), description: T('Ti avvisa quando sei vicino al posto riservato'), importance: 4, visibility: 1, vibration: true });
+      await L.registerActionTypes({ types: [{ id: 'ARRIVO', actions: [{ id: 'parcheggiato', title: T('Ho parcheggiato') }, { id: 'occupato', title: T('Occupato') }] }] });
       return true;
     } catch (e) { return false; }
   }
@@ -1426,7 +1474,7 @@
       if (!si) { ls.set('dp.notifNo', Date.now()); return; }
       await preparaNotifiche();
       const mio = { id: null, timer: setTimeout(fermaAscolto, ASCOLTO_MAX_MS), ora: p.ora }; ascolto = mio;
-      const id = await BG.addWatcher({ backgroundTitle: 'SostAbile', backgroundMessage: 'SostAbile ti avvisa all\'arrivo', requestPermissions: false, stale: false, distanceFilter: 15 }, (loc, err) => {
+      const id = await BG.addWatcher({ backgroundTitle: 'SostAbile', backgroundMessage: T('SostAbile ti avvisa all\'arrivo'), requestPermissions: false, stale: false, distanceFilter: 15 }, (loc, err) => {
         if (ascolto !== mio) return;
         if (err) { if (err.code === 'NOT_AUTHORIZED') fermaAscolto(); return; }
         const q = navPend(); if (!q || q.ora !== mio.ora || q.chiesto || Date.now() - q.ora > ASCOLTO_MAX_MS) { fermaAscolto(); return; }
@@ -1440,7 +1488,7 @@
     fermaAscolto();
     if (document.visibilityState === 'visible') { controllaRitorno(); return; }
     const L = LN(); if (!L) return;
-    try { await L.schedule({ notifications: [{ id: ID_ARRIVO, title: 'SostAbile', body: `Sei quasi arrivato in ${p.t}. Com'è andata?`, channelId: 'arrivo', actionTypeId: 'ARRIVO', extra: { ora: p.ora } }] }); } catch (e) { /* senza notifica restano i fogli */ }
+    try { await L.schedule({ notifications: [{ id: ID_ARRIVO, title: 'SostAbile', body: T(`Sei quasi arrivato in ${p.t}. Com'è andata?`), channelId: 'arrivo', actionTypeId: 'ARRIVO', extra: { ora: p.ora } }] }); } catch (e) { /* senza notifica restano i fogli */ }
   }
   function azioneNotifica(ev) {
     const n = ev && ev.notification; if (!n) return;
@@ -1853,10 +1901,11 @@
       : vuoto('salv', 'Nessun posto salvato', 'Apri un posto sulla mappa e tocca «Salva»: lo ritrovi qui con un tocco.', null, true);
     const np = navPref();
     $('#m-body').innerHTML = `${acc}
-      ${sez('h-posti', 'Dove vai spesso', `<div class="luoghi">${luogo('casa', 'Casa', 'casa')}${luogo('lavoro', 'Lavoro', 'lavoro')}</div>`)}
+      ${sez('h-posti', 'Dove vai spesso', `<div class="luoghi">${luogo('casa', 'Casa', 'casa')}${luogo('lavoro', 'Lavoro', 'lavoro')}${altriLuoghi().map((x) => `<div class="luogo"><button class="vai" data-a="vai" data-k="p:${esc(x.id)}"><span class="mk">${icon(icLuogo('p:' + x.id))}</span><span class="t"><b>${esc(x.n)}</b><span>${esc(x.t || '')}</span></span></button><div class="az"><button data-a="modifica" data-k="p:${esc(x.id)}" aria-label="Modifica ${esc(x.n)}">Modifica</button><button data-a="rimuovi" data-k="p:${esc(x.id)}" aria-label="Rimuovi ${esc(x.n)}">Rimuovi</button></div></div>`).join('')}</div>${altriLuoghi().length < 30 ? `<button class="rg aggl" data-a="nuovoluogo">${icon('plus')}<span class="t">Aggiungi un posto (medico, palestra, parenti…)</span></button>` : ''}`)}
       ${sez('h-salvati', 'Posti salvati' + (v.length ? ' · ' + v.length : ''), salv)}
-      ${sez('h-info', 'Aiuto e informazioni', `<div class="grp">${riga('regole', 'shield', 'Regole della sosta con il contrassegno')}${riga('sugg', 'idea', 'Suggerisci un miglioramento')}${riga('consiglia', 'share', 'Consiglia l\'app a un amico')}${riga('novita', 'bell', 'Novità dell\'app')}${CFG.DONA && !NATIVO() ? riga('dona', 'cuore', 'Sostieni SostAbile') : ''}${riga('fonti', 'flag', 'Fonti, condizioni e privacy')}</div>`)}
-      ${sez('h-imp', 'Impostazioni', `<div class="grp"><label class="vaip stat nav"><span class="t">Navigatore<span>Si apre con «Portami lì»</span></span><select id="m-nav"><option value="google"${np === 'google' ? ' selected' : ''}>Google Maps</option><option value="waze"${np === 'waze' ? ' selected' : ''}>Waze</option><option value="chiedi"${np === 'chiedi' ? ' selected' : ''}>Chiedi ogni volta</option></select></label><button class="vaip stat" data-a="stat" role="switch" aria-checked="${statAttive()}"><span class="t">Statistiche anonime<span>${statAttive() ? 'Attive: ci aiutano a capire cosa migliorare. Niente posizione né dati personali.' : 'Disattivate su questo telefono.'}</span></span><span class="tgl" aria-hidden="true"></span></button>${eInterno() ? '<button class="rg int" data-a="interno-off">Dispositivo interno · tocca per togliere</button>' : ''}</div>`)}
+      ${sez('h-aiuto', 'Il tuo aiuto', `<div class="grp">${riga('contrib', 'stella', 'I tuoi contributi e traguardi')}</div>`)}
+      ${sez('h-info', 'Aiuto e informazioni', `<div class="grp">${riga('assist', 'chat', 'Chiedi a SostAbile')}${riga('regole', 'shield', 'Regole della sosta con il contrassegno')}${riga('sugg', 'idea', 'Suggerisci un miglioramento')}${riga('consiglia', 'share', 'Consiglia l\'app a un amico')}${riga('novita', 'bell', 'Novità dell\'app')}${CFG.DONA && !NATIVO() ? riga('dona', 'cuore', 'Sostieni SostAbile') : ''}${riga('fonti', 'flag', 'Fonti, condizioni e privacy')}</div>`)}
+      ${sez('h-imp', 'Impostazioni', `<div class="grp">${riga('zone', 'scarica', 'Usa senza rete')}<label class="vaip stat nav"><span class="t">Navigatore<span>Si apre con «Portami lì»</span></span><select id="m-nav"><option value="google"${np === 'google' ? ' selected' : ''}>Google Maps</option><option value="waze"${np === 'waze' ? ' selected' : ''}>Waze</option><option value="chiedi"${np === 'chiedi' ? ' selected' : ''}>Chiedi ogni volta</option></select></label><label class="vaip stat nav"><span class="t">Lingua · Language · Sprache</span><select id="m-lingua"><option value=""${linguaScelta() ? '' : ' selected'}>Come il telefono</option>${[['it', 'Italiano'], ['en', 'English'], ['de', 'Deutsch']].map(([k, n]) => `<option value="${k}"${linguaScelta() === k ? ' selected' : ''} translate="no">${n}</option>`).join('')}</select></label><button class="vaip stat" data-a="stat" role="switch" aria-checked="${statAttive()}"><span class="t">Statistiche anonime<span>${statAttive() ? 'Attive: ci aiutano a capire cosa migliorare. Niente posizione né dati personali.' : 'Disattivate su questo telefono.'}</span></span><span class="tgl" aria-hidden="true"></span></button>${eInterno() ? '<button class="rg int" data-a="interno-off">Dispositivo interno · tocca per togliere</button>' : ''}</div>`)}
       <div class="vers" data-a="versione">Versione ${esc(window.DP_VERSIONE || '')}</div>`;
   }
   // ---------- il mio account (solo con l'accesso fatto): contrassegno, segnalazioni, password, esci, elimina ----------
@@ -1900,12 +1949,18 @@
     else if (a === 'accedi') { accessoAperto = true; menu(); const p = document.querySelector('#m-body .acc button'); if (p) p.focus({ preventScroll: true }); }
     else if (a === 'account') apriAccount();
     else if (a === 'tutti') { $('#menu').hidden = true; apriRicerca(''); const c = document.querySelector('.s-chips [data-k=salvati]'); if (c) c.click(); }
-    else if (a === 'vai') { $('#menu').hidden = true; vaiA(Object.assign({ k }, luoghi()[k])); }
+    else if (a === 'vai') { const l = luogoDi(k); if (!l) return; $('#menu').hidden = true; vaiA(Object.assign({}, l, { k })); }
+    else if (a === 'nuovoluogo') apriLuogoDlg(null);
+    else if (a === 'modifica') apriLuogoDlg(k.slice(2));
     else if (a === 'imposta') { $('#menu').hidden = true; apriRicerca('', k); }
+    else if (a === 'rimuovi' && /^p:/.test(k)) { const n = nomeLuogo(k); salvaAltri(altriLuoghi().filter((x) => x.id !== k.slice(2))); menu(); toast(`${n}: rimosso.`); }
     else if (a === 'rimuovi') { const l = luoghi(); delete l[k]; ls.set('dp.luoghi', l); toccato(); menu(); toast(`${k === 'casa' ? 'Casa rimossa' : 'Lavoro rimosso'}.`); }
     else if (a === 'salvato') { $('#menu').hidden = true; apriSalvato(b.dataset.id); }
     else if (a === 'via') { salvati.delete(b.dataset.id); ls.set('dp.salvati', [...salvati.values()]); toccato(); menu(); }
     else if (a === 'sugg') apriSuggerimento();
+    else if (a === 'contrib') apriContributi();
+    else if (a === 'zone') apriZone();
+    else if (a === 'assist') { $('#menu').hidden = true; apriAssistente(); }
     else if (a === 'regole') apriRegole(null);
     else if (a === 'consiglia') consiglia();
     else if (a === 'stat') { const on = !statAttive(); if (!on) traccia('stat_off', null, true); ls.set('dp.stat', on); menu(); toast(on ? 'Statistiche anonime attivate. Grazie!' : 'Statistiche anonime disattivate.'); }
@@ -1917,13 +1972,213 @@
     else if (a === 'google') accediGoogle();
     else if (a === 'dona' && CFG.DONA && !NATIVO()) apri(CFG.DONA);
     else if (a === 'novita') apri('https://sostabile.it/novita.html'); // pagina sempre sul dominio, anche dall'app Android
-    else if (a === 'fonti') { $('#fonti').hidden = false; const qa = NATIVO() ? '?app=1' : ''; $('#f-elenco').href = CFG.SITO + 'fonti.html' + qa; $('#f-cond').href = CFG.SITO + 'condizioni.html' + qa; $('#f-priv').href = CFG.SITO + 'privacy.html' + qa; $('#f-ver').textContent = 'SostAbile, versione di prova ' + (window.DP_VERSIONE || ''); }
+    else if (a === 'fonti') { $('#fonti').hidden = false; const qa = NATIVO() ? '?app=1' : ''; $('#f-elenco').href = CFG.SITO + 'fonti.html' + qa; $('#f-cond').href = CFG.SITO + 'condizioni.html' + qa; $('#f-priv').href = CFG.SITO + 'privacy.html' + qa; $('#f-ver').textContent = 'SostAbile, versione di prova ' + (window.DP_VERSIONE || ''); if (LINGUA !== 'it' && !$('#f-lingua')) $('#f-ver').insertAdjacentHTML('beforebegin', '<p id="f-lingua" class="small muted">Le condizioni d\'uso e l\'informativa privacy sono in italiano: è la versione che vale.</p>'); }
   });
   $('#m-body').addEventListener('change', (e) => {
+    if (e.target.id === 'm-lingua') { ls.set('dp.lingua', e.target.value || null); location.reload(); return; } // la lingua si applica ricaricando la pagina
     if (e.target.id !== 'm-nav') return; const v = e.target.value === 'waze' || e.target.value === 'chiedi' ? e.target.value : 'google';
     ls.set('dp.profilo', Object.assign(profilo(), { nav: v })); toccato(); toast(v === 'chiedi' ? 'Ti chiederò il navigatore a ogni «Portami lì».' : `Navigatore: ${v === 'waze' ? 'Waze' : 'Google Maps'}.`);
   });
   $('#f-back').onclick = () => { $('#fonti').hidden = true; };
+
+  // ---------- usa senza rete: zone scaricate sul telefono ----------
+  // Una zona = gli stalli di un riquadro di circa 5 x 5 km (una sola chiamata a stalli_zona, come quando si guarda la mappa), salvati in
+  // localStorage 'dp.zone' con i soli campi che servono alla scheda. Al massimo ZONE_MAX zone scelte a mano più una «Destinazione»
+  // aggiornata da sola a ogni destinazione (se l'opzione è attiva). Senza rete carica() usa queste copie al posto del server.
+  // Sul web si scaricano anche le tessere della mappa della zona (zoom 10-14, la sorgente vettoriale arriva fino a 14) nella cache
+  // 'dp-zone', che il service worker usa quando la rete manca. Sull'app Android resta la cache normale della WebView.
+  const ZONE_MAX = 5, CAMPI_ZONA = ['id', 'lat', 'lon', 'tipo', 'posti', 'nome', 'indirizzo', 'comune', 'note', 'coperto', 'stato', 'fonte', 'conferme_esiste', 'conferme_non_esiste', 'ultima_conferma'];
+  const zoneSalvate = () => { const z = ls.get('dp.zone', []); return Array.isArray(z) ? z.filter((x) => x && x.b && Array.isArray(x.rows)) : []; };
+  const zoneAuto = () => ls.get('dp.zoneAuto', true) !== false;
+  const snello = (r) => { const o = {}; for (const k of CAMPI_ZONA) if (r[k] != null) o[k] = r[k]; return o; };
+  const dataBreve = (t) => new Date(t).toLocaleDateString(LOCALE, { day: 'numeric', month: 'numeric' });
+  function scriviZone(z) { try { localStorage.setItem('dp.zone', JSON.stringify(z)); return true; } catch (e) { return false; } }
+  function nomeZona(rows, riserva) { const c = {}; rows.forEach((r) => { if (r.comune) c[r.comune] = (c[r.comune] || 0) + 1; }); const k = Object.keys(c).sort((a, b) => c[b] - c[a])[0]; return k || riserva; }
+  function salvaZona(b, rows, opz) {
+    const z = { id: opz.auto ? 'auto' : (opz.id || uuid().slice(0, 8)), auto: !!opz.auto, nome: opz.nome || nomeZona(rows, 'Zona del ' + dataBreve(Date.now())), b, ora: Date.now(), n: rows.length, rows: rows.map(snello) };
+    const altre = zoneSalvate().filter((x) => x.id !== z.id && (opz.auto || x.auto || Math.abs((x.b.s + x.b.n) / 2 - (b.s + b.n) / 2) > 0.01 || Math.abs((x.b.w + x.b.e) / 2 - (b.w + b.e) / 2) > 0.014)); // la stessa zona riscaricata prende il posto della vecchia
+    if (!scriviZone(z.auto ? [...altre, z] : [z, ...altre])) return null;
+    return z;
+  }
+  async function scaricaZona(lat, lon, opz) {
+    const HH = 0.0245, HW = 0.037, b = { s: lat - HH, w: lon - HW, n: lat + HH, e: lon + HW };
+    const rows = await rpc('stalli_zona', { p_s: b.s, p_w: b.w, p_n: b.n, p_e: b.e });
+    for (const x of rows) { const v = stalli.get(x.id); if (v && v._via) x._via = v._via; stalli.set(x.id, x); } disegna();
+    const z = salvaZona(b, rows, opz || {}); if (z) scaricaTessere(b); return z;
+  }
+  async function scaricaTessere(b) { // solo sul web con il service worker attivo: altrimenti nessuno leggerebbe questa cache
+    try {
+      if (NATIVO() || !('caches' in window) || !(navigator.serviceWorker && navigator.serviceWorker.controller) || !pronta) return;
+      const src = Object.values(map.getStyle().sources || {}).find((x) => x.type === 'vector' && x.url); if (!src) return;
+      const tj = await (await fetch(src.url)).json(), tpl = tj.tiles && tj.tiles[0]; if (!tpl) return;
+      const cache = await caches.open('dp-zone'), tx = (lon, z) => Math.floor((lon + 180) / 360 * 2 ** z), ty = (lat, z) => { const r = lat * Math.PI / 180; return Math.floor((1 - Math.log(Math.tan(r) + 1 / Math.cos(r)) / Math.PI) / 2 * 2 ** z); };
+      const urls = [];
+      for (let z = 10; z <= Math.min(14, tj.maxzoom || 14); z++) for (let x = tx(b.w, z); x <= tx(b.e, z); x++) for (let y = ty(b.n, z); y <= ty(b.s, z); y++) urls.push(tpl.replace('{z}', z).replace('{x}', x).replace('{y}', y));
+      for (const u of urls.slice(0, 80)) { try { if (await cache.match(u)) continue; const r = await fetch(u); if (r.ok) await cache.put(u, r); } catch (e) { /* una tessera in meno */ } }
+    } catch (e) { /* la mappa di sfondo resta quella già vista */ }
+  }
+  let zoneUsate = null; // senza rete: le zone da cui arrivano gli stalli mostrati
+  function daZone(s, w, n, e) { // copia degli stalli scaricati dentro il riquadro: torna quanti ne aggiunge
+    let k = 0; const usate = [];
+    for (const z of zoneSalvate()) {
+      if (z.b.n < s || z.b.s > n || z.b.e < w || z.b.w > e) continue; usate.push(z);
+      for (const r of z.rows) if (!stalli.has(r.id)) { stalli.set(r.id, Object.assign({ _zona: 1 }, r)); k++; }
+    }
+    if (usate.length) { zoneUsate = usate; aggiornaOffline(true); }
+    return k + usate.length;
+  }
+  function testoOffline() {
+    if (!zoneUsate || !zoneUsate.length) return TESTO_OFFLINE;
+    const z = zoneUsate[0]; return `Sei senza rete: vedi gli stalli scaricati di ${z.auto ? z.nome.replace(/^Destinazione: /, '') : z.nome} (${dataBreve(z.ora)})`;
+  }
+  function apriZone() { $('#zone').hidden = false; zonePagina(); $('#z-tit').focus({ preventScroll: true }); }
+  function zonePagina(msg) {
+    const z = zoneSalvate(), mano = z.filter((x) => !x.auto), riga = (x) => `<div class="zriga"><span class="t"><b>${esc(x.auto ? 'Destinazione: ' + x.nome.replace(/^Destinazione: /, '') : x.nome)}</b><span>${esc(`${x.n === 1 ? '1 stallo' : x.n + ' stalli'} · aggiornati il ${dataBreve(x.ora)}`)}</span></span>${x.auto ? '' : `<button class="zb" data-z="agg" data-id="${esc(x.id)}" aria-label="Aggiorna ${esc(x.nome)}">${icon('aggiorna')}</button>`}<button class="zb" data-z="via" data-id="${esc(x.id)}" aria-label="Elimina ${esc(x.nome)}">${icon('cestino')}</button></div>`;
+    $('#z-body').innerHTML = `<div class="testo sug"><p>Scarica gli stalli di una zona: li vedi anche in garage, in montagna o quando il segnale non c'è. Restano solo su questo telefono.</p>
+      ${z.length ? `<div class="grp">${z.map(riga).join('')}</div>` : vuoto('pin', 'Nessuna zona scaricata', 'Sposta la mappa sulla città che ti serve, poi torna qui e scaricala.', null, true)}
+      <button class="vaip stat" data-z="auto" role="switch" aria-checked="${zoneAuto()}"><span class="t">Scarica da sola la destinazione<span>Ogni volta che scegli dove andare, i posti attorno restano sul telefono.</span></span><span class="tgl" aria-hidden="true"></span></button>
+      <div class="msg small muted" role="status">${esc(msg || '')}</div>
+      <button class="bp" data-z="scarica"${mano.length >= ZONE_MAX ? ' disabled' : ''}>Scarica la zona al centro della mappa</button>
+      <p class="small muted">${mano.length >= ZONE_MAX ? `Hai già ${ZONE_MAX} zone: eliminane una per scaricarne un'altra.` : `Circa 5 × 5 km attorno al centro della mappa. Al massimo ${ZONE_MAX} zone.`}${NATIVO() ? '' : ' Insieme agli stalli si salva anche la mappa di sfondo della zona.'}</p></div>`;
+  }
+  $('#z-back').onclick = () => { $('#zone').hidden = true; };
+  $('#z-body').addEventListener('click', async (e) => {
+    const b = e.target.closest('[data-z]'); if (!b || b.disabled) return; const k = b.dataset.z;
+    if (k === 'auto') { ls.set('dp.zoneAuto', !zoneAuto()); if (!zoneAuto()) scriviZone(zoneSalvate().filter((x) => !x.auto)); zonePagina(); return; }
+    if (k === 'via') { scriviZone(zoneSalvate().filter((x) => x.id !== b.dataset.id)); if (!zoneSalvate().length && 'caches' in window) caches.delete('dp-zone').catch(() => {}); zonePagina('Zona eliminata.'); return; }
+    if (k === 'scarica' || k === 'agg') {
+      const vec = k === 'agg' ? zoneSalvate().find((x) => x.id === b.dataset.id) : null, c = vec ? { lat: (vec.b.s + vec.b.n) / 2, lng: (vec.b.w + vec.b.e) / 2 } : map.getCenter();
+      b.disabled = true; $('#z-body .msg').textContent = 'Scarico gli stalli…';
+      try { const z = await scaricaZona(c.lat, c.lng, vec ? { id: vec.id, nome: vec.nome } : {}); zonePagina(z ? `Fatto: ${z.n === 1 ? '1 stallo' : z.n + ' stalli'} di ${z.nome} sul telefono.` : 'Il telefono non ha più spazio per altre zone: eliminane una.'); }
+      catch (err) { zonePagina(err && err.status === 429 ? 'Troppe richieste in poco tempo. Riprova tra qualche minuto.' : 'Non riesco a scaricare ora. Controlla la connessione e riprova.'); }
+    }
+  });
+
+  // ---------- i tuoi contributi: punti e traguardi (supabase/26_contributi.sql) ----------
+  // Premiano la qualità dei dati: i punti arrivano solo per ciò che è stato verificato (posti approvati, foto approvate, problemi risolti)
+  // e per le conferme sul posto (al massimo 10 al giorno). Niente classifiche e nessun confronto con altri.
+  const PUNTI = (c) => (c.conf_punti || 0) * 5 + (c.approvati || 0) * 15 + (c.foto || 0) * 10 + (c.ufficiali || 0) * 25 + (c.problemi_ok || 0) * 10;
+  const LIVELLI_C = [[0, 'Nuovo arrivato'], [30, 'Curioso'], [100, 'Esploratore'], [300, 'Sentinella'], [600, 'Guida esperta'], [1000, 'Colonna di SostAbile']];
+  const TRAGUARDI = [
+    ['pin', 'Primo stallo', 'Segnala il tuo primo posto', (c) => c.aggiunti >= 1],
+    ['check', '10 conferme', 'Conferma 10 posti sul posto', (c) => c.conferme >= 10],
+    ['stella', 'Dato verificato', 'Un tuo posto viene approvato', (c) => c.approvati >= 1],
+    ['camera', 'Fotografo', 'Una tua foto viene approvata', (c) => c.foto >= 1],
+    ['casa', 'Custode del quartiere', '20 conferme nello stesso comune', (c) => c.max_comune >= 20],
+    ['mappa', 'Viaggiatore', 'Contributi in 5 comuni', (c) => c.comuni >= 5],
+    ['flag', 'Occhio attento', 'Un problema segnalato e risolto', (c) => c.problemi_ok >= 1],
+    ['shield', 'Ufficiale!', 'Un tuo posto confermato dal Comune', (c) => c.ufficiali >= 1],
+  ];
+  async function apriContributi() {
+    const el = $('#co-body'); $('#contrib').hidden = false; $('#co-tit').focus({ preventScroll: true }); el.innerHTML = '<div class="empty">Carico i tuoi contributi…</div>';
+    try {
+      const r = await fetch(CFG.SB + '/rest/v1/rpc/miei_contributi', { method: 'POST', headers: Object.assign({ 'Content-Type': 'application/json' }, H), body: JSON.stringify({ p_device: dispositivi() }) });
+      if (!r.ok) throw new Error(r.status); const c = await r.json(); if (!c || typeof c !== 'object') throw new Error('risposta');
+      const p = PUNTI(c); let li = 0; LIVELLI_C.forEach((x, i) => { if (p >= x[0]) li = i; });
+      const prox = LIVELLI_C[li + 1], pct = prox ? Math.round((p - LIVELLI_C[li][0]) / (prox[0] - LIVELLI_C[li][0]) * 100) : 100;
+      const fatti = TRAGUARDI.filter((t) => t[3](c)).length;
+      el.innerHTML = `<div class="co-testa"><div class="co-punti" aria-hidden="true"><b>${num(p)}</b><span>punti</span></div><div class="t"><b>Livello ${li + 1} · ${esc(LIVELLI_C[li][1])}</b>
+          <span>${prox ? `Ancora ${num(prox[0] - p)} punti per «${esc(prox[1])}»` : 'Hai raggiunto il livello più alto. Grazie!'}</span>
+          <div class="co-barra" role="progressbar" aria-label="Verso il prossimo livello" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pct}"><i style="width:${pct}%"></i></div></div></div>
+        <div class="co-num"><div><b>${num(c.aggiunti || 0)}</b><span>posti segnalati</span></div><div><b>${num(c.conferme || 0)}</b><span>conferme</span></div><div><b>${num(c.foto || 0)}</b><span>foto approvate</span></div></div>
+        ${c.grazie ? `<div class="co-grazie"><b>Grazie!</b> Altre persone hanno confermato ${c.grazie === 1 ? 'una volta' : num(c.grazie) + ' volte'} i posti che hai segnalato: il tuo lavoro sta aiutando chi parcheggia.</div>` : !p && !c.aggiunti && !c.conferme ? `<div class="co-grazie vuoto">Non hai ancora contribuito. Quando sei vicino a un posto, aprilo e rispondi «Sì, c'è» o «Non c'è più»: è il modo più semplice per iniziare.</div>` : ''}
+        <h2 class="co-h">Traguardi · ${fatti} su ${TRAGUARDI.length}</h2>
+        <div class="co-trag">${TRAGUARDI.map((t) => { const ok = t[3](c); return `<div class="tg${ok ? ' ok' : ''}"><span class="ic-t" aria-hidden="true">${icon(t[0])}</span><b>${esc(t[1])}</b><span>${ok ? 'Raggiunto' : esc(t[2])}</span></div>`; }).join('')}</div>
+        <h2 class="co-h">Come si guadagnano i punti</h2>
+        <div class="grp co-reg"><div><span>Confermi un posto sul posto</span><b>+5</b></div><div><span>Un posto che hai segnalato viene approvato</span><b>+15</b></div><div><span>Una tua foto viene approvata</span><b>+10</b></div><div><span>Un problema che hai segnalato viene risolto</span><b>+10</b></div><div><span>Un tuo posto diventa ufficiale</span><b>+25</b></div></div>
+        <p class="small muted">Le conferme contano al massimo 10 al giorno. Niente classifiche: i punti sono solo tuoi e restano legati a ${sessione ? 'questo account' : 'questo telefono'}.</p>`;
+    } catch (e) { el.innerHTML = '<div class="empty">Non riesco a caricare i tuoi contributi. Controlla la connessione e riprova.</div>'; }
+  }
+  $('#co-back').onclick = () => { $('#contrib').hidden = true; };
+
+  // ---------- chiedi a SostAbile: assistente guidato ----------
+  // Una conversazione a pulsanti: dove vai, di cosa hai bisogno, poi gli stalli veri della mappa (stessa ricerca della destinazione).
+  // Nessun testo libero va a servizi esterni oltre alla ricerca degli indirizzi; nessuna risposta inventata.
+  const as = { dest: null, raggio: 300, ver: false, cop: false, multi: false, ris: [], luoghi: [], cat: null };
+  const ESIG = [['vicinissimo', 'Il più vicino possibile (150 m)'], ['cammino', 'Posso camminare un po\' (500 m)'], ['ver', 'Solo posti sicuri (ufficiali o verificati)'], ['cop', 'Al coperto'], ['multi', 'Almeno 2 posti affiancati']];
+  function asScorri() { const l = $('#as-log'); requestAnimationFrame(() => { l.scrollTop = l.scrollHeight; const p = $('#assist'); p.scrollTop = p.scrollHeight; }); }
+  function asBot(html, scelte) { document.querySelectorAll('#as-log .as-sc').forEach((x) => x.remove()); $('#as-log').insertAdjacentHTML('beforeend', `<div class="as-b${/as-attesa-t/.test(html) ? ' as-attesa' : ''}">${html}</div>${scelte ? `<div class="as-sc">${scelte}</div>` : ''}`); asScorri(); }
+  function asMe(t) { document.querySelectorAll('#as-log .as-sc').forEach((x) => x.remove()); $('#as-log').insertAdjacentHTML('beforeend', `<div class="as-me">${esc(t)}</div>`); asScorri(); }
+  const asBtn = (k, t, ic) => `<button class="as-o" data-as="${esc(k)}">${ic ? icon(ic) : ''}<span>${esc(t)}</span></button>`;
+  function asDove() {
+    const r = ls.get('dp.recenti', []).slice(0, 2), lg = ['casa', 'lavoro'].filter((k) => luogoDi(k)).concat(altriLuoghi().map((x) => 'p:' + x.id));
+    asBot('Ciao! Ti aiuto a trovare lo stallo giusto. <b>Dove devi andare?</b>',
+      asBtn('vicino', 'Vicino a me', 'locate') + lg.map((k) => asBtn('luogo:' + k, nomeLuogo(k), icLuogo(k))).join('') + r.map((x, i) => asBtn('rec:' + i, x.t, 'clock')).join('') + asBtn('cat', 'Un tipo di luogo (ospedale, farmacia…)', 'ospedale') + asBtn('scrivi', 'Scrivo l\'indirizzo', 'search'));
+  }
+  function apriAssistente() {
+    Object.assign(as, { dest: null, raggio: raggio, ver: false, cop: false, multi: false, ris: [], luoghi: [], cat: null });
+    $('#as-log').innerHTML = ''; $('#assist').hidden = false; $('#as-tit').focus({ preventScroll: true }); asDove();
+  }
+  function asScelto(d) { as.dest = d; asMe(d.t); asEsigenze(); }
+  function asEsigenze() {
+    const on = (k) => k === 'vicinissimo' ? as.raggio <= 150 : k === 'cammino' ? as.raggio >= 500 : as[k];
+    asBot('<b>Di cosa hai bisogno?</b> Tocca quello che vale per te, poi «Cerca».', ESIG.map(([k, t]) => `<button class="as-o tg" data-as="es:${k}" aria-pressed="${on(k)}">${icon('check')}<span>${esc(t)}</span></button>`).join('') + `<button class="as-o pr" data-as="cerca">${icon('search')}<span>Cerca</span></button>`);
+  }
+  async function asCerca() {
+    const d = as.dest, sc = [as.raggio <= 150 ? 'il più vicino possibile' : as.raggio >= 500 ? 'fino a 500 m a piedi' : 'entro 300 m', as.ver && 'solo posti sicuri', as.cop && 'al coperto', as.multi && 'almeno 2 posti'].filter(Boolean);
+    asMe(sc.map(T).join(', ').replace(/^./, (c) => c.toUpperCase())); asBot('<span class="muted as-attesa-t">Cerco…</span>');
+    await carica(d.lat - 0.012, d.lon - 0.017, d.lat + 0.012, d.lon + 0.017, false);
+    const ok = (s) => !(as.ver && s.stato === 'proposto') && !(as.cop && !s.coperto) && !(as.multi && !(s.posti >= 2));
+    const tutti = attorno(d.lat, d.lon).filter((x) => ok(x.s)), dentro = tutti.filter((x) => x.d <= as.raggio), rg = as.raggio >= 1000 ? '1 km' : as.raggio + ' m';
+    as.ris = (dentro.length ? dentro : tutti).slice(0, 3); document.querySelectorAll('#as-log .as-attesa').forEach((x) => x.remove());
+    const card = (x, i) => { const [cls, lab] = affidabilita(x.s); return `<button class="as-card" data-as="st:${i}"><span class="num">${i + 1}</span><span class="t"><b>${esc(titolo(x.s))}</b><span>${esc([fmtDist(x.d), posti(x.s.posti), x.s.coperto ? 'coperto' : ''].filter(Boolean).join(' · '))}</span></span><span class="badge ${cls}">${lab}</span></button>`; };
+    const c0 = (as.ris[0] && as.ris[0].s.comune) || d.comune || '';
+    const fine = asBtn('porta', 'Portami al numero 1', 'nav') + asBtn('mappa', 'Vedili sulla mappa', 'mappa') + (c0 ? asBtn('regole', `Regole della sosta a ${c0}`, 'shield') : '') + asBtn('ancora', 'Cerca un altro posto', 'aggiorna');
+    if (dentro.length) asBot(`Ho trovato <b>${dentro.length === 1 ? '1 stallo' : dentro.length + ' stalli'}</b> entro ${rg} da ${esc(d.t)}. ${dentro.length > 3 ? 'Ecco i 3 più vicini.' : ''}<div class="as-cards">${as.ris.map(card).join('')}</div>`, fine);
+    else if (tutti.length) asBot(`Entro ${rg} da ${esc(d.t)} non ne conosco${sc.length > 1 ? ' con queste richieste' : ''}. Il più vicino è a <b>${fmtDist(tutti[0].d)}</b>:<div class="as-cards">${as.ris.map(card).join('')}</div>`, fine + (as.raggio < 1000 ? asBtn('allarga', 'Cerca fino a 1 km', 'search') : ''));
+    else asBot(`Qui non conosco stalli riservati${sc.length > 1 ? ' con queste richieste' : ''}, nemmeno entro 1 km. Se ne conosci uno, segnalalo: aiuti chi arriva dopo.`, asBtn('segnala', 'Segnala un posto', 'plus') + asBtn('ancora', 'Cerca un altro posto', 'aggiorna'));
+  }
+  async function asApriSullaMappa(id) { // la destinazione con le stesse scelte, poi (se c'è) la scheda dello stallo
+    filtri.ver = as.ver; filtri.cop = as.cop; filtri.multi = as.multi; document.querySelectorAll('.chip[data-f]').forEach((c) => c.setAttribute('aria-pressed', String(!!filtri[c.dataset.f])));
+    raggio = as.raggio; ls.set('dp.raggio', raggio); $('#a-r').value = String(raggio);
+    $('#assist').hidden = true; await vaiA(Object.assign({}, as.dest)); if (id) apriScheda(id);
+  }
+  $('#as-back').onclick = () => { $('#assist').hidden = true; };
+  $('#as-log').addEventListener('submit', async (e) => {
+    e.preventDefault(); const f = e.target, q = (f.querySelector('input') || {}).value || ''; if (q.trim().length < 2) return;
+    asMe(q.trim()); asBot('<span class="muted as-attesa-t">Cerco l\'indirizzo…</span>');
+    const c = me ? [me.lon, me.lat] : [map.getCenter().lng, map.getCenter().lat];
+    let res = []; try { res = await geocodifica(q.trim(), c, new AbortController().signal); } catch (err) { /* sotto */ }
+    as.luoghi = res.slice(0, 5); document.querySelectorAll('#as-log .as-attesa').forEach((x) => x.remove());
+    if (!as.luoghi.length) { asBot('Non trovo questo indirizzo. Prova con via e città, per esempio «Via Roma, Udine».', `<form class="as-form"><label class="vh" for="as-q">Indirizzo</label><input id="as-q" type="search" autocomplete="off" enterkeyhint="search" placeholder="Via, luogo o città"><button class="as-o pr">${icon('search')}<span>Cerca</span></button></form>`); return; }
+    asBot('Quale di questi?', as.luoghi.map((x, i) => asBtn('lg:' + i, x.t + (x.sub ? ' · ' + x.sub : ''), 'pin')).join('') + asBtn('scrivi', 'Nessuno, riscrivo', 'search'));
+  });
+  $('#as-log').addEventListener('click', async (e) => {
+    const b = e.target.closest('[data-as]'); if (!b) return; const k = b.dataset.as;
+    if (k.startsWith('es:')) {
+      const x = k.slice(3); if (x === 'vicinissimo') as.raggio = as.raggio <= 150 ? 300 : 150; else if (x === 'cammino') as.raggio = as.raggio >= 500 ? 300 : 500; else as[x] = !as[x];
+      document.querySelectorAll('#as-log .as-sc [data-as^="es:"]').forEach((y) => { const z = y.dataset.as.slice(3); y.setAttribute('aria-pressed', String(z === 'vicinissimo' ? as.raggio <= 150 : z === 'cammino' ? as.raggio >= 500 : !!as[z])); });
+      return;
+    }
+    if (k === 'cerca') { asCerca(); return; }
+    if (k === 'vicino') {
+      if (!me) { const ok = await attivaPosizione(true); if (!ok) { asBot('Non riesco a sapere dove sei: serve il permesso alla posizione. Puoi scegliere un luogo o scrivere l\'indirizzo.'); asDove(); return; } await new Promise((ok2) => setTimeout(ok2, 1500)); }
+      if (!me) { asBot('La posizione non è ancora arrivata. Riprova tra un attimo, oppure scrivi l\'indirizzo.'); asDove(); return; }
+      asScelto({ t: 'Vicino a te', sub: '', lat: me.lat, lon: me.lon, q: '' }); return;
+    }
+    if (k.startsWith('luogo:')) { const q = k.slice(6), l = luogoDi(q); if (l) asScelto(Object.assign({}, l, { k: q, t: nomeLuogo(q), sub: l.t })); return; }
+    if (k.startsWith('rec:')) { const r = ls.get('dp.recenti', [])[+k.slice(4)]; if (r) asScelto(r); return; }
+    if (k === 'scrivi') { asMe('Scrivo l\'indirizzo'); asBot('Scrivi via e città, o il nome del luogo.', `<form class="as-form"><label class="vh" for="as-q">Indirizzo</label><input id="as-q" type="search" autocomplete="off" enterkeyhint="search" placeholder="Via, luogo o città"><button class="as-o pr">${icon('search')}<span>Cerca</span></button></form>`); setTimeout(() => { const i = $('#as-q'); if (i) i.focus(); }, 60); return; }
+    if (k.startsWith('lg:')) { const x = as.luoghi[+k.slice(3)]; if (x) asScelto(x); return; }
+    if (k === 'cat') { asMe('Un tipo di luogo'); asBot('Che tipo di luogo?', CATEGORIE.map((c) => asBtn('ct:' + c.k, c.n, c.ic)).join('')); return; }
+    if (k.startsWith('ct:')) {
+      const c = CATEGORIE.find((x) => x.k === k.slice(3)); if (!c) return; asMe(c.n); asBot('<span class="muted as-attesa-t">Cerco i più vicini…</span>');
+      const centro = me ? { lat: me.lat, lon: me.lon } : { lat: map.getCenter().lat, lon: map.getCenter().lng };
+      let v = []; try { v = await cercaPoi(c, centro); } catch (err) { try { if (TT) v = await cercaTomTom(c, centro, new AbortController().signal); } catch (err2) { v = []; } }
+      as.luoghi = v.slice(0, 5).map((x) => ({ t: x.t, sub: [x.via, x.comune].filter(Boolean).join(', '), lat: x.lat, lon: x.lon, q: '', comune: x.comune }));
+      document.querySelectorAll('#as-log .as-attesa').forEach((x) => x.remove());
+      if (!as.luoghi.length) { asBot(`Non trovo ${c.n.toLowerCase()} qui vicino. Prova a scrivere il nome o l'indirizzo.`, asBtn('scrivi', 'Scrivo l\'indirizzo', 'search')); return; }
+      asBot(`Ecco ${c.n.toLowerCase()} più vicini ${me ? 'a te' : 'al centro della mappa'}. Quale?`, as.luoghi.map((x, i) => asBtn('lg:' + i, x.t + ' · ' + fmtDist(dist(centro.lat, centro.lon, x.lat, x.lon)), c.ic)).join(''));
+      return;
+    }
+    if (k.startsWith('st:')) { const x = as.ris[+k.slice(3)]; if (x) asApriSullaMappa(x.s.id); return; }
+    if (k === 'porta') { const x = as.ris[0]; if (x) naviga(x.s); return; }
+    if (k === 'mappa') { asApriSullaMappa(null); return; }
+    if (k === 'regole') { const x = as.ris[0]; apriRegole((x && x.s.comune) || as.dest.comune || null); return; }
+    if (k === 'allarga') { as.raggio = 1000; asCerca(); return; }
+    if (k === 'ancora') { as.ris = []; asDove(); return; }
+    if (k === 'segnala') { $('#assist').hidden = true; seguo = false; map.jumpTo({ center: [as.dest.lon, as.dest.lat], zoom: 17 }); apriAggiungi(); }
+  });
 
   // ---------- le mie segnalazioni: i posti che ho segnalato e a che punto sono ----------
   async function apriSegnalazioni() {
@@ -1936,7 +2191,7 @@
       const STATO = { proposto: ['att', 'In attesa di verifica'], verificato: ['ok', 'Approvata'], ufficiale: ['ok', 'Approvata'], rifiutato: ['no', 'Non approvata'], rimosso: ['no', 'Posto rimosso'] };
       el.innerHTML = `<p class="muted">${sessione ? 'Le segnalazioni fatte con il tuo account.' : 'Le segnalazioni fatte da questo telefono. Accedi per ritrovarle anche su un altro.'}</p>` + v.map((x) => {
         const [c, t] = STATO[x.stato] || ['att', x.stato], g = new Date(x.created_at), vivo = x.stato !== 'rifiutato' && x.stato !== 'rimosso';
-        return `<${vivo ? 'button' : 'div'} class="segn" ${vivo ? `data-la="${x.lat}" data-lo="${x.lon}" data-id="${esc(x.id)}"` : ''}><span class="t"><b>${esc(x.indirizzo || 'Posto riservato')}</b><span>${esc([x.comune, `${g.getDate()} ${MESI[g.getMonth()]} ${g.getFullYear()}`].filter(Boolean).join(' · '))}</span>${x.stato === 'rifiutato' && x.motivo_rifiuto ? `<span class="perche"><b>Motivo:</b> ${esc(x.motivo_rifiuto)}</span>` : ''}</span><span class="esito ${c}">${t}</span></${vivo ? 'button' : 'div'}>`;
+        return `<${vivo ? 'button' : 'div'} class="segn" ${vivo ? `data-la="${x.lat}" data-lo="${x.lon}" data-id="${esc(x.id)}"` : ''}><span class="t"><b>${esc(x.indirizzo || 'Posto riservato')}</b><span>${esc([x.comune, (LINGUA === 'it' ? `${g.getDate()} ${MESI[g.getMonth()]} ${g.getFullYear()}` : g.toLocaleDateString(LOCALE, { day: 'numeric', month: 'long', year: 'numeric' }))].filter(Boolean).join(' · '))}</span>${x.stato === 'rifiutato' && x.motivo_rifiuto ? `<span class="perche"><b>Motivo:</b> ${esc(x.motivo_rifiuto)}</span>` : ''}</span><span class="esito ${c}">${t}</span></${vivo ? 'button' : 'div'}>`;
       }).join('');
     } catch (e) { el.innerHTML = '<div class="empty">Non riesco a caricare le segnalazioni. Controlla la connessione e riprova.</div>'; }
   }
@@ -1945,11 +2200,11 @@
 
   // ---------- consiglia l'app e invito a lasciare una recensione su Play ----------
   async function consiglia() {
-    const text = 'SostAbile trova i parcheggi riservati alle persone con disabilità in tutta Italia e ti porta lì. È gratis.', url = NATIVO() ? CFG.PLAY : CFG.SITO;
+    const text = T('SostAbile trova i parcheggi riservati alle persone con disabilità in tutta Italia e ti porta lì. È gratis.'), url = NATIVO() ? CFG.PLAY : CFG.SITO;
     const cap = window.Capacitor, Sh = NATIVO() && cap.Plugins && cap.Plugins.Share;
     traccia('consiglia');
     try {
-      if (Sh) await Sh.share({ title: 'SostAbile', text, url, dialogTitle: 'Consiglia l\'app' });
+      if (Sh) await Sh.share({ title: 'SostAbile', text, url, dialogTitle: T('Consiglia l\'app') });
       else if (navigator.share) await navigator.share({ title: 'SostAbile', text, url });
       else { await navigator.clipboard.writeText(text + ' ' + url); toast('Link copiato: incollalo dove vuoi'); }
     } catch (e) { /* condivisione annullata */ }
@@ -1983,7 +2238,7 @@
     const box = $('#r-comune'); box.innerHTML = comune ? `<p class="muted">Carico le regole di ${esc(comune)}…</p>` : '';
     const r = await regoleDi(comune);
     box.innerHTML = !comune ? '' : r
-      ? `<p><b>A ${esc(r.comune)}</b></p>${r.ztl ? `<p><b>ZTL:</b> ${esc(r.ztl)}</p>` : ''}${r.note ? `<p>${esc(r.note).replace(/\n/g, '<br>')}</p>` : ''}${r.link ? `<p><a href="${esc(r.link)}" target="_blank" rel="noopener">Pagina del Comune</a></p>` : ''}<p class="small muted">Aggiornato il ${new Date(r.aggiornato).toLocaleDateString('it-IT')}.</p>`
+      ? `<p><b>A ${esc(r.comune)}</b></p>${r.ztl ? `<p><b>ZTL:</b> ${esc(r.ztl)}</p>` : ''}${r.note ? `<p>${esc(r.note).replace(/\n/g, '<br>')}</p>` : ''}${r.link ? `<p><a href="${esc(r.link)}" target="_blank" rel="noopener">Pagina del Comune</a></p>` : ''}<p class="small muted">Aggiornato il ${new Date(r.aggiornato).toLocaleDateString(LOCALE)}.</p>`
       : `<p><b>A ${esc(comune)}</b></p><p class="muted">Non abbiamo ancora le regole di questo comune su ZTL e parcheggi. Valgono quelle nazionali qui sopra; per la ZTL chiedi al Comando di Polizia Locale.</p>`;
   }
   $('#r-back').onclick = () => { $('#regole').hidden = true; };
@@ -2022,7 +2277,7 @@
 
   // ---------- schermata 8 · profilo e contrassegno ----------
   const MESI = ['gennaio', 'febbraio', 'marzo', 'aprile', 'maggio', 'giugno', 'luglio', 'agosto', 'settembre', 'ottobre', 'novembre', 'dicembre'];
-  const dataLunga = (iso) => { const [y, m, d] = iso.split('-').map(Number); return `${d} ${MESI[m - 1]} ${y}`; };
+  const dataLunga = (iso) => { const [y, m, d] = iso.split('-').map(Number); return LINGUA === 'it' ? `${d} ${MESI[m - 1]} ${y}` : new Date(y, m - 1, d).toLocaleDateString(LOCALE, { day: 'numeric', month: 'long', year: 'numeric' }); };
   const giorniA = (iso) => Math.round((new Date(iso + 'T00:00:00') - new Date(new Date().toDateString())) / 864e5);
   function salvaProfilo(pz) { ls.set('dp.profilo', Object.assign(profilo(), pz)); toccato(); programmaAvvisi(); scheda8(); }
   let altroAperto = false;
@@ -2070,8 +2325,8 @@
       await p.cancel({ notifications: [{ id: 1 }, { id: 2 }] }).catch(() => {});
       if (!pr.notifica || !pr.scadenza) return;
       const fine = new Date(pr.scadenza + 'T09:00:00'), prima = new Date(fine.getTime() - pr.giorni * 864e5), n = [];
-      if (prima > new Date()) n.push({ id: 1, title: 'Il contrassegno sta per scadere', body: `Scade il ${dataLunga(pr.scadenza)}, tra ${pr.giorni} giorni. Il rinnovo si chiede al tuo Comune.`, schedule: { at: prima, allowWhileIdle: true } });
-      if (fine > new Date()) n.push({ id: 2, title: 'Il contrassegno scade oggi', body: 'Ricordati di rinnovarlo al tuo Comune.', schedule: { at: fine, allowWhileIdle: true } });
+      if (prima > new Date()) n.push({ id: 1, title: T('Il contrassegno sta per scadere'), body: T(`Scade il ${dataLunga(pr.scadenza)}, tra ${pr.giorni} giorni. Il rinnovo si chiede al tuo Comune.`), schedule: { at: prima, allowWhileIdle: true } });
+      if (fine > new Date()) n.push({ id: 2, title: T('Il contrassegno scade oggi'), body: T('Ricordati di rinnovarlo al tuo Comune.'), schedule: { at: fine, allowWhileIdle: true } });
       if (n.length) await p.schedule({ notifications: n });
     } catch (e) { /* senza permesso non si programma nulla */ }
   }
@@ -2111,7 +2366,7 @@
   const pausa = (ms) => new Promise((ok) => setTimeout(ok, ms));
   const bloccata = () => !$('#welcome').hidden || !$('#condizioni').hidden || !$('#aggiorna').hidden; // primo avvio, condizioni o aggiornamento: l'azione non parte
   function chiudiPannelli() { // porta l'app alla mappa, così l'azione si vede
-    ['#menu', '#account', '#profilo', '#segn', '#sugg', '#regole', '#fonti', '#elimina', '#recupero', '#nuova'].forEach((q) => { $(q).hidden = true; });
+    ['#menu', '#account', '#profilo', '#segn', '#sugg', '#regole', '#fonti', '#elimina', '#recupero', '#nuova', '#contrib', '#zone', '#assist', '#velo-luogo'].forEach((q) => { $(q).hidden = true; });
     if (!$('#search').hidden) chiudiRicerca(); if (fgStato) fgChiudi(); if (selId) chiudiScheda(); if (aggiungo) chiudiAggiungi();
   }
   let ultimaAzione = { k: '', t: 0 };
