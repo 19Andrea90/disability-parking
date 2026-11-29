@@ -786,4 +786,10 @@ window.DP_DIZIONARIO = [
 [`farmacie`, `pharmacies`, `Apotheken`],
 [`supermercati`, `supermarkets`, `Supermärkte`],
 [`scuole`, `schools`, `Schulen`],
+// ---------- browser senza WebGL, segnalazioni fuori dall'Italia ----------
+[`Questo browser non riesce a disegnare la mappa`, `This browser can't draw the map`, `Dieser Browser kann die Karte nicht darstellen`],
+[`SostAbile usa la grafica del dispositivo (WebGL), che qui è spenta o non disponibile.`, `SostAbile uses your device's graphics (WebGL), which is turned off or unavailable here.`, `SostAbile nutzt die Grafik des Geräts (WebGL), die hier ausgeschaltet oder nicht verfügbar ist.`],
+[`Prova ad aprirla con Chrome, Firefox o Edge aggiornati, oppure attiva «Usa accelerazione grafica» nelle impostazioni del browser. Sul telefono puoi usare l'app Android.`, `Try opening it in an up-to-date Chrome, Firefox or Edge, or turn on “Use graphics acceleration” in your browser settings. On a phone you can use the Android app.`, `Öffnen Sie sie mit einem aktuellen Chrome, Firefox oder Edge, oder aktivieren Sie in den Browsereinstellungen die Grafikbeschleunigung. Auf dem Telefon können Sie die Android-App nutzen.`],
+[`Vai al sito di SostAbile`, `Go to the SostAbile website`, `Zur Website von SostAbile`],
+[`Per ora SostAbile copre solo l'Italia: qui non si possono segnalare posti.`, `For now SostAbile only covers Italy: you can't report spaces here.`, `SostAbile deckt vorerst nur Italien ab: Hier können keine Parkplätze gemeldet werden.`],
 ];

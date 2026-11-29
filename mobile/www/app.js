@@ -26,6 +26,7 @@
     SITO: sitoBase(location.hostname, SITO_NATIVO()), // indirizzo base del sito vetrina (con / finale): vedi sitoBase() qui sopra
   };
   const $ = (s) => document.querySelector(s);
+  const IN_ITALIA = (lat, lon) => lat >= 35.2 && lat <= 47.2 && lon >= 6.5 && lon <= 18.7; // riquadro largo: la mappa copre solo l'Italia
   const LINGUA = (window.DP_I18N && window.DP_I18N.lingua) || 'it', LOCALE = (window.DP_I18N && window.DP_I18N.locale) || 'it-IT';
   const T = (t) => (window.DP_I18N ? window.DP_I18N.T(t) : t);
   const linguaScelta = () => (window.DP_I18N && window.DP_I18N.scelta) || ''; // testi fuori dalla pagina (notifiche, condivisione): quelli a schermo li traduce i18n.js
@@ -121,7 +122,8 @@
   (function () { // errori dell'app: arrivano nel pannello admin (al massimo 5 per apertura, senza ripetizioni)
     const visti = new Set();
     const manda = (m) => { m = String(m || 'errore sconosciuto').replace(/https?:\/\/[^\s)]+\/(?=[^/\s)]+)/g, '').slice(0, 300); if (visti.size >= 5 || visti.has(m)) return; visti.add(m); traccia('errore', { dettaglio: m }); };
-    window.addEventListener('error', (e) => { if (e && e.message) manda(`${e.message} @ ${(e.filename || '').split('/').pop()}:${e.lineno || 0}`); });
+    // solo gli errori dei nostri file: quelli di script estranei (per esempio il browser interno dell'app Google, «Java object is gone») non ci riguardano
+    window.addEventListener('error', (e) => { if (e && e.message && (!e.filename || e.filename.startsWith(location.origin))) manda(`${e.message} @ ${(e.filename || '').split('/').pop()}:${e.lineno || 0}`); });
     window.addEventListener('unhandledrejection', (e) => { const r = e && e.reason; if (r && r.name === 'AbortError') return; manda('promessa: ' + (r && (r.message || r)) ); });
   })();
   (function () { // "online adesso": un segnale ogni 2 minuti mentre l'app è aperta e in primo piano
@@ -321,8 +323,15 @@
   // ---------- mappa ----------
   let chiaveEsri = ''; // la dà il database (app_config.chiave_esri), mai scritta nel codice; vuota = niente vista satellitare
   const ESRI_HOST = /^https:\/\/[^/]*\.arcgis\.com\//;
-  const map = new maplibregl.Map({ container: 'map', style: window.matchMedia('(prefers-color-scheme: dark)').matches ? CFG.STYLE_SCURO : CFG.STYLE,
-    transformRequest: (url) => (chiaveEsri && ESRI_HOST.test(url) && !/[?&]token=/.test(url)) ? { url: url + (url.includes('?') ? '&' : '?') + 'token=' + encodeURIComponent(chiaveEsri) } : undefined, center: CFG.HOME, zoom: 14.5, attributionControl: false, dragRotate: false, pitchWithRotate: false, touchPitch: false });
+  // Senza WebGL la mappa non si può disegnare (browser vecchi, accelerazione grafica spenta, alcuni PC aziendali): invece di bloccarsi
+  // l'app lo spiega e si ferma qui. Il controllo vero è la creazione della mappa (sotto, in try): getContext da solo a volte riesce.
+  function senzaMappa() {
+    traccia('errore', { dettaglio: 'WebGL non disponibile' });
+    document.body.innerHTML = `<main class="no-gl"><img src="icons/icon-192.png" alt="" width="72" height="72"><h1>Questo browser non riesce a disegnare la mappa</h1><p>SostAbile usa la grafica del dispositivo (WebGL), che qui è spenta o non disponibile.</p><p>Prova ad aprirla con Chrome, Firefox o Edge aggiornati, oppure attiva «Usa accelerazione grafica» nelle impostazioni del browser. Sul telefono puoi usare l'app Android.</p><p><a href="${CFG.SITO}">Vai al sito di SostAbile</a></p></main>`;
+  }
+  let map;
+  try { map = new maplibregl.Map({ container: 'map', style: window.matchMedia('(prefers-color-scheme: dark)').matches ? CFG.STYLE_SCURO : CFG.STYLE,
+    transformRequest: (url) => (chiaveEsri && ESRI_HOST.test(url) && !/[?&]token=/.test(url)) ? { url: url + (url.includes('?') ? '&' : '?') + 'token=' + encodeURIComponent(chiaveEsri) } : undefined, center: CFG.HOME, zoom: 14.5, attributionControl: false, dragRotate: false, pitchWithRotate: false, touchPitch: false }); } catch (e) { senzaMappa(); return; }
   map.touchZoomRotate.disableRotation();
   // Accessibilità: la mappa ha un nome in italiano per i lettori di schermo; i posti si raggiungono anche dall'elenco «Il più vicino in questa zona»
   try { const cv = map.getCanvas(); cv.setAttribute('aria-label', 'Mappa dei posti per disabili. L\'elenco dei posti vicini è sotto la mappa.'); cv.setAttribute('role', 'region'); } catch (e) {}
@@ -1657,6 +1666,7 @@
   $('#n-piu').onclick = () => { nuovo.posti = Math.min(20, nuovo.posti + 1); $('#n-posti').textContent = nuovo.posti; };
   $('#n-invia').onclick = async () => {
     const btn = $('#n-invia'), lab = btn.querySelector('span'), c = map.getCenter(); if (btn.disabled) return;
+    if (!IN_ITALIA(c.lat, c.lng)) { toast('Per ora SostAbile copre solo l\'Italia: qui non si possono segnalare posti.', 4500); return; } // anche la regola del database lo vieta (supabase/27)
     btn.disabled = true; lab.textContent = 'Invio…';
     try {
       let foto_url = null; const f = $('#n-foto').files[0];

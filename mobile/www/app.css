@@ -671,3 +671,5 @@ body.prob-pos #home,body.prob-pos #top,body.prob-pos #arrivo,body.prob-pos #dest
 .as-card .t{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}.as-card .t b{font-size:1rem;overflow-wrap:anywhere}.as-card .t span{font-size:0.8125rem;color:var(--muted)}
 .as-form{display:flex;gap:8px;width:100%}.as-form input{flex:1;min-width:0;min-height:48px;border:1px solid var(--bordo);border-radius:999px;padding:0 16px;font:inherit;font-size:1rem;color:var(--ink);background:var(--campo)}
 html[lang=de] body{-webkit-hyphens:auto;hyphens:auto}
+.no-gl{max-width:34rem;margin:0 auto;padding:48px 20px;display:flex;flex-direction:column;gap:12px;font-size:1.0625rem;line-height:1.5}
+.no-gl h1{font-size:1.5rem;margin:8px 0 0}.no-gl p{margin:0}.no-gl a{color:var(--blu-t);font-weight:700}
