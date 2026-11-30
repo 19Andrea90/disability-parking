@@ -65,20 +65,31 @@
   // "posizione da precisare": posti da elenchi ufficiali con solo l'indirizzo, messi sulla via in modo approssimato (nota dell'importazione)
   const APPROX = '%posizione approssimata%';
   const nonApprox = (q) => q.or('note.is.null,note.not.ilike.*approssimata*');
+  // "in dubbio": posti già in mappa rimessi tra i da verificare dopo un problema segnalato (tasto «Rimetti da verificare»).
+  // Restano in mappa col simbolo vuoto e decidono le conferme; qui hanno una coda a parte, fuori da "Da approvare".
+  const DUBBIO = 'Rimesso tra i da verificare%';
+  let idsDubbio = [], dubbioPronto = null;
+  function caricaDubbio() {
+    dubbioPronto = sb.from('problemi_posti').select('stallo_id, stalli!inner(stato)').eq('stato', 'risolto').ilike('nota_admin', DUBBIO).eq('stalli.stato', 'proposto').limit(500)
+      .then(({ data }) => { idsDubbio = [...new Set((data || []).map((x) => x.stallo_id))]; }, () => { idsDubbio = []; });
+    return dubbioPronto;
+  }
+  const senzaDubbio = (q) => (idsDubbio.length ? q.not('id', 'in', '(' + idsDubbio.join(',') + ')') : q);
   function qNonce(q) { q = q.gt('conferme_non_esiste', 0).in('stato', ['proposto', 'verificato', 'ufficiale']); const ig = ignorati(); return ig.length ? q.not('id', 'in', '(' + ig.join(',') + ')') : q; }
   const giorniFa = (n) => new Date(Date.now() - n * 864e5).toISOString().slice(0, 10);
   async function aggiornaTodo() {
+    await caricaDubbio();
     const [utenti, proposti, nonce, precisare, cand, pecAtt, pecScad, sugg, problemi] = await Promise.all([
       cnt('stalli_con_conferme', (q) => q.eq('fonte', 'utente').eq('stato', 'proposto')),
-      cnt('stalli_con_conferme', (q) => nonApprox(q.eq('stato', 'proposto').neq('fonte', 'utente'))),
+      cnt('stalli_con_conferme', (q) => senzaDubbio(nonApprox(q.eq('stato', 'proposto').neq('fonte', 'utente')))),
       cnt('stalli_con_conferme', qNonce),
-      cnt('stalli_con_conferme', (q) => q.eq('stato', 'proposto').ilike('note', APPROX)),
+      cnt('stalli_con_conferme', (q) => senzaDubbio(q.eq('stato', 'proposto').ilike('note', APPROX))),
       cnt('candidati', (q) => q.eq('stato', 'nuovo')),
       cnt('pec_comuni', (q) => q.in('stato', ['Inviata', 'Risposta ricevuta'])),
       cnt('pec_comuni', (q) => q.in('stato', ['Inviata', 'Risposta ricevuta']).lte('inviata', giorniFa(23))), // scadenza = invio + 30 giorni: entro 7 giorni (o già scaduta)
       cnt('suggerimenti', (q) => q.eq('stato', 'nuovo')),
       cnt('problemi_posti', (q) => q.eq('stato', 'aperto'))]); // null se la tabella non c'è ancora (supabase/23_problemi_posti.sql): l'app admin non si rompe
-    Object.assign(todo, { utenti, proposti, nonce, precisare, cand, pecAtt, pecScad, sugg, problemi });
+    Object.assign(todo, { utenti, proposti, nonce, precisare, cand, pecAtt, pecScad, sugg, problemi, dubbio: idsDubbio.length });
     const tot = [utenti, proposti, nonce, cand, problemi].reduce((a, n) => a + (n || 0), 0), b = $('#badge');
     b.textContent = tot > 99 ? '99+' : tot; b.hidden = !tot; b.setAttribute('aria-label', tot + ' da controllare');
     renderTodo(); if (typeof renderQTabs === 'function') renderQTabs();
@@ -91,6 +102,7 @@
       + tile('#/controllare?t=proposti', t.proposti, 'Posti da approvare', 'proposti da altre fonti')
       + tile('#/controllare?t=problemi', t.problemi, 'Problemi segnalati', 'dalla scheda di un posto: non c\'è più, spostato, targa…')
       + tile('#/controllare?t=precisare', t.precisare, 'Posizione da precisare', 'dagli elenchi dei Comuni, pin solo sulla via')
+      + tile('#/controllare?t=dubbio', t.dubbio, 'In dubbio', 'rimessi da verificare dopo una segnalazione: decidono le conferme')
       + tile('#/controllare?t=nonce', t.nonce, 'Segnalati "non c\'è più"', 'qualcuno dice che il posto non esiste')
       + tile('#/comuni?f=scad7', t.pecAtt, 'PEC in attesa di risposta', `${v(t.pecScad)} in scadenza entro 7 giorni (o già scadute)`)
       + tile('#/suggerimenti', sErr, 'Suggerimenti ed errori', `${v(t.sugg)} suggerimenti nuovi · ${t.errori == null ? '…' : fmt(t.errori)} errori in 24 h`)
@@ -984,6 +996,7 @@
     utenti: 'Posti segnalati dagli utenti dell\'app. Guarda foto e satellite, poi approva o rifiuta: chi ha segnalato vede il motivo del rifiuto.',
     proposti: 'Posti proposti da altre fonti, in attesa di approvazione.',
     precisare: 'Posti degli elenchi ufficiali dei Comuni che danno solo l\'indirizzo: il pin è messo sulla via in modo approssimato. Cerca lo stallo sul satellite, poi "Riposiziona e approva"; se non lo trovi, "Salta" e restano qui.',
+    dubbio: 'Posti già in mappa rimessi tra i da verificare dopo un problema segnalato. Restano in mappa con il simbolo vuoto e decidono le conferme degli utenti: qui puoi chiuderli prima, se vedi la situazione su Street View o sul satellite.',
     nonce: 'Posti per cui qualcuno ha toccato "non c\'è più". "Esiste ancora" lo toglie da questo elenco (solo su questo browser); "Rimuovi" lo toglie dalla mappa.',
     problemi: 'Problemi segnalati dagli utenti sulla scheda di un posto già in mappa. Guarda mappa e satellite: "Sposta qui" mette il posto nel punto proposto, "Rimuovi il posto" lo toglie dalla strada, "Correggi dati" apre la modifica; poi il problema esce dall\'elenco. Servono le tabelle di supabase/23_problemi_posti.sql.',
     cand: 'La scansione dell\'ortofoto propone i possibili stalli: sopra l\'85% li conferma da sola, sotto il 30% li scarta da sola. Qui controlli quelli in mezzo e, se vuoi, verifichi quelli confermati in automatico.'
@@ -996,12 +1009,12 @@
 
   PAGES.controllare = {
     load(force) {
-      const t = parseHash().params.get('t'); if (!force && ['utenti', 'proposti', 'precisare', 'nonce', 'problemi', 'cand'].includes(t)) qTab = t;
+      const t = parseHash().params.get('t'); if (!force && ['utenti', 'proposti', 'precisare', 'dubbio', 'nonce', 'problemi', 'cand'].includes(t)) qTab = t;
       renderQTabs(); qCarica(force ? qPag : 0);
     },
     show(p) {
       const t = p.get('t');
-      if (t && ['utenti', 'proposti', 'precisare', 'nonce', 'problemi', 'cand'].includes(t)) { if (t !== qTab) { qTab = t; renderQTabs(); qCarica(0); } history.replaceState(null, '', '#/controllare'); }
+      if (t && ['utenti', 'proposti', 'precisare', 'dubbio', 'nonce', 'problemi', 'cand'].includes(t)) { if (t !== qTab) { qTab = t; renderQTabs(); qCarica(0); } history.replaceState(null, '', '#/controllare'); }
       if (cmap) setTimeout(() => cmap.invalidateSize(), 30);
     }
   };
@@ -1021,8 +1034,9 @@
     if (kind() === 'cand') return sb.from('candidati').select('*', { count: 'exact' }).eq('stato', cf).order('created_at', { ascending: false }).order('id');
     let q = sb.from('stalli_con_conferme').select('*', { count: 'exact' });
     if (qTab === 'utenti') q = q.eq('fonte', 'utente').eq('stato', 'proposto').order('created_at', { ascending: false });
-    else if (qTab === 'proposti') q = nonApprox(q.eq('stato', 'proposto').neq('fonte', 'utente')).order('created_at', { ascending: false });
-    else if (qTab === 'precisare') q = q.eq('stato', 'proposto').ilike('note', APPROX).order('comune').order('indirizzo');
+    else if (qTab === 'proposti') q = senzaDubbio(nonApprox(q.eq('stato', 'proposto').neq('fonte', 'utente'))).order('created_at', { ascending: false });
+    else if (qTab === 'precisare') q = senzaDubbio(q.eq('stato', 'proposto').ilike('note', APPROX)).order('comune').order('indirizzo');
+    else if (qTab === 'dubbio') q = q.in('id', idsDubbio.length ? idsDubbio : ['00000000-0000-0000-0000-000000000000']).eq('stato', 'proposto').order('created_at', { ascending: false });
     else if (qTab === 'nonce') q = qNonce(q).order('ultima_conferma', { ascending: false, nullsFirst: false });
     else q = q.eq('stato', 'verificato').like('note', 'Confermato in automatico%').not('note', 'like', '%controllato%').order('created_at', { ascending: false }); // candidati accettati dalla rete da verificare
     return q.order('id');
@@ -1030,6 +1044,7 @@
   async function qCarica(pag) {
     const my = ++qReq; qPag = Math.max(0, pag || 0); qSel = null; qRip = false;
     $('#q-list').innerHTML = '<div class="empty">Carico…</div>'; $('#q-pg').innerHTML = '';
+    await (dubbioPronto || caricaDubbio()); if (my !== qReq) return;
     const { data, error, count } = await qQuery().range(qPag * PAGINA, qPag * PAGINA + PAGINA - 1);
     if (my !== qReq) return;
     if (error) { $('#q-list').innerHTML = `<div class="empty">Errore: ${esc(error.message)}${qTab === 'problemi' ? ' — hai eseguito supabase/23_problemi_posti.sql?' : kind() === 'cand' ? ' — hai eseguito supabase/03_candidati.sql?' : ' (sei registrato come admin? controlla la tabella admins)'}</div>`; qVuota(); return; }
@@ -1130,7 +1145,7 @@
     if (qRip) h = `<button class="btn ap" data-act="ripok">✓ Salva posizione e approva <kbd>R</kbd></button><button class="btn" data-act="ripno">Annulla <kbd>Esc</kbd></button>`;
     else if (cand && cf !== 'nuovo') h = `<button class="btn" data-act="reset">Rimetti tra i "da verificare"</button><button class="btn" data-act="skip">Salta ›</button>`;
     else {
-      const T = qTab === 'nonce' ? ['Esiste ancora', 'Riposiziona e lascia', 'Rimuovi dalla mappa'] : qTab === 'cand' && !cand ? ['Giusto', 'Riposiziona e conferma', 'Sbagliato: togli dalla mappa'] : cand ? ['Approva: crea lo stallo', 'Riposiziona e approva', 'Scarta'] : ['Approva', 'Riposiziona e approva', 'Rifiuta'];
+      const T = qTab === 'dubbio' ? ['Esiste: torna verificato', 'Riposiziona e verifica', 'Non c\'è più: togli dalla mappa'] : qTab === 'nonce' ? ['Esiste ancora', 'Riposiziona e lascia', 'Rimuovi dalla mappa'] : qTab === 'cand' && !cand ? ['Giusto', 'Riposiziona e conferma', 'Sbagliato: togli dalla mappa'] : cand ? ['Approva: crea lo stallo', 'Riposiziona e approva', 'Scarta'] : ['Approva', 'Riposiziona e approva', 'Rifiuta'];
       h = `<button class="btn ap" data-act="ok">✓ ${T[0]} <kbd>A</kbd></button><button class="btn" data-act="rip">📍 ${T[1]} <kbd>R</kbd></button><button class="btn danger" data-act="no">✗ ${T[2]} <kbd>X</kbd></button><button class="btn" data-act="skip">Salta › <kbd>→</kbd></button>`;
     }
     $('#q-acts').innerHTML = h;
@@ -1182,7 +1197,7 @@
         return;
       }
       const upd = {}; if (pos) { upd.lat = pos[0]; upd.lon = pos[1]; }
-      if (qTab === 'utenti' || qTab === 'proposti' || qTab === 'precisare') upd.stato = 'verificato'; else if (qTab === 'cand') upd.note = (it.note || '') + ' · controllato';
+      if (qTab === 'utenti' || qTab === 'proposti' || qTab === 'precisare' || qTab === 'dubbio') upd.stato = 'verificato'; else if (qTab === 'cand') upd.note = (it.note || '') + ' · controllato';
       if (qTab === 'precisare') upd.note = (it.note || '').replace(/posizione approssimata sulla via: da verificare;?\s*/i, pos ? 'posizione controllata sul satellite; ' : 'approvato senza spostare il pin; ').trim() || null;
       if (Object.keys(upd).length) chk(await sb.from('stalli').update(upd).eq('id', it.id));
       if (qTab === 'nonce') ignora(it.id);
@@ -1196,13 +1211,13 @@
     }
     if (await qLavora('Salvo…', async () => {
       if (kind() === 'cand') { chk(await sb.from('candidati').update({ stato: 'scartato' }).eq('id', it.id)); return; }
-      if (qTab === 'nonce') { chk(await sb.from('stalli').update({ stato: 'rimosso' }).eq('id', it.id)); return; }
+      if (qTab === 'nonce' || qTab === 'dubbio') { chk(await sb.from('stalli').update({ stato: 'rimosso' }).eq('id', it.id)); return; }
       if (qTab === 'cand') { chk(await sb.from('stalli').update({ stato: 'rifiutato', note: (it.note || '') + ' · controllato: sbagliato' }).eq('id', it.id)); await sb.from('candidati').update({ stato: 'scartato' }).eq('stallo_id', it.id); return; }
       const patch = { stato: 'rifiutato' }; if (qTab === 'utenti') patch.motivo_rifiuto = motivo;
       let { error } = await sb.from('stalli').update(patch).eq('id', it.id);
       if (error && 'motivo_rifiuto' in patch && /motivo_rifiuto/.test(error.message)) { delete patch.motivo_rifiuto; ({ error } = await sb.from('stalli').update(patch).eq('id', it.id)); if (!error) alert('Rifiutato, ma il motivo non è stato salvato: manca ancora la colonna nel database (file supabase/08_mie_segnalazioni.sql).'); }
       if (error) throw error;
-    })) qFatto(kind() === 'cand' ? 'Scartato.' : qTab === 'nonce' ? 'Tolto dalla mappa.' : qTab === 'cand' ? 'Tolto dalla mappa.' : 'Rifiutato.');
+    })) qFatto(kind() === 'cand' ? 'Scartato.' : qTab === 'nonce' || qTab === 'dubbio' ? 'Tolto dalla mappa.' : qTab === 'cand' ? 'Tolto dalla mappa.' : 'Rifiutato.');
   }
   async function qReset() { const it = qSel; if (await qLavora('Salvo…', async () => { chk(await sb.from('candidati').update({ stato: 'nuovo' }).eq('id', it.id)); })) qFatto('Rimesso tra i da verificare.'); }
 
