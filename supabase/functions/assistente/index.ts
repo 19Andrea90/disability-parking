@@ -45,6 +45,20 @@ const SCHEMA = {
   required: ['dove', 'raggio', 'ver', 'cop', 'multi', 'regole', 'fuori_tema'],
 };
 
+// Esempi (domanda -> risposta) che il modello vede prima della domanda vera: lo tengono sulle regole meglio delle sole istruzioni.
+const N = { ver: false, cop: false, multi: false, regole: false, fuori_tema: false };
+const ESEMPI: [string, unknown][] = [
+  ['devo andare in via Roma 10 a Gorizia', { dove: { tipo: 'indirizzo', testo: 'Via Roma 10, Gorizia', categoria: '' }, raggio: 300, ...N }],
+  ['I need two spots near the train station', { dove: { tipo: 'categoria', testo: '', categoria: 'stazioni' }, raggio: 300, ...N, multi: true }],
+  ['una farmacia qui vicino, faccio fatica a camminare', { dove: { tipo: 'categoria', testo: '', categoria: 'farmacie' }, raggio: 150, ...N }],
+  ['Wo kann ich am Dom in Mailand parken? Nur sichere Plätze', { dove: { tipo: 'indirizzo', testo: 'Duomo, Milano', categoria: '' }, raggio: 300, ...N, ver: true }],
+  ['parcheggio vicino a me, posso camminare un po\'', { dove: { tipo: 'vicino_a_me', testo: '', categoria: '' }, raggio: 500, ...N }],
+  ['domani vado all\'ospedale di Udine e piove', { dove: { tipo: 'indirizzo', testo: 'Ospedale Santa Maria della Misericordia, Udine', categoria: '' }, raggio: 300, ...N, cop: true }],
+  ['si paga sulle strisce blu a Trieste?', { dove: { tipo: 'indirizzo', testo: 'Trieste', categoria: '' }, raggio: 300, ...N, regole: true }],
+  ['che tempo fa domani?', { dove: { tipo: 'nessuno', testo: '', categoria: '' }, raggio: 300, ...N, fuori_tema: true }],
+];
+const MSG_ESEMPI = ESEMPI.flatMap(([d, r]) => [{ role: 'user', content: d }, { role: 'assistant', content: JSON.stringify(r) }]);
+
 async function impronta(s: string): Promise<string> {
   const h = new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(s)));
   return Array.from(h.slice(0, 16), (b) => b.toString(16).padStart(2, '0')).join('');
@@ -89,7 +103,7 @@ Deno.serve(async (req) => {
   try {
     const r = await fetch(`https://api.cloudflare.com/client/v4/accounts/${conto}/ai/run/${modello}`, {
       method: 'POST', headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' },
-      body: JSON.stringify({ messages: [{ role: 'system', content: SISTEMA }, { role: 'user', content: testo }], response_format: { type: 'json_schema', json_schema: SCHEMA }, max_tokens: 200, temperature: 0 }),
+      body: JSON.stringify({ messages: [{ role: 'system', content: SISTEMA }, ...MSG_ESEMPI, { role: 'user', content: testo }], response_format: { type: 'json_schema', json_schema: SCHEMA }, max_tokens: 200, temperature: 0 }),
     });
     if (!r.ok) { console.error('assistente: Workers AI', r.status); return risp({ errore: 'non disponibile' }, 502); }
     const j = await r.json();
