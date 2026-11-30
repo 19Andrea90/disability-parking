@@ -131,6 +131,19 @@ footer .fine{flex-basis:100%;border-top:1px solid rgba(255,255,255,.14);padding-
   .riga{grid-template-columns:118px 1fr 54px;font-size:15px}
 }
 @media (max-width:520px){.conta{gap:22px}.conta div b{font-size:30px}.fonti{grid-template-columns:1fr}.btn{width:100%;justify-content:center}header .btn{width:auto}}
+.burger{display:none;width:48px;height:48px;border:0;border-radius:12px;background:var(--soft);color:var(--blu);align-items:center;justify-content:center;cursor:pointer;flex:none}
+.burger svg{width:24px;height:24px}
+.burger:focus-visible,.menu-tel a:focus-visible{outline:3px solid var(--giallo);outline-offset:2px}
+.menu-tel{border-top:1px solid var(--line);background:#fff;box-shadow:0 12px 24px rgba(11,31,68,.10);max-height:calc(100vh - 68px);overflow:auto}
+.mt-in{max-width:1120px;margin:0 auto;padding:4px 20px 20px}
+.mt-t{font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:16px 0 4px}
+.mt-l a{display:flex;align-items:center;min-height:48px;border-bottom:1px solid var(--soft);font-weight:700;font-size:18px;color:var(--ink);text-decoration:none}
+.mt-l a:last-child{border-bottom:0}
+.mt-lingue{display:flex;gap:8px;flex-wrap:wrap;padding-top:14px}
+.mt-lingue a{min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--line);display:flex;align-items:center;font-weight:700;color:var(--ink);text-decoration:none}
+.mt-lingue a[aria-current]{border:2px solid var(--blu)}
+@media (max-width:900px){.burger{display:inline-flex}header .wrap{gap:10px}}
+@media (min-width:901px){.menu-tel{display:none!important}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
@@ -154,6 +167,16 @@ footer .fine{flex-basis:100%;border-top:1px solid rgba(255,255,255,.14);padding-
       <a href="#come">How it works</a><a href="#funzioni">Features</a><a href="#numeri">Coverage</a><a href="#dati">The data</a><a href="#sostieni">Support</a>
     </nav>
     <a class="btn giallo piccolo" href="#scarica">Download</a>
+    <button class="burger" type="button" aria-expanded="false" aria-controls="menu-tel" aria-label="Open the menu" data-apri="Open the menu" data-chiudi="Close the menu"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  </div>
+  <div id="menu-tel" class="menu-tel" hidden>
+    <div class="mt-in">
+      <p class="mt-t">On this page</p>
+      <div class="mt-l"><a href="#come">How it works</a><a href="#funzioni">Features</a><a href="#numeri">Coverage</a><a href="#dati">The data</a><a href="#sostieni">Support</a></div>
+      <p class="mt-t">Other pages</p>
+      <div class="mt-l"><a href="../faq.html">FAQ (Italian)</a><a href="../novita.html">What's new (Italian)</a><a class="mt-web" href="https://sostabile.it/app/?lang=en">Open the web version</a></div>
+      <div class="mt-lingue"><a href="../" lang="it">Italiano</a><a href="./" aria-current="page" lang="en">English</a><a href="../de/" lang="de">Deutsch</a></div>
+    </div>
   </div>
 </header>
 
@@ -329,6 +352,7 @@ footer .fine{flex-basis:100%;border-top:1px solid rgba(255,255,255,.14);padding-
   }).catch(function () {});
 })();
 </script>
+<script>(function(){var b=document.querySelector('.burger'),m=document.getElementById('menu-tel');if(!b||!m)return;function set(o){m.hidden=!o;b.setAttribute('aria-expanded',String(o));b.setAttribute('aria-label',o?b.dataset.chiudi:b.dataset.apri);b.querySelector('path').setAttribute('d',o?'M6 6l12 12M18 6L6 18':'M4 7h16M4 12h16M4 17h16')}b.addEventListener('click',function(){set(m.hidden)});m.addEventListener('click',function(e){if(e.target.closest('a'))set(false)});document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!m.hidden){set(false);b.focus()}})})();</script>
 <script>(function(){try{var q=/[?&]app=1/.test(location.search);if(q)sessionStorage.setItem("dp.app","1");if(q||sessionStorage.getItem("dp.app")){document.querySelectorAll('a[href*="ko-fi.com"]').forEach(function(a){a.remove()});var g=document.querySelector('#sostieni .box.g');if(g)g.remove()}}catch(e){}})();</script>
 </body>
 </html>

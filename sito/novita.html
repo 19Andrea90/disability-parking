@@ -21,10 +21,20 @@ li{margin:6px 0}
 a{color:#0b2a5b;font-weight:700}
 .ver{border-left:4px solid #ffcc00;padding:2px 0 2px 18px;margin:34px 0}.ver h2{margin:0 0 2px}.ver .data{color:#4a5668;font-size:16px;margin:0 0 10px}.ver h3{font-size:18px;margin:14px 0 4px}
 .piede{border-top:1px solid #d9dfe8;margin-top:48px;padding-top:18px;font-size:16px}.piede a{margin-right:18px;display:inline-block}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;position:relative}
+.burger{width:48px;height:48px;border:0;border-radius:12px;background:rgba(255,255,255,.14);color:#fff;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;flex:none}
+.burger svg{width:24px;height:24px}
+.burger:focus-visible,.menu-tel a:focus-visible{outline:3px solid #ffcc00;outline-offset:2px}
+.menu-tel{position:absolute;left:0;right:0;top:100%;z-index:20;background:#fff;color:#0b1f44;border-bottom:1px solid #d9dfe8;box-shadow:0 12px 24px rgba(11,31,68,.14);max-height:calc(100vh - 92px);overflow:auto}
+.mt-in{max-width:760px;margin:0 auto;padding:8px 20px 20px}
+.mt-l a{display:flex;align-items:center;min-height:48px;border-bottom:1px solid #eef2f8;font-weight:700;font-size:18px;color:#0b1f44;text-decoration:none}
+.mt-l a:last-child{border-bottom:0}
+.mt-l a[aria-current]{color:#4a5668}
 </style>
 </head>
 <body>
-<header><a href="./"><img src="icona.png" alt="">SostAbile</a></header>
+<header><a href="./"><img src="icona.png" alt="">SostAbile</a><button class="burger" type="button" aria-expanded="false" aria-controls="menu-tel" aria-label="Apri il menu" data-apri="Apri il menu" data-chiudi="Chiudi il menu"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+<div id="menu-tel" class="menu-tel" hidden><div class="mt-in"><div class="mt-l"><a href="./">Pagina principale</a><a href="./#come">Come funziona</a><a href="faq.html">Domande frequenti</a><a href="novita.html" aria-current="page">Novità</a><a href="fonti.html">Fonti dei dati</a><a href="privacy.html">Privacy</a><a href="condizioni.html">Condizioni d'uso</a><a href="https://sostabile.it/app/">Apri la versione web</a></div></div></div></header>
 <main>
 <h1>Novità</h1>
 <p class="sub">Cosa è cambiato in SostAbile, dalla versione più recente alla prima. Ogni novità vale per l'app Android e per la versione web, se non è scritto diversamente.</p>
@@ -202,5 +212,6 @@ a{color:#0b2a5b;font-weight:700}
 <p class="piede"><a href="faq.html">Domande frequenti</a><a href="novita.html">Novità</a><a href="fonti.html">Fonti dei dati</a><a href="privacy.html">Privacy</a><a href="condizioni.html">Condizioni d'uso</a><a href="./">Torna al sito</a></p>
 </main>
 <script>(function(){try{var q=/[?&]app=1/.test(location.search);if(q)sessionStorage.setItem("dp.app","1");if(q||sessionStorage.getItem("dp.app")){document.querySelectorAll('a[href*="ko-fi.com"]').forEach(function(a){a.remove()})}}catch(e){}})();</script>
+<script>(function(){var b=document.querySelector('.burger'),m=document.getElementById('menu-tel');if(!b||!m)return;function set(o){m.hidden=!o;b.setAttribute('aria-expanded',String(o));b.setAttribute('aria-label',o?b.dataset.chiudi:b.dataset.apri);b.querySelector('path').setAttribute('d',o?'M6 6l12 12M18 6L6 18':'M4 7h16M4 12h16M4 17h16')}b.addEventListener('click',function(){set(m.hidden)});m.addEventListener('click',function(e){if(e.target.closest('a'))set(false)});document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!m.hidden){set(false);b.focus()}})})();</script>
 </body>
 </html>
