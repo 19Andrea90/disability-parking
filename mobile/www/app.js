@@ -787,8 +787,8 @@
   // tasto Indietro del telefono: chiude la scheda; sulla mappa mette l'app in secondo piano
   (function () {
     const cap = window.Capacitor, App = cap && cap.isNativePlatform && cap.isNativePlatform() && cap.Plugins && cap.Plugins.App;
-    if (App) App.addListener('backButton', () => { if (!$('#aggiorna').hidden || !$('#welcome').hidden) App.exitApp(); else if (!$('#velo-conf').hidden) $('#vc-no').click(); else if (!$('#velo-ind').hidden) chiudiAvvisoInd(); else if (!$('#velo-luogo').hidden) $('#velo-luogo').hidden = true; else if (!$('#regole').hidden) $('#regole').hidden = true; else if (!$('#contrib').hidden) $('#contrib').hidden = true; else if (!$('#zone').hidden) $('#zone').hidden = true; else if (!$('#assist').hidden) $('#assist').hidden = true; else if (!$('#velo-n').hidden) $('#vn-no').click(); else if (!$('#velo-nav').hidden) $('#vnv-no').click(); else if (probAperto()) probChiudi(); else if (fgStato) fgChiudi(); else if (!$('#nuova').hidden) $('#nuova').hidden = true; else if (!$('#elimina').hidden) $('#elimina').hidden = true; else if (!$('#dati').hidden) $('#dati').hidden = true; else if (!$('#fonti').hidden) $('#fonti').hidden = true; else if (!$('#segn').hidden) $('#segn').hidden = true; else if (!$('#sugg').hidden) $('#sugg').hidden = true; else if (!$('#regole').hidden) $('#regole').hidden = true; else if (!$('#voto').hidden) $('#voto').hidden = true; else if (!$('#profilo').hidden) $('#profilo').hidden = true; else if (!$('#search').hidden) { if (catAperta) inizio(); else chiudiRicerca(); } else if (!$('#account').hidden) chiudiAccount(); else if (!$('#menu').hidden) $('#menu').hidden = true; else if (selId) chiudiScheda(true); else if (aggiungo) chiudiAggiungi(); else if (dest) chiudiDest(); else if (App.minimizeApp) App.minimizeApp(); else App.exitApp(); });
-    else window.addEventListener('keydown', (e) => { if (e.key === 'Escape') { if (!$('#velo-conf').hidden) $('#vc-no').click(); else if (!$('#velo-luogo').hidden) $('#velo-luogo').hidden = true; else if (!$('#velo-ind').hidden) chiudiAvvisoInd(); else if (probAperto()) probChiudi(); else if (fgStato) fgChiudi(); else chiudiScheda(true); } });
+    if (App) App.addListener('backButton', () => { if (!$('#aggiorna').hidden || !$('#welcome').hidden) App.exitApp(); else if (!$('#velo-conf').hidden) $('#vc-no').click(); else if (!$('#as-cron').hidden) cronChiudi(); else if (!$('#velo-ind').hidden) chiudiAvvisoInd(); else if (!$('#velo-luogo').hidden) $('#velo-luogo').hidden = true; else if (!$('#regole').hidden) $('#regole').hidden = true; else if (!$('#contrib').hidden) $('#contrib').hidden = true; else if (!$('#zone').hidden) $('#zone').hidden = true; else if (!$('#assist').hidden) $('#assist').hidden = true; else if (!$('#velo-n').hidden) $('#vn-no').click(); else if (!$('#velo-nav').hidden) $('#vnv-no').click(); else if (probAperto()) probChiudi(); else if (fgStato) fgChiudi(); else if (!$('#nuova').hidden) $('#nuova').hidden = true; else if (!$('#elimina').hidden) $('#elimina').hidden = true; else if (!$('#dati').hidden) $('#dati').hidden = true; else if (!$('#fonti').hidden) $('#fonti').hidden = true; else if (!$('#segn').hidden) $('#segn').hidden = true; else if (!$('#sugg').hidden) $('#sugg').hidden = true; else if (!$('#regole').hidden) $('#regole').hidden = true; else if (!$('#voto').hidden) $('#voto').hidden = true; else if (!$('#profilo').hidden) $('#profilo').hidden = true; else if (!$('#search').hidden) { if (catAperta) inizio(); else chiudiRicerca(); } else if (!$('#account').hidden) chiudiAccount(); else if (!$('#menu').hidden) $('#menu').hidden = true; else if (selId) chiudiScheda(true); else if (aggiungo) chiudiAggiungi(); else if (dest) chiudiDest(); else if (App.minimizeApp) App.minimizeApp(); else App.exitApp(); });
+    else window.addEventListener('keydown', (e) => { if (e.key === 'Escape') { if (!$('#velo-conf').hidden) $('#vc-no').click(); else if (!$('#as-cron').hidden) cronChiudi(); else if (!$('#velo-luogo').hidden) $('#velo-luogo').hidden = true; else if (!$('#velo-ind').hidden) chiudiAvvisoInd(); else if (probAperto()) probChiudi(); else if (fgStato) fgChiudi(); else chiudiScheda(true); } });
   })();
   $('#c-close').onclick = () => chiudiScheda(false);
   $('#c-nav').onclick = () => naviga(stalli.get(selId));
@@ -2017,12 +2017,12 @@
     const z = zoneSalvate().map((x) => ({ nome: x.nome || null, stalli: x.rows.length, scaricata: x.t ? new Date(x.t).toISOString() : null }));
     const o = {
       app: 'SostAbile', creato: new Date().toISOString(), versione: window.DP_VERSIONE || null,
-      nota: 'Tutti i dati che SostAbile conserva su di te. Spostamenti e domande scritte a «Chiedi a SostAbile» non vengono registrati.',
+      nota: 'Tutti i dati che SostAbile conserva su di te. Gli spostamenti non vengono registrati; le chat con «Chiedi a SostAbile» restano solo sul telefono.',
       telefono: {
         codice_dispositivo: deviceId, altri_dispositivi_collegati: dispositivi().filter((d) => d !== deviceId),
         luoghi: luoghi(), posti_salvati: [...salvati.values()], ricerche_recenti: ls.get('dp.recenti', []),
         contrassegno: profilo(), foto_contrassegno: ls.get('dp.contrassegno', '') || null, posizione_auto: ls.get('dp.auto', null),
-        conferme_date: ls.get('dp.conf', {}), zone_senza_rete: z, avvisi_email: avvisi(),
+        conferme_date: ls.get('dp.conf', {}), zone_senza_rete: z, avvisi_email: avvisi(), chat_chiedi_a_sostabile: ls.get('dp.chat', []),
         impostazioni: { lingua: linguaScelta() || 'come il telefono', navigatore: navPref(), raggio: ls.get('dp.raggio', null), statistiche_anonime: statAttive(), condizioni_accettate: ls.get('dp.condizioni', null), valutazione: ls.get('dp.voto', null) },
       },
     };
@@ -2167,8 +2167,8 @@
   let asAI = false; configApp.then((c) => { asAI = !!(c && c.assistente_ai === true); });
   const ESIG = [['vicinissimo', 'Il più vicino possibile (150 m)'], ['cammino', 'Posso camminare un po\' (500 m)'], ['ver', 'Solo posti sicuri (ufficiali o verificati)'], ['cop', 'Al coperto'], ['multi', 'Almeno 2 posti affiancati']];
   function asScorri() { const l = $('#as-log'); requestAnimationFrame(() => { l.scrollTop = l.scrollHeight; const p = $('#assist'); p.scrollTop = p.scrollHeight; }); }
-  function asBot(html, scelte) { document.querySelectorAll('#as-log .as-sc').forEach((x) => x.remove()); $('#as-log').insertAdjacentHTML('beforeend', `<div class="as-b${/as-attesa-t/.test(html) ? ' as-attesa' : ''}">${html}</div>${scelte ? `<div class="as-sc">${scelte}</div>` : ''}`); asScorri(); }
-  function asMe(t) { document.querySelectorAll('#as-log .as-sc').forEach((x) => x.remove()); $('#as-log').insertAdjacentHTML('beforeend', `<div class="as-me">${esc(t)}</div>`); asScorri(); }
+  function asBot(html, scelte) { document.querySelectorAll('#as-log .as-sc').forEach((x) => x.remove()); const att = /as-attesa-t/.test(html); $('#as-log').insertAdjacentHTML('beforeend', `<div class="as-b${att ? ' as-attesa' : ''}">${html}</div>${scelte ? `<div class="as-sc">${scelte}</div>` : ''}`); if (!att) chatRegistra('b', html); asScorri(); }
+  function asMe(t) { document.querySelectorAll('#as-log .as-sc').forEach((x) => x.remove()); $('#as-log').insertAdjacentHTML('beforeend', `<div class="as-me">${esc(t)}</div>`); chatRegistra('u', t); asScorri(); }
   const asBtn = (k, t, ic) => `<button class="as-o" data-as="${esc(k)}">${ic ? icon(ic) : ''}<span>${esc(t)}</span></button>`;
   function asDove() {
     const r = ls.get('dp.recenti', []).slice(0, 2), lg = ['casa', 'lavoro'].filter((k) => luogoDi(k)).concat(altriLuoghi().map((x) => 'p:' + x.id));
@@ -2176,10 +2176,62 @@
       asBtn('vicino', 'Vicino a me', 'locate') + lg.map((k) => asBtn('luogo:' + k, nomeLuogo(k), icLuogo(k))).join('') + r.map((x, i) => asBtn('rec:' + i, x.t, 'clock')).join('') + asBtn('cat', 'Un tipo di luogo (ospedale, farmacia…)', 'ospedale') + asBtn('scrivi', 'Scrivo l\'indirizzo', 'search'));
   }
   function apriAssistente() {
-    Object.assign(as, { dest: null, raggio: raggio, ver: false, cop: false, multi: false, ris: [], luoghi: [], cat: null, auto: false });
-    $('#as-chat').hidden = !asAI; $('#as-t').value = '';
-    $('#as-log').innerHTML = ''; $('#assist').hidden = false; $('#as-tit').focus({ preventScroll: true }); asDove();
+    $('#as-chat').hidden = !asAI; $('#as-t').value = ''; $('#assist').hidden = false; $('#as-tit').focus({ preventScroll: true });
+    const ult = chatTutte().sort((a, b) => b.agg - a.agg)[0]; // la chat di poco fa si riapre; dopo mezz'ora se ne inizia una nuova
+    if (ult && Date.now() - ult.agg < 30 * 60000) chatApri(ult.id); else chatNuova();
   }
+  // ---------- cronologia di «Chiedi a SostAbile»: solo su questo telefono (dp.chat), mai sul server ----------
+  // Per ogni chat: titolo (la prima richiesta), messaggi in testo semplice (le risposte senza pulsanti, max 400 caratteri) e l'ultima
+  // richiesta scritta, per «Cerca di nuovo» (i posti si cercano di nuovo: quelli di allora potrebbero essere cambiati).
+  const CHAT_MAX = 30, CHAT_GIORNI = 90, CHAT_MSG = 60;
+  const chatTutte = () => { const v = ls.get('dp.chat', []), lim = Date.now() - CHAT_GIORNI * 864e5; return Array.isArray(v) ? v.filter((c) => c && c.id && c.agg > lim && Array.isArray(c.m)) : []; };
+  const chatScrivi = (v) => ls.set('dp.chat', v.sort((a, b) => b.agg - a.agg).slice(0, CHAT_MAX));
+  let chatCorr = null, chatMuto = false;
+  const testoDi = (html) => { const d = document.createElement('div'); d.innerHTML = String(html).replace(/></g, '> <'); d.querySelectorAll('.as-fonte, .ic, svg').forEach((x) => x.remove()); return (d.textContent || '').replace(/\s+/g, ' ').trim(); };
+  function chatRegistra(r, x) {
+    if (chatMuto) return; x = r === 'b' ? testoDi(x) : String(x || '').replace(/\s+/g, ' ').trim(); if (!x) return;
+    const v = chatTutte(); let c = chatCorr && v.find((y) => y.id === chatCorr);
+    if (!c) { if (r !== 'u') return; c = { id: 'c' + Date.now().toString(36) + Math.random().toString(36).slice(2, 5), t: x.slice(0, 60), creata: Date.now(), agg: Date.now(), m: [] }; v.push(c); chatCorr = c.id; }
+    c.m.push({ r, x: x.slice(0, 400), o: Date.now() }); if (c.m.length > CHAT_MSG) c.m = c.m.slice(-CHAT_MSG); c.agg = Date.now();
+    if (r === 'u' && as.ultima && x === as.ultima) c.q = as.ultima;
+    chatScrivi(v);
+  }
+  const ora = (t) => new Date(t).toLocaleTimeString(LOCALE, { hour: '2-digit', minute: '2-digit' });
+  function giorno(t) { const d = new Date(t), o = new Date(); o.setHours(0, 0, 0, 0); const g = Math.round((o - new Date(d.getFullYear(), d.getMonth(), d.getDate())) / 864e5); return g <= 0 ? 'Oggi' : g === 1 ? 'Ieri' : d.toLocaleDateString(LOCALE, { weekday: 'short', day: '2-digit', month: '2-digit' }); }
+  function chatNuova() {
+    chatCorr = null; Object.assign(as, { dest: null, raggio: raggio, ver: false, cop: false, multi: false, ris: [], luoghi: [], cat: null, auto: false, ultima: '' });
+    $('#as-log').innerHTML = ''; asDove();
+  }
+  function chatApri(id) {
+    const c = chatTutte().find((x) => x.id === id); if (!c) { chatNuova(); return; }
+    chatNuova(); chatCorr = c.id; as.ultima = c.q || '';
+    let h = '', gUlt = '';
+    for (const m of c.m) { const g = giorno(m.o); if (g !== gUlt) { h += `<div class="as-data">${esc(g)}, ${esc(ora(m.o))}</div>`; gUlt = g; } h += m.r === 'u' ? `<div class="as-me">${esc(m.x)}</div>` : `<div class="as-b">${esc(m.x)}</div>`; }
+    $('#as-log').innerHTML = h;
+    chatMuto = true; asBot('Vuoi continuare da qui? Scrivi una nuova richiesta oppure scegli.', (c.q ? asBtn('rifai', 'Cerca di nuovo', 'aggiorna') : '') + asBtn('ancora', 'Cerca un posto', 'search') + asBtn('nuovachat', 'Nuova chat', 'plus')); chatMuto = false;
+  }
+  function cronDisegna() {
+    const v = chatTutte().sort((a, b) => b.agg - a.agg), oggi = new Date(); oggi.setHours(0, 0, 0, 0);
+    const gruppo = (c) => { const g = Math.floor((oggi - new Date(c.agg).setHours(0, 0, 0, 0)) / 864e5); return g <= 0 ? 'Oggi' : g === 1 ? 'Ieri' : g < 7 ? 'Questa settimana' : 'Più vecchie'; };
+    if (!v.length) { $('#as-cron-l').innerHTML = '<p class="cr-vuoto">Nessuna richiesta per ora. Le chat che fai restano qui, solo su questo telefono.</p>'; $('#as-cron-tutto').hidden = true; return; }
+    $('#as-cron-tutto').hidden = false; const gr = {};
+    v.forEach((c) => { (gr[gruppo(c)] = gr[gruppo(c)] || []).push(c); });
+    $('#as-cron-l').innerHTML = ['Oggi', 'Ieri', 'Questa settimana', 'Più vecchie'].filter((g) => gr[g]).map((g) => `<div class="cr-g"><span>${g}</span>${gr[g].map((c) => {
+      const quando = g === 'Oggi' || g === 'Ieri' ? ora(c.agg) : new Date(c.agg).toLocaleDateString(LOCALE, { weekday: 'short', day: '2-digit', month: '2-digit' }), n = c.m.length;
+      return `<div class="cr-i${c.id === chatCorr ? ' att' : ''}"><button class="ap" data-cr="${esc(c.id)}"${c.id === chatCorr ? ' aria-current="true"' : ''}><b>${esc(c.t)}</b><span>${esc(quando)} · ${n === 1 ? '1 messaggio' : n + ' messaggi'}</span></button><button class="el" data-cr-via="${esc(c.id)}" aria-label="Elimina «${esc(c.t)}»">${icon('cestino')}</button></div>`;
+    }).join('')}</div>`).join('');
+  }
+  function cronApri() { cronDisegna(); $('#as-cron').hidden = false; $('#as-menu').setAttribute('aria-expanded', 'true'); $('#as-cron-t').focus({ preventScroll: true }); }
+  function cronChiudi() { $('#as-cron').hidden = true; $('#as-menu').setAttribute('aria-expanded', 'false'); }
+  $('#as-menu').onclick = cronApri; $('#as-cron-x').onclick = cronChiudi; $('#as-cron .as-cv').onclick = cronChiudi;
+  $('#as-nuova').onclick = () => { chatNuova(); $('#as-t').value = ''; };
+  $('#as-cron-nuova').onclick = () => { cronChiudi(); chatNuova(); };
+  $('#as-cron-l').addEventListener('click', (e) => {
+    const a = e.target.closest('[data-cr]'), d = e.target.closest('[data-cr-via]');
+    if (a) { cronChiudi(); chatApri(a.dataset.cr); return; }
+    if (d) { const id = d.dataset.crVia, c = chatTutte().find((x) => x.id === id); chiediConferma('Eliminare questa chat?', `«${c ? c.t : ''}» sparisce da questo telefono. Non si può annullare.`, 'Elimina').then((si) => { if (!si) return; chatScrivi(chatTutte().filter((x) => x.id !== id)); if (chatCorr === id) chatNuova(); cronDisegna(); }); }
+  });
+  $('#as-cron-tutto').onclick = () => chiediConferma('Cancellare tutte le richieste?', 'Spariscono tutte le chat con «Chiedi a SostAbile» salvate su questo telefono. Non si può annullare.', 'Cancella tutto').then((si) => { if (!si) return; ls.set('dp.chat', []); chatNuova(); cronDisegna(); });
   function asScelto(d) { as.dest = d; asMe(d.t); if (as.auto) { as.auto = false; asCerca(true); } else asEsigenze(); }
   function asEsigenze() {
     const on = (k) => k === 'vicinissimo' ? as.raggio <= 150 : k === 'cammino' ? as.raggio >= 500 : as[k];
@@ -2235,6 +2287,8 @@
       if (a === 'segnala') { seguo = false; apriAggiungi(); } else if (a === 'zone') apriZone(); else if (a === 'dati') apriDati(); else if (a === 'sugg') apriSuggerimento();
       return;
     }
+    if (k === 'rifai') { if (as.ultima) asChiedi(as.ultima); return; }
+    if (k === 'nuovachat') { chatNuova(); return; }
     if (k === 'cerca') { asCerca(); return; }
     if (k === 'vicino') { asVicino(); return; }
     if (k.startsWith('luogo:')) { const q = k.slice(6), l = luogoDi(q); if (l) asScelto(Object.assign({}, l, { k: q, t: nomeLuogo(q), sub: l.t })); return; }
@@ -2276,7 +2330,7 @@
     { id: 'cosa', t: 'Che cos\'è SostAbile', r: 'È una mappa dei parcheggi riservati alle persone con disabilità in tutta Italia: ti mostra il posto più vicino a te o alla tua destinazione e ti porta lì con il navigatore.', c: { sostabile: 1, 'a cosa serve': 2, 'cos e': 1, 'what is': 1, 'was ist': 1, 'come funziona': 3, 'how does it work': 3, 'wie funktioniert': 3 } },
     { id: 'cerca', t: 'Trovare un posto vicino alla destinazione', r: 'Tocca «Dove vai?» e scrivi un indirizzo, un luogo o una città. Vedi i posti in ordine di distanza a piedi dalla destinazione; puoi cambiare il raggio e usare i filtri Verificati, Coperti e 2+ posti.', c: { 'come trovo': 3, 'come cerco': 3, 'come faccio a trovare': 3, 'come si cerca': 3, 'how do i find': 3, 'how to find': 3, 'wie finde': 3, filtr: 1, raggio: 1, filter: 1, radius: 1 } },
     { id: 'porta', t: 'Arrivare fino al posto', r: 'Tocca «Portami lì»: si apre Google Maps o Waze con la navigazione già pronta. Il navigatore lo scegli in «I tuoi posti» › Impostazioni › Navigatore. Se il posto è occupato, con un tocco passi al successivo.', c: { navigator: 4, navigazion: 4, 'google maps': 3, waze: 3, 'portami li': 2, indicazioni: 2, percorso: 1, navigation: 3, directions: 2, navi: 1 } },
-    { id: 'chiedi', t: 'Chiedere a SostAbile con parole tue', r: 'Scrivi dove devi andare e cosa ti serve, per esempio «domani vado all\'ospedale di Udine, mi serve un posto coperto»: SostAbile capisce il luogo e le esigenze e ti propone gli stalli dalla mappa. Quello che scrivi non viene salvato.', c: { assistente: 3, chatbot: 3, 'intelligenza artificiale': 3, 'parole mie': 2, chiedere: 1, assistant: 3, 'artificial intelligence': 3, assistent: 3 } },
+    { id: 'chiedi', t: 'Chiedere a SostAbile con parole tue', r: 'Scrivi dove devi andare e cosa ti serve, per esempio «domani vado all\'ospedale di Udine, mi serve un posto coperto»: SostAbile capisce il luogo e le esigenze e ti propone gli stalli dalla mappa. Le chat restano solo sul telefono: le trovi nel menu in alto.', c: { assistente: 3, chatbot: 3, 'intelligenza artificiale': 3, 'parole mie': 2, chiedere: 1, assistant: 3, 'artificial intelligence': 3, assistent: 3 } },
     { id: 'zone', t: 'Usare l\'app senza internet', r: 'In «I tuoi posti» › Impostazioni › Usa senza rete scarichi gli stalli di una zona di circa 5 × 5 km, fino a 5 zone. La zona della destinazione si scarica da sola quando cerchi un posto.', c: { 'senza rete': 4, 'senza internet': 4, offline: 4, 'senza connessione': 4, 'senza segnale': 4, 'non c e campo': 3, 'without internet': 4, 'no internet': 4, 'ohne internet': 4, 'ohne netz': 4, 'scaricare la mappa': 3, 'scaricare una zona': 3 }, a: ['zone', 'Usa senza rete', 'scarica'] },
     { id: 'iphone', t: 'SostAbile su iPhone', r: 'Funziona dal browser: apri sostabile.it/app con Safari, tocca Condividi e poi «Aggiungi alla schermata Home». Un\'app vera e propria per iPhone non c\'è ancora.', c: { iphone: 4, ios: 4, apple: 3, safari: 3, ipad: 4, 'app store': 4 } },
     { id: 'lingua', t: 'Le lingue dell\'app', r: 'Italiano, inglese e tedesco. Di base l\'app segue la lingua del telefono; la cambi in «I tuoi posti» › Impostazioni › Lingua.', c: { lingua: 3, lingue: 3, inglese: 3, tedesco: 3, language: 3, english: 3, german: 3, sprache: 3, englisch: 3, deutsch: 3 } },
@@ -2287,7 +2341,7 @@
     { id: 'regole', t: 'Strisce blu, disco orario e ZTL', r: 'Con il contrassegno sosti gratis sulle strisce blu (art. 188 del Codice della strada); parcheggi privati in struttura, aeroporti e stazioni possono avere regole proprie. Nelle zone a disco orario non hai limiti di tempo. Nelle ZTL puoi circolare, ma di solito va comunicata prima la targa al Comune.', c: { 'strisce blu': 5, 'disco orario': 5, ztl: 5, pagare: 2, gratis: 1, ticket: 2, parchimetro: 4, 'quanto posso restare': 4, 'blue lines': 5, 'pay': 2, 'parking meter': 4, 'blaue zone': 5, parkuhr: 4, bezahlen: 2, regol: 2, rules: 2, regeln: 2 }, a: ['regole0', 'Regole della sosta', 'shield'] },
     { id: 'targa', t: 'Posti con un numero o una targa', r: 'Uno stallo con un numero o una targa è personalizzato: lo può usare solo la persona a cui è assegnato. Per questo non li mostriamo sulla mappa.', c: { targa: 4, personalizzat: 4, 'con il numero': 2, 'con un numero': 2, 'licence plate': 4, 'license plate': 4, kennzeichen: 4 } },
     { id: 'account', t: 'Serve un account?', r: 'No, è facoltativo: senza account l\'app funziona in tutto. Con un account ritrovi i tuoi posti su ogni telefono, ricevi l\'avviso prima che scada il contrassegno e segui le tue segnalazioni.', c: { account: 3, registr: 3, accedere: 2, login: 3, password: 3, iscriver: 3, 'sign up': 3, konto: 3, anmeld: 3 } },
-    { id: 'dati', t: 'I tuoi dati e la privacy', r: 'Non registriamo i tuoi spostamenti né quello che scrivi qui. In «I tuoi posti» › Scarica i miei dati ottieni un file con tutto quello che conserviamo su di te; l\'account lo puoi eliminare quando vuoi.', c: { privacy: 4, 'miei dati': 4, 'i dati': 1, gdpr: 4, tracci: 3, 'eliminare l account': 4, 'cancellare l account': 4, 'cancellare i': 2, 'my data': 4, 'delete my account': 4, datenschutz: 4, 'meine daten': 4 }, a: ['dati', 'Scarica i miei dati', 'scarica'] },
+    { id: 'dati', t: 'I tuoi dati e la privacy', r: 'Non registriamo i tuoi spostamenti e le chat restano solo sul telefono. In «I tuoi posti» › Scarica i miei dati ottieni un file con tutto quello che conserviamo su di te; l\'account lo puoi eliminare quando vuoi.', c: { privacy: 4, 'miei dati': 4, 'i dati': 1, gdpr: 4, tracci: 3, 'eliminare l account': 4, 'cancellare l account': 4, 'cancellare i': 2, 'my data': 4, 'delete my account': 4, datenschutz: 4, 'meine daten': 4 }, a: ['dati', 'Scarica i miei dati', 'scarica'] },
     { id: 'costo', t: 'Quanto costa', r: 'Oggi SostAbile è gratuita e senza pubblicità. Se in futuro arriveranno servizi a pagamento, saranno indicati chiaramente prima di usarli.', c: { 'quanto costa': 5, 'e gratis': 3, 'e gratuita': 4, 'a pagamento': 3, abbonament: 3, pubblicita: 3, 'how much': 4, 'is it free': 4, 'was kostet': 4, kostenlos: 3 } },
     { id: 'comuni', t: 'Comuni e associazioni', r: 'Scrivici a info@sostabile.it: ai Comuni chiediamo l\'elenco aggiornato degli stalli riservati, anche solo con gli indirizzi, e lo mettiamo in mappa noi. Con le associazioni possiamo far conoscere l\'app e raccogliere segnalazioni.', c: { comune: 2, associazion: 3, collabor: 3, 'sono un comune': 5, municipality: 3, association: 3, gemeinde: 3, verein: 3 } },
     { id: 'idea', t: 'Un\'idea o un errore nell\'app', r: 'Grazie! Usa «Suggerisci un miglioramento» in «I tuoi posti» oppure scrivi a info@sostabile.it.', c: { suggeriment: 4, idea: 3, 'non funziona': 4, bug: 4, migliorament: 3, migliorar: 2, contatt: 3, email: 2, 'doesn t work': 4, 'funktioniert nicht': 4, vorschlag: 4 }, a: ['sugg', 'Suggerisci un miglioramento', 'idea'] },
@@ -2313,7 +2367,7 @@
   }
   // Testo libero: la funzione Edge capisce dove e cosa serve; poi stesso percorso dei pulsanti, ma senza richiedere le esigenze.
   async function asChiedi(t, soloPosto) {
-    if (!soloPosto) { asMe(t); as.ultima = t; const h = aiutoTrova(t); if (h) { aiutoRispondi(h); return; } }
+    if (!soloPosto) { as.ultima = t; asMe(t); const h = aiutoTrova(t); if (h) { aiutoRispondi(h); return; } }
     asBot('<span class="muted as-attesa-t">Ci penso…</span>');
     let r = null, st = 0;
     try {

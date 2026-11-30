@@ -15,8 +15,8 @@
 <link rel="apple-touch-icon" href="icons/icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <title>SostAbile</title>
-<link rel="stylesheet" href="mobile/www/vendor/maplibre-gl.css?v=e52e77df">
-<link rel="stylesheet" href="mobile/www/app.css?v=e52e77df">
+<link rel="stylesheet" href="mobile/www/vendor/maplibre-gl.css?v=8844ca33">
+<link rel="stylesheet" href="mobile/www/app.css?v=8844ca33">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -28,6 +28,7 @@
     <symbol id="i-locate" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="8"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2"/></symbol>
     <symbol id="i-layers" viewBox="0 0 24 24"><path d="M12 3 3 8l9 5 9-5-9-5Z"/><path d="m3 12.5 9 5 9-5"/><path d="m3 16.5 9 5 9-5"/></symbol>
     <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
     <symbol id="i-chev" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></symbol>
     <symbol id="i-back" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></symbol>
     <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
@@ -354,7 +355,7 @@
 
 <!-- Chiedi a SostAbile: assistente guidato (le risposte vengono solo dai dati della mappa) -->
 <div id="assist" class="page" hidden aria-labelledby="as-tit">
-  <div class="p-top"><button id="as-back" aria-label="Torna alla mappa"><svg class="ic"><use href="#i-back"/></svg></button><h1 id="as-tit" tabindex="-1">Chiedi a SostAbile</h1></div>
+  <div class="p-top"><button id="as-back" aria-label="Torna alla mappa"><svg class="ic"><use href="#i-back"/></svg></button><h1 id="as-tit" tabindex="-1">Chiedi a SostAbile</h1><button id="as-nuova" aria-label="Nuova chat"><svg class="ic"><use href="#i-edit"/></svg></button><button id="as-menu" aria-label="Le tue richieste" aria-expanded="false" aria-controls="as-cron"><svg class="ic"><use href="#i-menu"/></svg></button></div>
   <div id="as-log" class="as-log" role="log" aria-live="polite"></div>
   <form id="as-chat" class="as-chat" hidden>
     <div class="as-riga">
@@ -364,6 +365,15 @@
     </div>
     <span class="muted small">Puoi chiedere un posto o come funziona l'app. Non scrivere dati sulla salute: per trovarti lo stallo bastano il luogo e le tue esigenze.</span>
   </form>
+  <div id="as-cron" class="as-cron" hidden>
+    <div class="as-cv"></div>
+    <nav class="as-cp" aria-labelledby="as-cron-t">
+      <div class="cr-top"><h2 id="as-cron-t" tabindex="-1">Le tue richieste</h2><button id="as-cron-x" aria-label="Chiudi"><svg class="ic"><use href="#i-x"/></svg></button></div>
+      <button id="as-cron-nuova" class="cr-nuova"><svg class="ic"><use href="#i-plus"/></svg><span>Nuova chat</span></button>
+      <div id="as-cron-l" class="cr-l"></div>
+      <div class="cr-fondo"><button id="as-cron-tutto" class="cr-tutto"><svg class="ic"><use href="#i-cestino"/></svg><span>Cancella tutte le richieste</span></button><span class="muted small">Restano solo su questo telefono, al massimo 3 mesi.</span></div>
+    </nav>
+  </div>
 </div>
 
 <!-- Nuovo posto tra i preferiti (o modifica): nome e icona, poi l'indirizzo dalla ricerca -->
@@ -484,7 +494,7 @@
       <li><b>Le tue segnalazioni e conferme:</b> i posti segnalati e a che punto sono, le risposte «c'è / non c'è più», i problemi segnalati;</li>
       <li><b>Punti e traguardi:</b> i tuoi contributi alla mappa;</li>
       <li><b>Account e impostazioni:</b> email dell'account, avvisi via email, scadenza del contrassegno, lingua.</li></ul></div>
-    <p class="small muted">Non registriamo i tuoi spostamenti né le domande scritte a «Chiedi a SostAbile»: per questo non sono nel file.</p>
+    <p class="small muted">Nel file ci sono anche le tue chat con «Chiedi a SostAbile», che restano solo su questo telefono. Non registriamo i tuoi spostamenti.</p>
     <div class="msg small muted" id="dt-msg" role="status"></div>
     <button class="bp" id="dt-go"><svg class="ic" aria-hidden="true"><use href="#i-scarica"/></svg>Scarica i miei dati</button>
     <p class="small muted" id="dt-nome">File sostabile-miei-dati.json</p>
@@ -532,11 +542,11 @@
   </div>
 </div>
 
-<script src="mobile/www/dizionario.js?v=e52e77df"></script>
-<script src="mobile/www/i18n.js?v=e52e77df"></script>
-<script src="mobile/www/vendor/maplibre-gl.js?v=e52e77df"></script>
-<script src="mobile/www/chiavi.js?v=e52e77df"></script>
-<script src="mobile/www/app.js?v=e52e77df"></script>
-<script>window.DP_VERSIONE = window.DP_VERSIONE || 'web e52e77df'; if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(function () {});</script>
+<script src="mobile/www/dizionario.js?v=8844ca33"></script>
+<script src="mobile/www/i18n.js?v=8844ca33"></script>
+<script src="mobile/www/vendor/maplibre-gl.js?v=8844ca33"></script>
+<script src="mobile/www/chiavi.js?v=8844ca33"></script>
+<script src="mobile/www/app.js?v=8844ca33"></script>
+<script>window.DP_VERSIONE = window.DP_VERSIONE || 'web 8844ca33'; if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(function () {});</script>
 </body>
 </html>

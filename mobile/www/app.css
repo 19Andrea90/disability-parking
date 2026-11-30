@@ -686,3 +686,21 @@ html[lang=de] body{-webkit-hyphens:auto;hyphens:auto}
 
 /* i titoli che ricevono il focus da script (pagine e finestre) non mostrano il riquadro: il focus serve agli screen reader */
 h1[tabindex="-1"]:focus,h2[tabindex="-1"]:focus{outline:none}
+
+/* chiedi a SostAbile: intestazione con nuova chat e menu, cronologia delle richieste (solo sul telefono) */
+#as-tit{flex:1;min-width:0;font-size:1.375rem}
+.as-data{display:flex;align-items:center;gap:10px;color:var(--muted);font-size:.8125rem;font-weight:700}.as-data::before,.as-data::after{content:"";flex:1;height:1px;background:var(--bordo)}
+.as-cron{position:fixed;inset:0;z-index:30}.as-cron[hidden]{display:none}
+.as-cv{position:absolute;inset:0;background:var(--velo)}
+.as-cp{position:absolute;top:0;right:0;bottom:0;width:min(340px,88vw);background:var(--panel);display:flex;flex-direction:column;gap:var(--sp-sez);box-shadow:-8px 0 24px rgba(0,0,0,.25);padding:calc(var(--sat) + 12px) 16px calc(16px + var(--sab));box-sizing:border-box}
+.cr-top{display:flex;align-items:center;gap:6px}.cr-top h2{flex:1;margin:0;font-size:1.375rem}.cr-top button{width:48px;height:48px;display:grid;place-items:center;color:var(--blu-t)}
+.cr-nuova{min-height:52px;border-radius:999px;background:var(--giallo);color:var(--giallo-ink);font-weight:700;font-size:1.0625rem;display:flex;align-items:center;justify-content:center;gap:10px}
+.cr-l{flex:1;min-height:0;overflow-y:auto;display:flex;flex-direction:column;gap:var(--sp-sez)}
+.cr-g{display:flex;flex-direction:column;gap:6px}.cr-g>span{font-size:.8125rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.cr-i{display:flex;align-items:center;gap:2px;border-radius:14px;border:2px solid transparent}.cr-i.att{border-color:var(--blu-t);background:var(--soft)}
+.cr-i .ap{flex:1;min-width:0;display:flex;flex-direction:column;align-items:flex-start;text-align:left;padding:8px 12px;min-height:48px;color:inherit}
+.cr-i .ap b{max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:1rem}.cr-i .ap span{font-size:.8125rem;color:var(--muted)}
+.cr-i .el{width:44px;height:44px;flex:none;display:grid;place-items:center;color:var(--muted)}
+.cr-fondo{display:flex;flex-direction:column;gap:4px;border-top:1px solid var(--bordo);padding-top:12px}
+.cr-tutto{min-height:44px;color:var(--rosso);font-weight:700;display:flex;align-items:center;gap:8px}
+.cr-vuoto{color:var(--muted);margin:0}
