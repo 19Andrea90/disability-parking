@@ -3886,26 +3886,38 @@
    "note": "Dato ufficiale (accesso civico, novembre 2026) · posizione approssimata sulla via: da verificare",
    "stato": "proposto",
    "fonte": "opendata"
+  },
+  {
+   "osm_id": "opendata:carbonia:viaangioy12posizionato3011",
+   "lat": 39.157797,
+   "lon": 8.529406,
+   "tipo": "generico",
+   "posti": 1,
+   "indirizzo": "Via Angioy 12",
+   "comune": "Carbonia",
+   "note": "Dato ufficiale (accesso civico, novembre 2026) · civ. 12/1 · posizione approssimata sulla via: da verificare",
+   "stato": "proposto",
+   "fonte": "opendata"
+  },
+  {
+   "osm_id": "opendata:carbonia:viamonterosa5posizionato3011",
+   "lat": 39.24064,
+   "lon": 8.468844,
+   "tipo": "generico",
+   "posti": 1,
+   "indirizzo": "Via Monte Rosa 5",
+   "comune": "Carbonia",
+   "note": "Dato ufficiale (accesso civico, novembre 2026) · posizione approssimata sulla via: da verificare",
+   "stato": "proposto",
+   "fonte": "opendata"
   }
  ],
  "senza_posizione": [
-  {
-   "via": "Via Angioy",
-   "civico": "12",
-   "posti": 1,
-   "dettaglio": "civ. 12/1"
-  },
   {
    "via": "Via XVIII Dicembre",
    "civico": null,
    "posti": 2,
    "dettaglio": "tribunale"
-  },
-  {
-   "via": "Via Monte Rosa",
-   "civico": "5",
-   "posti": 1,
-   "dettaglio": ""
   }
  ]
 }

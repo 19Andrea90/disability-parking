@@ -2076,24 +2076,48 @@
    "note": "Dato del Comune (accesso civico, novembre 2026): ordinanza n. 941/2026; l'elenco delle ordinanze potrebbe non essere aggiornato · posizione approssimata sul parcheggio indicato: da verificare",
    "stato": "proposto",
    "fonte": "opendata"
+  },
+  {
+   "osm_id": "opendata:arezzo:piazzasangemignanoposizionato3011",
+   "lat": 43.462537,
+   "lon": 11.884385,
+   "tipo": "generico",
+   "posti": 1,
+   "indirizzo": "Piazza San Gemignano",
+   "comune": "Arezzo",
+   "note": "Dato del Comune (accesso civico, novembre 2026): ordinanza n. 587/2009; l'elenco delle ordinanze potrebbe non essere aggiornato · posizione approssimata nella piazza: da verificare",
+   "stato": "proposto",
+   "fonte": "opendata"
+  },
+  {
+   "osm_id": "opendata:arezzo:piazzadelcommissarioposizionato3011",
+   "lat": 43.465503,
+   "lon": 11.883378,
+   "tipo": "generico",
+   "posti": 1,
+   "indirizzo": "Piazza del Commissario",
+   "comune": "Arezzo",
+   "note": "Dato del Comune (accesso civico, novembre 2026): ordinanza n. 773/2011; l'elenco delle ordinanze potrebbe non essere aggiornato · posizione approssimata nella piazza: da verificare",
+   "stato": "proposto",
+   "fonte": "opendata"
+  },
+  {
+   "osm_id": "opendata:arezzo:palazzodigiustiziapiazzaleantistanteposizionato3011",
+   "lat": 43.463555,
+   "lon": 11.892392,
+   "tipo": "generico",
+   "posti": 2,
+   "indirizzo": "Palazzo di Giustizia, piazzale antistante",
+   "comune": "Arezzo",
+   "note": "Dato del Comune (accesso civico, novembre 2026): ordinanza n. 265/2015; l'elenco delle ordinanze potrebbe non essere aggiornato · posizione approssimata davanti al Palazzo di Giustizia: da verificare",
+   "stato": "proposto",
+   "fonte": "opendata"
   }
  ],
  "senza_posizione": [
   {
-   "atto": "2009/587",
-   "testo": "ISTITUZIONE STALLO DI SOSTA RISERVATO AI VEICOLI AL SERVIZIO DI PERSONE CON LIMITATE O IMPEDITE CAPACITA' MOTORIE MUNITE DEL CONTRASSEGNO SPECIALE IN PIAZZA SAN GEMIGNANO."
-  },
-  {
-   "atto": "2011/773",
-   "testo": "ISTITUZIONE STALLO DI SOSTA RISERVATO AI VEICOLI AL SERVIZIO DI PERSONE CON LIMITATE O IMPEDITE CAPACITA' MOTORIE MUNITI DEL CONTRASSEGNO SPECIALE IN PIAZZA DEL COMMISSARIO."
-  },
-  {
    "atto": "2014/532",
    "testo": "ISTITUZIONE DEFINITIVA DI N. 7 STALLI DI SOSTA RISERVATI A VEICOLI AL SERVIZIO DI PERSONA CON LIMITATE CAPACITA' MOTORIE."
-  },
-  {
-   "atto": "2015/265",
-   "testo": "ISTITUZIONE DEFINITIVA DI DUE STALLI DI SOSTA RISERVATI A VEICOLI AL SERVIZIO DI PERSONE CON LIMITATE CAPACITA' MOTORIE, NEL PIAZZALE ANTISTANTE IL PALAZZO DI GIUSTIZIA."
   },
   {
    "atto": "2018/11",
