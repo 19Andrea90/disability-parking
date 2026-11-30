@@ -3,7 +3,13 @@ package it.disabilityparking.app;
 import android.content.res.Configuration;
 import android.os.Bundle;
 import android.webkit.WebSettings;
+import android.webkit.WebView;
+import androidx.annotation.NonNull;
+import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowCompat;
+import androidx.core.view.WindowInsetsAnimationCompat;
+import androidx.core.view.WindowInsetsCompat;
+import java.util.List;
 import com.getcapacitor.BridgeActivity;
 
 /**
@@ -34,12 +40,42 @@ public class MainActivity extends BridgeActivity {
             // se la WebView non è ancora pronta si va avanti con le impostazioni predefinite
         }
         barraDiStato();
+        tastiera();
     }
 
     @Override
     public void onConfigurationChanged(Configuration nuova) {
         super.onConfigurationChanged(nuova); // l'attività dichiara uiMode in configChanges: il cambio di tema arriva qui, senza riavvio
         barraDiStato();
+    }
+
+    /**
+     * Tastiera. Con targetSdk 35+ l'app è disegnata da bordo a bordo: Android non ridimensiona più la WebView quando si apre
+     * la tastiera (adjustResize non ha effetto) e la pagina non lo sa. Qui si legge l'altezza della tastiera (inset IME, tolta la
+     * barra di navigazione, che è già fuori dalla WebView grazie a adjustMarginsForEdgeToEdge) e la si passa alla pagina come
+     * window.DP_KB (in px CSS) con l'evento "dp-kb": app.js la usa come --kb per tenere visibili i campi (per esempio la chat).
+     * Si usa un callback di animazione, che non sostituisce il listener degli inset di Capacitor.
+     */
+    private int ultimoKb = -1;
+    private void tastiera() {
+        try {
+            final WebView wv = getBridge().getWebView();
+            ViewCompat.setWindowInsetsAnimationCallback(wv, new WindowInsetsAnimationCompat.Callback(WindowInsetsAnimationCompat.Callback.DISPATCH_MODE_CONTINUE_ON_SUBTREE) {
+                @NonNull @Override
+                public WindowInsetsCompat onProgress(@NonNull WindowInsetsCompat insets, @NonNull List<WindowInsetsAnimationCompat> anims) { manda(wv, insets); return insets; }
+                @Override
+                public void onEnd(@NonNull WindowInsetsAnimationCompat anim) { WindowInsetsCompat i = ViewCompat.getRootWindowInsets(wv); if (i != null) manda(wv, i); }
+            });
+        } catch (Throwable e) {
+            // senza callback resta il calcolo della pagina (visualViewport)
+        }
+    }
+    private void manda(WebView wv, WindowInsetsCompat insets) {
+        int ime = insets.getInsets(WindowInsetsCompat.Type.ime()).bottom, nav = insets.getInsets(WindowInsetsCompat.Type.systemBars()).bottom;
+        float d = getResources().getDisplayMetrics().density;
+        int kb = Math.max(0, Math.round((ime - nav) / d));
+        if (kb == ultimoKb) return; ultimoKb = kb;
+        wv.evaluateJavascript("window.DP_KB=" + kb + ";window.dispatchEvent(new Event('dp-kb'));", null);
     }
 
     /** Di giorno la mappa è chiara: icone scure nella barra di stato; di notte la mappa è scura: icone chiare. */

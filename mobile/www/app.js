@@ -54,7 +54,7 @@
   // Sull'app lo zoom a pinch della pagina resta spento (la mappa gestisce da sola il suo): il viewport sul web, invece, lo consente.
   (function () {
     const cap = window.Capacitor; if (!(cap && cap.isNativePlatform && cap.isNativePlatform())) return;
-    const mv = document.querySelector('meta[name=viewport]'); if (mv) mv.setAttribute('content', 'width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover,user-scalable=no');
+    const mv = document.querySelector('meta[name=viewport]'); if (mv) mv.setAttribute('content', 'width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover,user-scalable=no,interactive-widget=resizes-content');
     const metti = (k) => { k = Math.min(2, Math.max(0.85, +k || 1)); document.documentElement.style.fontSize = (Math.round(k * 1000) / 10) + '%'; return k; };
     const noto = ls.get('dp.fs', 0); if (noto) metti(noto);
     let pl = null; try { pl = (cap.Plugins && cap.Plugins.SostAbile) || (cap.registerPlugin && cap.registerPlugin('SostAbile')); } catch (e) { pl = null; }
@@ -1859,10 +1859,12 @@
     const vv = window.visualViewport, root = document.documentElement;
     const campo = () => { const a = document.activeElement; return a && /^(INPUT|TEXTAREA)$/.test(a.tagName) && a.closest('.page') ? a : null; };
     const centra = () => { const a = campo(); if (a) a.scrollIntoView({ block: 'center', behavior: 'smooth' }); };
-    const kb = () => { if (vv) root.style.setProperty('--kb', Math.max(0, Math.round(window.innerHeight - vv.height - vv.offsetTop)) + 'px'); };
+    // sul web lo dice visualViewport; nell'app Android (da bordo a bordo) lo manda MainActivity come window.DP_KB con l'evento «dp-kb»
+    const kb = () => { const w = vv ? Math.max(0, Math.round(window.innerHeight - vv.height - vv.offsetTop)) : 0; root.style.setProperty('--kb', Math.max(w, +window.DP_KB || 0) + 'px'); };
+    window.addEventListener('dp-kb', () => { kb(); if (+window.DP_KB > 0) setTimeout(centra, 60); });
     if (vv) { vv.addEventListener('resize', () => { kb(); setTimeout(centra, 60); }); vv.addEventListener('scroll', kb); }
     document.addEventListener('focusin', (e) => { if (e.target === campo()) setTimeout(() => { kb(); centra(); }, 350); });
-    document.addEventListener('focusout', () => setTimeout(() => { if (!campo()) root.style.setProperty('--kb', '0px'); }, 150));
+    document.addEventListener('focusout', () => setTimeout(() => { if (!campo() && !(+window.DP_KB > 0)) root.style.setProperty('--kb', '0px'); }, 150));
   })();
 
   // ---------- eliminazione dell'account ----------
