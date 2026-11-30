@@ -787,8 +787,8 @@
   // tasto Indietro del telefono: chiude la scheda; sulla mappa mette l'app in secondo piano
   (function () {
     const cap = window.Capacitor, App = cap && cap.isNativePlatform && cap.isNativePlatform() && cap.Plugins && cap.Plugins.App;
-    if (App) App.addListener('backButton', () => { if (!$('#aggiorna').hidden || !$('#welcome').hidden) App.exitApp(); else if (!$('#velo-ind').hidden) chiudiAvvisoInd(); else if (!$('#velo-luogo').hidden) $('#velo-luogo').hidden = true; else if (!$('#regole').hidden) $('#regole').hidden = true; else if (!$('#contrib').hidden) $('#contrib').hidden = true; else if (!$('#zone').hidden) $('#zone').hidden = true; else if (!$('#assist').hidden) $('#assist').hidden = true; else if (!$('#velo-n').hidden) $('#vn-no').click(); else if (!$('#velo-nav').hidden) $('#vnv-no').click(); else if (probAperto()) probChiudi(); else if (fgStato) fgChiudi(); else if (!$('#nuova').hidden) $('#nuova').hidden = true; else if (!$('#elimina').hidden) $('#elimina').hidden = true; else if (!$('#dati').hidden) $('#dati').hidden = true; else if (!$('#fonti').hidden) $('#fonti').hidden = true; else if (!$('#segn').hidden) $('#segn').hidden = true; else if (!$('#sugg').hidden) $('#sugg').hidden = true; else if (!$('#regole').hidden) $('#regole').hidden = true; else if (!$('#voto').hidden) $('#voto').hidden = true; else if (!$('#profilo').hidden) $('#profilo').hidden = true; else if (!$('#search').hidden) { if (catAperta) inizio(); else chiudiRicerca(); } else if (!$('#account').hidden) chiudiAccount(); else if (!$('#menu').hidden) $('#menu').hidden = true; else if (selId) chiudiScheda(true); else if (aggiungo) chiudiAggiungi(); else if (dest) chiudiDest(); else if (App.minimizeApp) App.minimizeApp(); else App.exitApp(); });
-    else window.addEventListener('keydown', (e) => { if (e.key === 'Escape') { if (!$('#velo-luogo').hidden) $('#velo-luogo').hidden = true; else if (!$('#velo-ind').hidden) chiudiAvvisoInd(); else if (probAperto()) probChiudi(); else if (fgStato) fgChiudi(); else chiudiScheda(true); } });
+    if (App) App.addListener('backButton', () => { if (!$('#aggiorna').hidden || !$('#welcome').hidden) App.exitApp(); else if (!$('#velo-conf').hidden) $('#vc-no').click(); else if (!$('#velo-ind').hidden) chiudiAvvisoInd(); else if (!$('#velo-luogo').hidden) $('#velo-luogo').hidden = true; else if (!$('#regole').hidden) $('#regole').hidden = true; else if (!$('#contrib').hidden) $('#contrib').hidden = true; else if (!$('#zone').hidden) $('#zone').hidden = true; else if (!$('#assist').hidden) $('#assist').hidden = true; else if (!$('#velo-n').hidden) $('#vn-no').click(); else if (!$('#velo-nav').hidden) $('#vnv-no').click(); else if (probAperto()) probChiudi(); else if (fgStato) fgChiudi(); else if (!$('#nuova').hidden) $('#nuova').hidden = true; else if (!$('#elimina').hidden) $('#elimina').hidden = true; else if (!$('#dati').hidden) $('#dati').hidden = true; else if (!$('#fonti').hidden) $('#fonti').hidden = true; else if (!$('#segn').hidden) $('#segn').hidden = true; else if (!$('#sugg').hidden) $('#sugg').hidden = true; else if (!$('#regole').hidden) $('#regole').hidden = true; else if (!$('#voto').hidden) $('#voto').hidden = true; else if (!$('#profilo').hidden) $('#profilo').hidden = true; else if (!$('#search').hidden) { if (catAperta) inizio(); else chiudiRicerca(); } else if (!$('#account').hidden) chiudiAccount(); else if (!$('#menu').hidden) $('#menu').hidden = true; else if (selId) chiudiScheda(true); else if (aggiungo) chiudiAggiungi(); else if (dest) chiudiDest(); else if (App.minimizeApp) App.minimizeApp(); else App.exitApp(); });
+    else window.addEventListener('keydown', (e) => { if (e.key === 'Escape') { if (!$('#velo-conf').hidden) $('#vc-no').click(); else if (!$('#velo-luogo').hidden) $('#velo-luogo').hidden = true; else if (!$('#velo-ind').hidden) chiudiAvvisoInd(); else if (probAperto()) probChiudi(); else if (fgStato) fgChiudi(); else chiudiScheda(true); } });
   })();
   $('#c-close').onclick = () => chiudiScheda(false);
   $('#c-nav').onclick = () => naviga(stalli.get(selId));
@@ -1897,6 +1897,17 @@
   function apriMenu() { formAperto = false; accessoAperto = false; $('#menu').hidden = false; menu(); }
   const sez = (id, tit, corpo) => `<section class="sez" aria-labelledby="${id}"><h2 id="${id}">${tit}</h2>${corpo}</section>`;
   const dataIt = (iso) => { const [y, m, d] = iso.split('-'); return `${d}/${m}/${y}`; };
+  // Conferma prima di togliere qualcosa che l'utente ha salvato (luoghi, posti salvati): finestra dell'app, non il confirm() del browser
+  function chiediConferma(titolo, testo, si) {
+    return new Promise((ok) => {
+      const v = $('#velo-conf'), fuoco = document.activeElement;
+      $('#vc-h').textContent = T(titolo); $('#vc-p').textContent = T(testo); $('#vc-si').textContent = T(si || 'Rimuovi');
+      v.hidden = false; $('#vc-h').focus();
+      const fine = (r) => { v.hidden = true; $('#vc-si').onclick = $('#vc-no').onclick = v.onclick = null; if (fuoco && fuoco.isConnected && fuoco.focus) { try { fuoco.focus({ preventScroll: true }); } catch (e) { /* ignora */ } } ok(r); };
+      $('#vc-si').onclick = () => fine(true); $('#vc-no').onclick = () => fine(false);
+      v.onclick = (e) => { if (e.target === v) fine(false); };
+    });
+  }
   function menu(msg) {
     const l = luoghi(), v = [...salvati.values()], PRIMI = 3;
     const login = formAperto
@@ -1969,10 +1980,10 @@
     else if (a === 'nuovoluogo') apriLuogoDlg(null);
     else if (a === 'modifica') apriLuogoDlg(k.slice(2));
     else if (a === 'imposta') { $('#menu').hidden = true; apriRicerca('', k); }
-    else if (a === 'rimuovi' && /^p:/.test(k)) { const n = nomeLuogo(k); salvaAltri(altriLuoghi().filter((x) => x.id !== k.slice(2))); menu(); toast(`${n}: rimosso.`); }
-    else if (a === 'rimuovi') { const l = luoghi(); delete l[k]; ls.set('dp.luoghi', l); toccato(); menu(); toast(`${k === 'casa' ? 'Casa rimossa' : 'Lavoro rimosso'}.`); }
+    else if (a === 'rimuovi' && /^p:/.test(k)) { const n = nomeLuogo(k); chiediConferma(`Rimuovere «${n}»?`, 'Il luogo esce dai tuoi posti. Potrai aggiungerlo di nuovo quando vuoi.').then((si) => { if (!si) return; salvaAltri(altriLuoghi().filter((x) => x.id !== k.slice(2))); menu(); toast(`${n}: rimosso.`); }); }
+    else if (a === 'rimuovi') { const n = k === 'casa' ? 'Casa' : 'Lavoro'; chiediConferma(`Rimuovere ${n}?`, `L'indirizzo di ${n} esce dai tuoi posti. Potrai impostarlo di nuovo quando vuoi.`).then((si) => { if (!si) return; const l = luoghi(); delete l[k]; ls.set('dp.luoghi', l); toccato(); menu(); toast(`${k === 'casa' ? 'Casa rimossa' : 'Lavoro rimosso'}.`); }); }
     else if (a === 'salvato') { $('#menu').hidden = true; apriSalvato(b.dataset.id); }
-    else if (a === 'via') { salvati.delete(b.dataset.id); ls.set('dp.salvati', [...salvati.values()]); toccato(); menu(); }
+    else if (a === 'via') { const x = salvati.get(b.dataset.id), n = (x && x.t) || 'questo posto'; chiediConferma('Togliere dai salvati?', `«${n}» esce dai posti salvati. Resta comunque sulla mappa.`, 'Togli').then((si) => { if (!si) return; salvati.delete(b.dataset.id); ls.set('dp.salvati', [...salvati.values()]); toccato(); menu(); }); }
     else if (a === 'sugg') apriSuggerimento();
     else if (a === 'contrib') apriContributi();
     else if (a === 'zone') apriZone();
@@ -2138,10 +2149,10 @@
           <div class="co-barra" role="progressbar" aria-label="Verso il prossimo livello" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pct}"><i style="width:${pct}%"></i></div></div></div>
         <div class="co-num"><div><b>${num(c.aggiunti || 0)}</b><span>posti segnalati</span></div><div><b>${num(c.conferme || 0)}</b><span>conferme</span></div><div><b>${num(c.foto || 0)}</b><span>foto approvate</span></div></div>
         ${c.grazie ? `<div class="co-grazie"><b>Grazie!</b> Altre persone hanno confermato ${c.grazie === 1 ? 'una volta' : num(c.grazie) + ' volte'} i posti che hai segnalato: il tuo lavoro sta aiutando chi parcheggia.</div>` : !p && !c.aggiunti && !c.conferme ? `<div class="co-grazie vuoto">Non hai ancora contribuito. Quando sei vicino a un posto, aprilo e rispondi «Sì, c'è» o «Non c'è più»: è il modo più semplice per iniziare.</div>` : ''}
-        <h2 class="co-h">Traguardi · ${fatti} su ${TRAGUARDI.length}</h2>
-        <div class="co-trag">${TRAGUARDI.map((t) => { const ok = t[3](c); return `<div class="tg${ok ? ' ok' : ''}"><span class="ic-t" aria-hidden="true">${icon(t[0])}</span><b>${esc(t[1])}</b><span>${ok ? 'Raggiunto' : esc(t[2])}</span></div>`; }).join('')}</div>
-        <h2 class="co-h">Come si guadagnano i punti</h2>
-        <div class="grp co-reg"><div><span>Confermi un posto sul posto</span><b>+5</b></div><div><span>Un posto che hai segnalato viene approvato</span><b>+15</b></div><div><span>Una tua foto viene approvata</span><b>+10</b></div><div><span>Un problema che hai segnalato viene risolto</span><b>+10</b></div><div><span>Un tuo posto diventa ufficiale</span><b>+25</b></div></div>
+        <section class="co-sez"><h2 class="co-h">Traguardi · ${fatti} su ${TRAGUARDI.length}</h2>
+        <div class="co-trag">${TRAGUARDI.map((t) => { const ok = t[3](c); return `<div class="tg${ok ? ' ok' : ''}"><span class="ic-t" aria-hidden="true">${icon(t[0])}</span><b>${esc(t[1])}</b><span>${ok ? 'Raggiunto' : esc(t[2])}</span></div>`; }).join('')}</div></section>
+        <section class="co-sez"><h2 class="co-h">Come si guadagnano i punti</h2>
+        <div class="grp co-reg"><div><span>Confermi un posto sul posto</span><b>+5</b></div><div><span>Un posto che hai segnalato viene approvato</span><b>+15</b></div><div><span>Una tua foto viene approvata</span><b>+10</b></div><div><span>Un problema che hai segnalato viene risolto</span><b>+10</b></div><div><span>Un tuo posto diventa ufficiale</span><b>+25</b></div></div></section>
         <p class="small muted">Le conferme contano al massimo 10 al giorno. Niente classifiche: i punti sono solo tuoi e restano legati a ${sessione ? 'questo account' : 'questo telefono'}.</p>`;
     } catch (e) { el.innerHTML = '<div class="empty">Non riesco a caricare i tuoi contributi. Controlla la connessione e riprova.</div>'; }
   }

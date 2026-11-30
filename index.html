@@ -15,8 +15,8 @@
 <link rel="apple-touch-icon" href="icons/icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <title>SostAbile</title>
-<link rel="stylesheet" href="mobile/www/vendor/maplibre-gl.css?v=ca311275">
-<link rel="stylesheet" href="mobile/www/app.css?v=ca311275">
+<link rel="stylesheet" href="mobile/www/vendor/maplibre-gl.css?v=e52e77df">
+<link rel="stylesheet" href="mobile/www/app.css?v=e52e77df">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -406,6 +406,16 @@
   </div>
 </div>
 
+<!-- Conferma prima di togliere un luogo o un posto salvato -->
+<div id="velo-conf" class="velo" hidden>
+  <div class="dlg" role="alertdialog" aria-modal="true" aria-labelledby="vc-h" aria-describedby="vc-p">
+    <h2 id="vc-h" tabindex="-1"></h2>
+    <p id="vc-p"></p>
+    <button class="bp bd" id="vc-si">Rimuovi</button>
+    <button class="bl" id="vc-no">Annulla</button>
+  </div>
+</div>
+
 <!-- Scelta del navigatore, quando in "I tuoi posti" è impostato «Chiedi ogni volta» -->
 <div id="velo-nav" class="velo" hidden>
   <div class="dlg" role="dialog" aria-modal="true" aria-labelledby="vnv-h">
@@ -522,11 +532,11 @@
   </div>
 </div>
 
-<script src="mobile/www/dizionario.js?v=ca311275"></script>
-<script src="mobile/www/i18n.js?v=ca311275"></script>
-<script src="mobile/www/vendor/maplibre-gl.js?v=ca311275"></script>
-<script src="mobile/www/chiavi.js?v=ca311275"></script>
-<script src="mobile/www/app.js?v=ca311275"></script>
-<script>window.DP_VERSIONE = window.DP_VERSIONE || 'web ca311275'; if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(function () {});</script>
+<script src="mobile/www/dizionario.js?v=e52e77df"></script>
+<script src="mobile/www/i18n.js?v=e52e77df"></script>
+<script src="mobile/www/vendor/maplibre-gl.js?v=e52e77df"></script>
+<script src="mobile/www/chiavi.js?v=e52e77df"></script>
+<script src="mobile/www/app.js?v=e52e77df"></script>
+<script>window.DP_VERSIONE = window.DP_VERSIONE || 'web e52e77df'; if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(function () {});</script>
 </body>
 </html>

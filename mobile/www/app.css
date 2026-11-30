@@ -243,7 +243,9 @@ button.handle::after{content:"";position:absolute;left:50%;top:10px;width:44px;h
 .p-top button{width:48px;height:48px;flex:none;color:var(--blu-t);display:grid;place-items:center}
 .p-top .ic{width:26px;height:26px;stroke-width:2.4}
 .p-top h1{margin:0;font-size:1.625rem;line-height:1.1}
-#m-body,#p-body{display:flex;flex-direction:column;gap:16px}
+/* spaziatura tra i blocchi delle pagine: la stessa ovunque (menu, account, contributi, segnalazioni, zone, profilo) */
+:root{--sp-sez:20px}
+#m-body,#p-body,#ac-body,#co-body,#g-body{display:flex;flex-direction:column;gap:var(--sp-sez)}
 .acc{border-radius:22px;background:var(--blu);color:#fff;padding:18px 16px;display:flex;flex-direction:column;gap:12px}
 .acc .b{font-size:1.25rem;line-height:1.2}
 .acc p{margin:0;font-size:0.9375rem;line-height:1.35;color:#d5e1f6}
@@ -320,7 +322,7 @@ button.handle::after{content:"";position:absolute;left:50%;top:10px;width:44px;h
 #arrivo.min .arow:not(.on),#arrivo.min #a-sub,#arrivo.min #a-hint{display:none}
 #arrivo.min #a-list{overflow:visible}
 
-#g-body{display:flex;flex-direction:column;gap:10px}
+
 #g-body p{margin:0 0 4px;font-size:0.9375rem}
 .segn{border:1px solid var(--bordo);border-radius:18px;padding:12px 14px;display:flex;align-items:flex-start;gap:10px;text-align:left;width:100%;min-height:68px}
 .segn .t{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
@@ -378,7 +380,7 @@ button.handle::after{content:"";position:absolute;left:50%;top:10px;width:44px;h
 .xbox .b{font-size:1.0625rem;margin-bottom:4px}
 .xbox ul{margin:0;padding-left:20px;font-size:0.9375rem;line-height:1.4}.xbox li{margin:4px 0}
 .xbox.ok{background:var(--ok-box);border-color:var(--ok-box-l)}
-.sug .bp.bd{background:#b3261e;color:#fff}
+.sug .bp.bd,.dlg .bp.bd{background:#b3261e;color:#fff}
 .sug .bp.bn{background:var(--panel);color:var(--blu-t);border:2px solid var(--blu-t)}
 .vaip.pericolo{margin-top:6px;border-color:var(--rosso);color:var(--rosso)}
 .vaip.pericolo .mk{background:#b3261e;color:#fff}
@@ -508,8 +510,7 @@ body.sat .me{background:rgba(255,255,255,.3)}
 .sug .reg{font-size:0.875rem;color:var(--muted)}
 
 /* i tuoi posti riorganizzato: sezioni, elenchi raggruppati, il mio account */
-#m-body,#ac-body{gap:20px}
-#ac-body{display:flex;flex-direction:column}
+
 .sez{display:flex;flex-direction:column;gap:10px}
 .sez h2{margin:0;font-size:0.8125rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
 .sez h2~h2{margin-top:6px}
@@ -638,7 +639,7 @@ body.prob-pos #home,body.prob-pos #top,body.prob-pos #arrivo,body.prob-pos #dest
 .zriga{display:flex;align-items:center;gap:6px;min-height:64px;padding:8px 6px 8px 14px}
 .zriga .t{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}.zriga .t b{font-size:1.0625rem;overflow-wrap:anywhere}.zriga .t span{font-size:0.875rem;color:var(--muted)}
 .zb{width:48px;height:48px;flex:none;border-radius:12px;display:grid;place-items:center;color:var(--blu-t)}
-#z-body .sug{display:flex;flex-direction:column;gap:14px}#z-body .sug p{margin:0}
+#z-body .sug{display:flex;flex-direction:column;gap:var(--sp-sez)}#z-body .sug p{margin:0}
 #z-body .bp,#co-body .bp{min-height:54px;border-radius:16px;background:var(--blu);color:#fff;font-size:1.0625rem;font-weight:700}
 #z-body .bp:disabled{opacity:.5}
 .co-testa{display:flex;align-items:center;gap:14px;background:var(--blu);color:#fff;border-radius:20px;padding:16px}
@@ -649,7 +650,9 @@ body.prob-pos #home,body.prob-pos #top,body.prob-pos #arrivo,body.prob-pos #dest
 .co-num{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;text-align:center;border:1px solid var(--bordo);border-radius:16px;padding:12px 6px}
 .co-num div{display:flex;flex-direction:column;gap:2px}.co-num b{font-size:1.375rem}.co-num span{font-size:0.8125rem;color:var(--muted)}
 .co-grazie{background:var(--ok-bg);color:var(--ok-fg);border-radius:14px;padding:12px 14px;line-height:1.4}.co-grazie.vuoto{background:var(--soft);color:var(--ink)}
-.co-h{font-size:1.125rem;margin:4px 0 0}
+.co-h{font-size:1.125rem;margin:0}
+.co-sez{display:flex;flex-direction:column;gap:10px}
+#co-body>p{margin:0}
 .co-trag{display:grid;grid-template-columns:repeat(auto-fill,minmax(7rem,1fr));gap:8px}
 .co-trag .tg{border:1px dashed var(--dash);border-radius:14px;padding:12px 8px;display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;background:var(--soft)}
 .co-trag .tg b{font-size:0.875rem}.co-trag .tg span{font-size:0.75rem;color:var(--muted)}
@@ -680,3 +683,6 @@ html[lang=de] body{-webkit-hyphens:auto;hyphens:auto}
 
 .as-fonte{display:flex;align-items:center;gap:6px;font-size:.8125rem;font-weight:700;color:var(--muted);margin-bottom:4px}.as-fonte .ic{width:16px;height:16px}
 .as-b .as-tit{display:block;margin-bottom:4px}
+
+/* i titoli che ricevono il focus da script (pagine e finestre) non mostrano il riquadro: il focus serve agli screen reader */
+h1[tabindex="-1"]:focus,h2[tabindex="-1"]:focus{outline:none}

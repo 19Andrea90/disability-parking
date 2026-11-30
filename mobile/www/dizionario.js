@@ -812,6 +812,16 @@ window.DP_DIZIONARIO = [
 [`farmacie`, `pharmacies`, `Apotheken`],
 [`supermercati`, `supermarkets`, `Supermärkte`],
 [`scuole`, `schools`, `Schulen`],
+// ---------- conferma prima di togliere un luogo o un posto salvato ----------
+[`Rimuovere «{a}»?`, `Remove “{a}”?`, `„{a}“ entfernen?`],
+[`Rimuovere Casa?`, `Remove Home?`, `Zuhause entfernen?`],
+[`Rimuovere Lavoro?`, `Remove Work?`, `Arbeit entfernen?`],
+[`Il luogo esce dai tuoi posti. Potrai aggiungerlo di nuovo quando vuoi.`, `The place will be removed from your places. You can add it again whenever you like.`, `Der Ort wird aus Ihren Orten entfernt. Sie können ihn jederzeit wieder hinzufügen.`],
+[`L'indirizzo di Casa esce dai tuoi posti. Potrai impostarlo di nuovo quando vuoi.`, `Your Home address will be removed from your places. You can set it again whenever you like.`, `Die Adresse „Zuhause“ wird aus Ihren Orten entfernt. Sie können sie jederzeit neu festlegen.`],
+[`L'indirizzo di Lavoro esce dai tuoi posti. Potrai impostarlo di nuovo quando vuoi.`, `Your Work address will be removed from your places. You can set it again whenever you like.`, `Die Adresse „Arbeit“ wird aus Ihren Orten entfernt. Sie können sie jederzeit neu festlegen.`],
+[`Togliere dai salvati?`, `Remove from saved?`, `Aus den gespeicherten entfernen?`],
+[`«{a}» esce dai posti salvati. Resta comunque sulla mappa.`, `“{a}” will be removed from your saved spaces. It stays on the map.`, `„{a}“ wird aus den gespeicherten Plätzen entfernt. Er bleibt auf der Karte.`],
+[`Togli`, `Remove`, `Entfernen`],
 // ---------- aiuto sull'app (Chiedi a SostAbile, risposte dal telefono) ----------
 [`Puoi chiedere un posto o come funziona l'app. Non scrivere dati sulla salute: per trovarti lo stallo bastano il luogo e le tue esigenze.`, `You can ask for a space or how the app works. Don't include health details: the place and what you need are enough to find a space.`, `Sie können nach einem Parkplatz fragen oder wie die App funktioniert. Geben Sie keine Gesundheitsdaten an: Ort und Bedarf genügen.`],
 [`Dall'aiuto dell'app`, `From the app's help`, `Aus der Hilfe der App`],
