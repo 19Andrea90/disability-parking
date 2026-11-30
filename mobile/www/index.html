@@ -459,6 +459,22 @@
     <p id="f-ver" class="small muted"></p>
   </div>
 </div>
+<div id="dati" class="page" hidden role="dialog" aria-labelledby="d-tit">
+  <div class="p-top"><button id="d-back" aria-label="Torna indietro"><svg class="ic"><use href="#i-back"/></svg></button><h1 id="d-tit" tabindex="-1">I tuoi dati</h1></div>
+  <div class="testo sug">
+    <p>Puoi scaricare in un file tutto quello che SostAbile conserva su di te. Lo apri con qualsiasi programma e puoi portarlo dove vuoi.</p>
+    <div class="xbox"><div class="b">Cosa c'è nel file</div><ul>
+      <li><b>I tuoi posti e le ricerche recenti:</b> Casa, Lavoro, gli altri luoghi e i posti salvati;</li>
+      <li><b>Le tue segnalazioni e conferme:</b> i posti segnalati e a che punto sono, le risposte «c'è / non c'è più», i problemi segnalati;</li>
+      <li><b>Punti e traguardi:</b> i tuoi contributi alla mappa;</li>
+      <li><b>Account e impostazioni:</b> email dell'account, avvisi via email, scadenza del contrassegno, lingua.</li></ul></div>
+    <p class="small muted">Non registriamo i tuoi spostamenti né le domande scritte a «Chiedi a SostAbile»: per questo non sono nel file.</p>
+    <div class="msg small muted" id="d-msg" role="status"></div>
+    <button class="bp" id="d-go"><svg class="ic" aria-hidden="true"><use href="#i-scarica"/></svg>Scarica i miei dati</button>
+    <p class="small muted" id="d-nome">File sostabile-miei-dati.json</p>
+    <p><a id="d-priv" href="#" target="_blank" rel="noopener">Informativa sulla privacy</a></p>
+  </div>
+</div>
 
 <!-- Aggiornamento obbligatorio (solo app Android, quando il database chiede una versione più recente) -->
 <div id="aggiorna" role="dialog" aria-modal="true" aria-labelledby="ag-t" hidden>

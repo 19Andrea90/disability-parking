@@ -65,6 +65,13 @@ jobs:
           cp android-extra/TestLabPlugin.java android-extra/SostAbilePlugin.java android-extra/MainActivity.java $d/
           grep -q 'registerPlugin(TestLabPlugin.class)' $d/MainActivity.java
           grep -q 'registerPlugin(SostAbilePlugin.class)' $d/MainActivity.java
+      - name: Cartella della cache condivisibile (per «Scarica i miei dati»)
+        run: |
+          x=android/app/src/main/res/xml/file_paths.xml
+          test -f $x
+          grep -q '<cache-path' $x || sed -i 's#</paths>#    <cache-path name="cache" path="." />\n</paths>#' $x
+          grep -q '<cache-path' $x
+          grep -q 'fileprovider' android/app/src/main/AndroidManifest.xml
       - name: Condividi verso SostAbile da altre app, per esempio Google Maps (testo semplice)
         run: |
           m=android/app/src/main/AndroidManifest.xml

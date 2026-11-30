@@ -785,7 +785,7 @@
   // tasto Indietro del telefono: chiude la scheda; sulla mappa mette l'app in secondo piano
   (function () {
     const cap = window.Capacitor, App = cap && cap.isNativePlatform && cap.isNativePlatform() && cap.Plugins && cap.Plugins.App;
-    if (App) App.addListener('backButton', () => { if (!$('#aggiorna').hidden || !$('#welcome').hidden) App.exitApp(); else if (!$('#velo-ind').hidden) chiudiAvvisoInd(); else if (!$('#velo-luogo').hidden) $('#velo-luogo').hidden = true; else if (!$('#regole').hidden) $('#regole').hidden = true; else if (!$('#contrib').hidden) $('#contrib').hidden = true; else if (!$('#zone').hidden) $('#zone').hidden = true; else if (!$('#assist').hidden) $('#assist').hidden = true; else if (!$('#velo-n').hidden) $('#vn-no').click(); else if (!$('#velo-nav').hidden) $('#vnv-no').click(); else if (probAperto()) probChiudi(); else if (fgStato) fgChiudi(); else if (!$('#nuova').hidden) $('#nuova').hidden = true; else if (!$('#elimina').hidden) $('#elimina').hidden = true; else if (!$('#fonti').hidden) $('#fonti').hidden = true; else if (!$('#segn').hidden) $('#segn').hidden = true; else if (!$('#sugg').hidden) $('#sugg').hidden = true; else if (!$('#regole').hidden) $('#regole').hidden = true; else if (!$('#voto').hidden) $('#voto').hidden = true; else if (!$('#profilo').hidden) $('#profilo').hidden = true; else if (!$('#search').hidden) { if (catAperta) inizio(); else chiudiRicerca(); } else if (!$('#account').hidden) chiudiAccount(); else if (!$('#menu').hidden) $('#menu').hidden = true; else if (selId) chiudiScheda(true); else if (aggiungo) chiudiAggiungi(); else if (dest) chiudiDest(); else if (App.minimizeApp) App.minimizeApp(); else App.exitApp(); });
+    if (App) App.addListener('backButton', () => { if (!$('#aggiorna').hidden || !$('#welcome').hidden) App.exitApp(); else if (!$('#velo-ind').hidden) chiudiAvvisoInd(); else if (!$('#velo-luogo').hidden) $('#velo-luogo').hidden = true; else if (!$('#regole').hidden) $('#regole').hidden = true; else if (!$('#contrib').hidden) $('#contrib').hidden = true; else if (!$('#zone').hidden) $('#zone').hidden = true; else if (!$('#assist').hidden) $('#assist').hidden = true; else if (!$('#velo-n').hidden) $('#vn-no').click(); else if (!$('#velo-nav').hidden) $('#vnv-no').click(); else if (probAperto()) probChiudi(); else if (fgStato) fgChiudi(); else if (!$('#nuova').hidden) $('#nuova').hidden = true; else if (!$('#elimina').hidden) $('#elimina').hidden = true; else if (!$('#dati').hidden) $('#dati').hidden = true; else if (!$('#fonti').hidden) $('#fonti').hidden = true; else if (!$('#segn').hidden) $('#segn').hidden = true; else if (!$('#sugg').hidden) $('#sugg').hidden = true; else if (!$('#regole').hidden) $('#regole').hidden = true; else if (!$('#voto').hidden) $('#voto').hidden = true; else if (!$('#profilo').hidden) $('#profilo').hidden = true; else if (!$('#search').hidden) { if (catAperta) inizio(); else chiudiRicerca(); } else if (!$('#account').hidden) chiudiAccount(); else if (!$('#menu').hidden) $('#menu').hidden = true; else if (selId) chiudiScheda(true); else if (aggiungo) chiudiAggiungi(); else if (dest) chiudiDest(); else if (App.minimizeApp) App.minimizeApp(); else App.exitApp(); });
     else window.addEventListener('keydown', (e) => { if (e.key === 'Escape') { if (!$('#velo-luogo').hidden) $('#velo-luogo').hidden = true; else if (!$('#velo-ind').hidden) chiudiAvvisoInd(); else if (probAperto()) probChiudi(); else if (fgStato) fgChiudi(); else chiudiScheda(true); } });
   })();
   $('#c-close').onclick = () => chiudiScheda(false);
@@ -1915,7 +1915,7 @@
       ${sez('h-posti', 'Dove vai spesso', `<div class="luoghi">${luogo('casa', 'Casa', 'casa')}${luogo('lavoro', 'Lavoro', 'lavoro')}${altriLuoghi().map((x) => `<div class="luogo"><button class="vai" data-a="vai" data-k="p:${esc(x.id)}"><span class="mk">${icon(icLuogo('p:' + x.id))}</span><span class="t"><b>${esc(x.n)}</b><span>${esc(x.t || '')}</span></span></button><div class="az"><button data-a="modifica" data-k="p:${esc(x.id)}" aria-label="Modifica ${esc(x.n)}">Modifica</button><button data-a="rimuovi" data-k="p:${esc(x.id)}" aria-label="Rimuovi ${esc(x.n)}">Rimuovi</button></div></div>`).join('')}</div>${altriLuoghi().length < 30 ? `<button class="rg aggl" data-a="nuovoluogo">${icon('plus')}<span class="t">Aggiungi un posto (medico, palestra, parenti…)</span></button>` : ''}`)}
       ${sez('h-salvati', 'Posti salvati' + (v.length ? ' · ' + v.length : ''), salv)}
       ${sez('h-aiuto', 'Il tuo aiuto', `<div class="grp">${riga('contrib', 'stella', 'I tuoi contributi e traguardi')}</div>`)}
-      ${sez('h-info', 'Aiuto e informazioni', `<div class="grp">${riga('assist', 'chat', 'Chiedi a SostAbile')}${riga('regole', 'shield', 'Regole della sosta con il contrassegno')}${riga('sugg', 'idea', 'Suggerisci un miglioramento')}${riga('consiglia', 'share', 'Consiglia l\'app a un amico')}${riga('novita', 'bell', 'Novità dell\'app')}${CFG.DONA && !NATIVO() ? riga('dona', 'cuore', 'Sostieni SostAbile') : ''}${riga('fonti', 'flag', 'Fonti, condizioni e privacy')}</div>`)}
+      ${sez('h-info', 'Aiuto e informazioni', `<div class="grp">${riga('assist', 'chat', 'Chiedi a SostAbile')}${riga('regole', 'shield', 'Regole della sosta con il contrassegno')}${riga('sugg', 'idea', 'Suggerisci un miglioramento')}${riga('consiglia', 'share', 'Consiglia l\'app a un amico')}${riga('novita', 'bell', 'Novità dell\'app')}${CFG.DONA && !NATIVO() ? riga('dona', 'cuore', 'Sostieni SostAbile') : ''}${riga('fonti', 'flag', 'Fonti, condizioni e privacy')}${riga('dati', 'scarica', 'Scarica i miei dati')}</div>`)}
       ${sez('h-imp', 'Impostazioni', `<div class="grp">${riga('zone', 'scarica', 'Usa senza rete')}<label class="vaip stat nav"><span class="t">Navigatore<span>Si apre con «Portami lì»</span></span><select id="m-nav"><option value="google"${np === 'google' ? ' selected' : ''}>Google Maps</option><option value="waze"${np === 'waze' ? ' selected' : ''}>Waze</option><option value="chiedi"${np === 'chiedi' ? ' selected' : ''}>Chiedi ogni volta</option></select></label><label class="vaip stat nav"><span class="t">Lingua · Language · Sprache</span><select id="m-lingua"><option value=""${linguaScelta() ? '' : ' selected'}>Come il telefono</option>${[['it', 'Italiano'], ['en', 'English'], ['de', 'Deutsch']].map(([k, n]) => `<option value="${k}"${linguaScelta() === k ? ' selected' : ''} translate="no">${n}</option>`).join('')}</select></label><button class="vaip stat" data-a="stat" role="switch" aria-checked="${statAttive()}"><span class="t">Statistiche anonime<span>${statAttive() ? 'Attive: ci aiutano a capire cosa migliorare. Niente posizione né dati personali.' : 'Disattivate su questo telefono.'}</span></span><span class="tgl" aria-hidden="true"></span></button>${eInterno() ? '<button class="rg int" data-a="interno-off">Dispositivo interno · tocca per togliere</button>' : ''}</div>`)}
       <div class="vers" data-a="versione">Versione ${esc(window.DP_VERSIONE || '')}</div>`;
   }
@@ -1928,7 +1928,7 @@
     const riga = (a, ic, t, sub, mk) => `<button class="rg" data-a="${a}">${mk ? `<span class="mk">${icon(ic)}</span>` : icon(ic)}<span class="t"><b>${t}</b>${sub ? `<span>${sub}</span>` : ''}</span>${a === 'esci' ? '' : icon('chev', 'chev')}</button>`;
     $('#ac-body').innerHTML = `<div class="chi"><span class="av" aria-hidden="true">${esc((sessione.email || '?')[0])}</span><span class="t"><b>${esc(sessione.email)}</b><span>${solo ? 'Accedi con Google: la password la gestisce Google' : 'I tuoi posti sono al sicuro nel tuo account'}</span></span></div>
       ${sez('h-per', 'Per te', `<div class="grp">${riga('profilo', 'wc', 'Il mio contrassegno', contr, 1)}${riga('segn', 'plus', 'Le mie segnalazioni', 'Quelle che hai inviato e a che punto sono', 1)}<button class="vaip stat" data-a="nuovi" role="switch" aria-checked="${avvisi().nuovi_vicino}"><span class="t">Nuovi posti vicino a Casa e Lavoro<span>Ti scriviamo quando ne aggiungiamo uno entro 500 m</span></span><span class="tgl" aria-hidden="true"></span></button></div>`)}
-      ${sez('h-sic', 'Accesso e sicurezza', `<div class="grp">${solo ? '' : riga('cambiapw', 'edit', 'Cambia password', '')}${riga('esci', 'user', 'Esci da questo dispositivo', 'I posti restano su questo telefono')}</div>`)}
+      ${sez('h-sic', 'Accesso e sicurezza', `<div class="grp">${solo ? '' : riga('cambiapw', 'edit', 'Cambia password', '')}${riga('esci', 'user', 'Esci da questo dispositivo', 'I posti restano su questo telefono')}${riga('dati', 'scarica', 'Scarica i miei dati', 'Tutto quello che conserviamo su di te')}</div>`)}
       <div class="zona"><button class="dng" data-a="elimina">Elimina il mio account</button><p>Cancella email, posti salvati, Casa e Lavoro e dati del contrassegno, anche su questo telefono. Le segnalazioni già fatte restano in mappa, anonime. Non si può annullare.</p></div>`;
   }
   function apriAccount() { if (!sessione) return; account(); $('#account').hidden = false; $('#account').scrollTop = 0; $('#ac-tit').focus({ preventScroll: true }); }
@@ -1941,6 +1941,7 @@
     else if (a === 'cambiapw') { if (sessione && sessione.prov === 'google') toast('Accedi con Google: non serve una password.', 4000); else apriNuova(false, true); }
     else if (a === 'esci') { esci(); chiudiAccount(); formAperto = false; accessoAperto = false; menu(); toast('Sei uscito. I posti restano su questo telefono.'); }
     else if (a === 'elimina') apriElimina();
+    else if (a === 'dati') apriDati();
     else if (a === 'nuovi') { const on = !avvisi().nuovi_vicino; salvaAvvisi({ nuovi_vicino: on }); account(); const n = $('#ac-body [data-a=nuovi]'); if (n) n.focus({ preventScroll: true }); toast(on ? 'Ti scriviamo quando c\'è un posto nuovo vicino a Casa o Lavoro.' : 'Avviso disattivato.', 3500); }
   });
   $('#m-back').onclick = () => { $('#menu').hidden = true; };
@@ -1983,6 +1984,7 @@
     else if (a === 'google') accediGoogle();
     else if (a === 'dona' && CFG.DONA && !NATIVO()) apri(CFG.DONA);
     else if (a === 'novita') apri('https://sostabile.it/novita.html'); // pagina sempre sul dominio, anche dall'app Android
+    else if (a === 'dati') apriDati();
     else if (a === 'fonti') { $('#fonti').hidden = false; const qa = NATIVO() ? '?app=1' : ''; $('#f-elenco').href = CFG.SITO + 'fonti.html' + qa; $('#f-cond').href = CFG.SITO + 'condizioni.html' + qa; $('#f-priv').href = CFG.SITO + 'privacy.html' + qa; $('#f-ver').textContent = 'SostAbile, versione di prova ' + (window.DP_VERSIONE || ''); if (LINGUA !== 'it' && !$('#f-lingua')) $('#f-ver').insertAdjacentHTML('beforebegin', '<p id="f-lingua" class="small muted">Le condizioni d\'uso e l\'informativa privacy sono in italiano: è la versione che vale.</p>'); }
   });
   $('#m-body').addEventListener('change', (e) => {
@@ -1991,6 +1993,44 @@
     ls.set('dp.profilo', Object.assign(profilo(), { nav: v })); toccato(); toast(v === 'chiedi' ? 'Ti chiederò il navigatore a ogni «Portami lì».' : `Navigatore: ${v === 'waze' ? 'Waze' : 'Google Maps'}.`);
   });
   $('#f-back').onclick = () => { $('#fonti').hidden = true; };
+  // ---------- scarica i miei dati (portabilità, art. 20 GDPR): un file .json con tutto quello che l'app conserva su chi la usa ----------
+  // Dati sul telefono (localStorage) + quelli sul server legati a questo telefono o all'account. Niente token di accesso nel file.
+  function apriDati() { $('#dati').hidden = false; $('#d-msg').textContent = ''; $('#d-priv').href = CFG.SITO + 'privacy.html' + (NATIVO() ? '?app=1' : ''); $('#dati').scrollTop = 0; $('#d-tit').focus({ preventScroll: true }); }
+  $('#d-back').onclick = () => { $('#dati').hidden = true; };
+  async function mieiDati() {
+    const z = zoneSalvate().map((x) => ({ nome: x.nome || null, stalli: x.rows.length, scaricata: x.t ? new Date(x.t).toISOString() : null }));
+    const o = {
+      app: 'SostAbile', creato: new Date().toISOString(), versione: window.DP_VERSIONE || null,
+      nota: 'Tutti i dati che SostAbile conserva su di te. Spostamenti e domande scritte a «Chiedi a SostAbile» non vengono registrati.',
+      telefono: {
+        codice_dispositivo: deviceId, altri_dispositivi_collegati: dispositivi().filter((d) => d !== deviceId),
+        luoghi: luoghi(), posti_salvati: [...salvati.values()], ricerche_recenti: ls.get('dp.recenti', []),
+        contrassegno: profilo(), foto_contrassegno: ls.get('dp.contrassegno', '') || null, posizione_auto: ls.get('dp.auto', null),
+        conferme_date: ls.get('dp.conf', {}), zone_senza_rete: z, avvisi_email: avvisi(),
+        impostazioni: { lingua: linguaScelta() || 'come il telefono', navigatore: navPref(), raggio: ls.get('dp.raggio', null), statistiche_anonime: statAttive(), condizioni_accettate: ls.get('dp.condizioni', null), valutazione: ls.get('dp.voto', null) },
+      },
+    };
+    const post = (rpc) => fetch(`${CFG.SB}/rest/v1/rpc/${rpc}`, { method: 'POST', headers: Object.assign({ 'Content-Type': 'application/json' }, H), body: JSON.stringify({ p_device: dispositivi() }) }).then((r) => (r.ok ? r.json() : null)).catch(() => null);
+    const [segn, contr] = await Promise.all([post('mie_segnalazioni'), post('miei_contributi')]);
+    o.server = { segnalazioni: segn, contributi: contr };
+    if (sessione) {
+      try { const r = await aut('/auth/v1/user'); if (r.ok) { const u = await r.json(); o.account = { email: u.email, creato: u.created_at, ultimo_accesso: u.last_sign_in_at, accesso_con: provDa(u) || 'email', dati_sincronizzati: (u.user_metadata || {}).dp || null, avvisi_email: (u.user_metadata || {}).avvisi || null }; } } catch (e) { o.account = { email: sessione.email || null }; }
+    }
+    if (segn == null || contr == null) o.avviso = 'Senza rete: le segnalazioni e i contributi sul server non sono stati letti. Riprova con la connessione.';
+    return o;
+  }
+  $('#d-go').onclick = async () => {
+    const b = $('#d-go'), m = $('#d-msg'); b.disabled = true; m.textContent = T('Preparo il file…');
+    try {
+      const o = await mieiDati(), testo = JSON.stringify(o, null, 2), nome = 'sostabile-miei-dati-' + new Date().toISOString().slice(0, 10) + '.json';
+      const cap = window.Capacitor; let pl = null; try { pl = NATIVO() && ((cap.Plugins && cap.Plugins.SostAbile) || (cap.registerPlugin && cap.registerPlugin('SostAbile'))); } catch (e) { pl = null; }
+      if (pl && typeof pl.condividiFile === 'function') await pl.condividiFile({ nome, testo, tipo: 'application/json', titolo: T('Salva o invia il file') });
+      else { const u = URL.createObjectURL(new Blob([testo], { type: 'application/json' })), a = document.createElement('a'); a.href = u; a.download = nome; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 10000); }
+      const kb = Math.max(1, Math.round(new Blob([testo]).size / 1024));
+      m.textContent = o.avviso ? T(o.avviso) : T(`Fatto: ${nome}, ${kb} KB.`);
+    } catch (e) { m.textContent = T('Non è stato possibile preparare il file. Riprova.'); }
+    b.disabled = false;
+  };
 
   // ---------- usa senza rete: zone scaricate sul telefono ----------
   // Una zona = gli stalli di un riquadro di circa 5 x 5 km (una sola chiamata a stalli_zona, come quando si guarda la mappa), salvati in
@@ -2431,7 +2471,7 @@
   const pausa = (ms) => new Promise((ok) => setTimeout(ok, ms));
   const bloccata = () => !$('#welcome').hidden || !$('#condizioni').hidden || !$('#aggiorna').hidden; // primo avvio, condizioni o aggiornamento: l'azione non parte
   function chiudiPannelli() { // porta l'app alla mappa, così l'azione si vede
-    ['#menu', '#account', '#profilo', '#segn', '#sugg', '#regole', '#fonti', '#elimina', '#recupero', '#nuova', '#contrib', '#zone', '#assist', '#velo-luogo'].forEach((q) => { $(q).hidden = true; });
+    ['#menu', '#account', '#profilo', '#segn', '#sugg', '#regole', '#fonti', '#dati', '#elimina', '#recupero', '#nuova', '#contrib', '#zone', '#assist', '#velo-luogo'].forEach((q) => { $(q).hidden = true; });
     if (!$('#search').hidden) chiudiRicerca(); if (fgStato) fgChiudi(); if (selId) chiudiScheda(); if (aggiungo) chiudiAggiungi();
   }
   let ultimaAzione = { k: '', t: 0 };

@@ -2,6 +2,10 @@ package it.disabilityparking.app;
 
 import android.content.Intent;
 import android.net.Uri;
+import androidx.core.content.FileProvider;
+import java.io.File;
+import java.io.FileOutputStream;
+import java.nio.charset.StandardCharsets;
 import com.getcapacitor.JSObject;
 import com.getcapacitor.Plugin;
 import com.getcapacitor.PluginCall;
@@ -21,6 +25,8 @@ import java.util.regex.Pattern;
  *      azione = scorciatoie dell'icona (it.disabilityparking.app://azione/vicino, vedi res/xml/shortcuts.xml);
  *      testo = testo condiviso da un'altra app (ACTION_SEND text/plain, per esempio «Condividi» di Google Maps).
  *    Se l'app è già aperta, lo stesso contenuto arriva come evento "intent" (addListener).
+ *  - condividiFile({ nome, testo, tipo }): salva un file di testo nella cache dell'app e apre «Condividi» (Salva su Drive, File, email…).
+ *      Serve a «Scarica i miei dati»: nella WebView di Android i download dal browser non funzionano.
  *  - risolviLink({ url }): segue i reindirizzamenti dei link corti di Google Maps (maps.app.goo.gl) per ricavare le coordinate -> { url: "<indirizzo finale>" }
  * Questo file è copiato nel progetto Android generato dai workflow (android.yml, play.yml): vedi mobile/android-extra/.
  */
@@ -92,6 +98,37 @@ public class SostAbilePlugin extends Plugin {
     @PluginMethod
     public void leggiIntent(PluginCall call) {
         call.resolve(pacchetto(true));
+    }
+
+    @PluginMethod
+    public void condividiFile(PluginCall call) {
+        String nome = call.getString("nome", "sostabile.json");
+        String testo = call.getString("testo", "");
+        String tipo = call.getString("tipo", "application/json");
+        if (!nome.matches("[A-Za-z0-9._-]{1,80}")) {
+            call.reject("nome non valido");
+            return;
+        }
+        try {
+            File dir = new File(getContext().getCacheDir(), "esporta");
+            if (!dir.exists() && !dir.mkdirs()) throw new Exception("cartella");
+            File f = new File(dir, nome);
+            try (FileOutputStream o = new FileOutputStream(f)) {
+                o.write(testo.getBytes(StandardCharsets.UTF_8));
+            }
+            Uri u = FileProvider.getUriForFile(getContext(), getContext().getPackageName() + ".fileprovider", f);
+            Intent i = new Intent(Intent.ACTION_SEND);
+            i.setType(tipo);
+            i.putExtra(Intent.EXTRA_STREAM, u);
+            i.putExtra(Intent.EXTRA_SUBJECT, nome);
+            i.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
+            Intent sc = Intent.createChooser(i, call.getString("titolo", "Salva o invia il file"));
+            sc.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+            getActivity().startActivity(sc);
+            call.resolve();
+        } catch (Throwable e) {
+            call.reject("file non salvato");
+        }
     }
 
     @PluginMethod
