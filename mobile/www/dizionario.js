@@ -813,6 +813,7 @@ window.DP_DIZIONARIO = [
 [`supermercati`, `supermarkets`, `Supermärkte`],
 [`scuole`, `schools`, `Schulen`],
 // ---------- scarica i miei dati ----------
+[`Domande frequenti`, `Frequently asked questions`, `Häufige Fragen`],
 [`Scarica i miei dati`, `Download my data`, `Meine Daten herunterladen`],
 [`Tutto quello che conserviamo su di te`, `Everything we keep about you`, `Alles, was wir über Sie speichern`],
 [`I tuoi dati`, `Your data`, `Ihre Daten`],
