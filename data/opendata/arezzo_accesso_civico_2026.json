@@ -1995,13 +1995,13 @@
   },
   {
    "osm_id": "opendata:arezzo:viagiovanniamendola2015257",
-   "lat": 43.47425,
-   "lon": 11.86388,
+   "lat": 43.475206,
+   "lon": 11.8618238,
    "tipo": "generico",
    "posti": 44,
-   "indirizzo": "Via Giovanni Amendola",
+   "indirizzo": "Parcheggio Centro Commerciale Setteponti, Viale Giovanni Amendola",
    "comune": "Arezzo",
-   "note": "Dato del Comune (accesso civico, novembre 2026): ordinanza n. 257/2015; l'elenco delle ordinanze potrebbe non essere aggiornato · posizione approssimata sulla via: da verificare",
+   "note": "Dato del Comune (accesso civico, novembre 2026): ordinanza n. 257/2015, 44 posti nel parcheggio del centro commerciale Setteponti; l'elenco delle ordinanze potrebbe non essere aggiornato · posizione indicativa nel parcheggio: da verificare",
    "stato": "proposto",
    "fonte": "opendata"
   },
