@@ -1995,8 +1995,8 @@
   $('#f-back').onclick = () => { $('#fonti').hidden = true; };
   // ---------- scarica i miei dati (portabilità, art. 20 GDPR): un file .json con tutto quello che l'app conserva su chi la usa ----------
   // Dati sul telefono (localStorage) + quelli sul server legati a questo telefono o all'account. Niente token di accesso nel file.
-  function apriDati() { $('#dati').hidden = false; $('#d-msg').textContent = ''; $('#d-priv').href = CFG.SITO + 'privacy.html' + (NATIVO() ? '?app=1' : ''); $('#dati').scrollTop = 0; $('#d-tit').focus({ preventScroll: true }); }
-  $('#d-back').onclick = () => { $('#dati').hidden = true; };
+  function apriDati() { $('#dati').hidden = false; $('#dt-msg').textContent = ''; $('#dt-priv').href = CFG.SITO + 'privacy.html' + (NATIVO() ? '?app=1' : ''); $('#dati').scrollTop = 0; $('#dt-tit').focus({ preventScroll: true }); }
+  $('#dt-back').onclick = () => { $('#dati').hidden = true; };
   async function mieiDati() {
     const z = zoneSalvate().map((x) => ({ nome: x.nome || null, stalli: x.rows.length, scaricata: x.t ? new Date(x.t).toISOString() : null }));
     const o = {
@@ -2019,8 +2019,8 @@
     if (segn == null || contr == null) o.avviso = 'Senza rete: le segnalazioni e i contributi sul server non sono stati letti. Riprova con la connessione.';
     return o;
   }
-  $('#d-go').onclick = async () => {
-    const b = $('#d-go'), m = $('#d-msg'); b.disabled = true; m.textContent = T('Preparo il file…');
+  $('#dt-go').onclick = async () => {
+    const b = $('#dt-go'), m = $('#dt-msg'); b.disabled = true; m.textContent = T('Preparo il file…');
     try {
       const o = await mieiDati(), testo = JSON.stringify(o, null, 2), nome = 'sostabile-miei-dati-' + new Date().toISOString().slice(0, 10) + '.json';
       const cap = window.Capacitor; let pl = null; try { pl = NATIVO() && ((cap.Plugins && cap.Plugins.SostAbile) || (cap.registerPlugin && cap.registerPlugin('SostAbile'))); } catch (e) { pl = null; }
