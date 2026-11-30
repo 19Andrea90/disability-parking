@@ -1116,14 +1116,15 @@
     if (await qLavora('Salvo…', async () => {
       if (az === 'sposta') { chk(await sb.from('stalli').update({ lat: it.lat, lon: it.lon }).eq('id', it.stallo_id)); nota = 'Posto spostato nel punto proposto'; }
       else if (az === 'rimuovi') { chk(await sb.from('stalli').update({ stato: 'rimosso' }).eq('id', it.stallo_id)); nota = 'Rimosso dalla strada'; }
+      else if (az === 'dubbio') { chk(await sb.from('stalli').update({ stato: 'proposto' }).eq('id', it.stallo_id)); nota = 'Rimesso tra i da verificare: decidono le prossime conferme'; }
       const upd = { stato: az === 'scarta' ? 'scartato' : 'risolto', risolto_il: new Date().toISOString() }; if (nota) upd.nota_admin = nota;
       chk(await sb.from('problemi_posti').update(upd).eq('id', it.id));
-    })) qFatto(az === 'sposta' ? 'Posto spostato.' : az === 'rimuovi' ? 'Posto rimosso dalla mappa.' : az === 'scarta' ? 'Scartato.' : 'Segnato come risolto.');
+    })) qFatto(az === 'sposta' ? 'Posto spostato.' : az === 'rimuovi' ? 'Posto rimosso dalla mappa.' : az === 'dubbio' ? 'Posto rimesso tra i da verificare.' : az === 'scarta' ? 'Scartato.' : 'Segnato come risolto.');
   }
   function qActs() {
     if (qTab === 'problemi') {
       const prop = qSel && qSel.lat != null && qSel.lon != null;
-      $('#q-acts').innerHTML = `<button class="btn ap" data-act="p-sposta" ${prop ? '' : 'disabled title="L\'utente non ha indicato un punto"'}>📍 Sposta qui</button><button class="btn danger" data-act="p-rimuovi">Rimuovi il posto</button><a class="btn" style="display:inline-flex;align-items:center;text-decoration:none" href="#/mappa?id=${qSel ? qSel.stallo_id : ''}">Correggi dati</a><button class="btn" data-act="p-risolto">✓ Segna risolto</button><button class="btn" data-act="p-scarta">Scarta</button><button class="btn" data-act="skip">Salta › <kbd>→</kbd></button>`; return;
+      $('#q-acts').innerHTML = `<button class="btn ap" data-act="p-sposta" ${prop ? '' : 'disabled title="L\'utente non ha indicato un punto"'}>📍 Sposta qui</button><button class="btn danger" data-act="p-rimuovi">Rimuovi il posto</button><button class="btn" data-act="p-dubbio" title="Il posto resta in mappa con il simbolo vuoto: decidono le prossime conferme">Rimetti da verificare</button><a class="btn" style="display:inline-flex;align-items:center;text-decoration:none" href="#/mappa?id=${qSel ? qSel.stallo_id : ''}">Correggi dati</a><button class="btn" data-act="p-risolto">✓ Segna risolto</button><button class="btn" data-act="p-scarta">Scarta</button><button class="btn" data-act="skip">Salta › <kbd>→</kbd></button>`; return;
     }
     const cand = kind() === 'cand'; let h;
     if (qRip) h = `<button class="btn ap" data-act="ripok">✓ Salva posizione e approva <kbd>R</kbd></button><button class="btn" data-act="ripno">Annulla <kbd>Esc</kbd></button>`;
