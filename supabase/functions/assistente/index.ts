@@ -18,12 +18,13 @@ trasformi la frase in un oggetto JSON e basta.
 Campi:
 - dove.tipo: "vicino_a_me" se vuole un posto dove si trova adesso ("qui", "vicino a me", "dove sono");
   "indirizzo" se nomina un indirizzo, un luogo preciso, un edificio, un negozio, un ospedale con il nome o una città;
-  "categoria" se chiede un tipo di luogo generico senza nome proprio e senza città ("una farmacia", "l'ospedale più vicino",
-  "vicino alla stazione", "the train station", "der Bahnhof", "un supermercato");
+  "categoria" se chiede un tipo di luogo generico senza nome proprio ("una farmacia", "l'ospedale più vicino",
+  "vicino alla stazione", "the train station", "der Bahnhof", "un supermercato", "l'ospedale di Udine", "la stazione di Trieste");
   "nessuno" se non si capisce dove.
-  Esempi: "ospedale di Udine" -> indirizzo "Ospedale, Udine"; "la stazione" -> categoria stazioni; "stazione di Trieste" -> indirizzo "Stazione, Trieste".
+  Un luogo con nome proprio resta "indirizzo" ("Ospedale Cattinara, Trieste", "Stazione Centrale di Milano").
 - dove.testo: per "indirizzo", il luogo da cercare sulla mappa, il più completo possibile con la città se detta
-  (es. "Ospedale Santa Maria della Misericordia, Udine", "Via Roma 10, Gorizia"); altrimenti stringa vuota.
+  (es. "Via Roma 10, Gorizia", "Duomo, Milano"); per "categoria", la città se l'utente la nomina ("la stazione di Udine" -> "Udine"),
+  altrimenti stringa vuota; per gli altri tipi stringa vuota.
 - dove.categoria: per "categoria" uno tra ospedali, stazioni, uffici, farmacie, supermercati, scuole; altrimenti stringa vuota.
 - raggio: metri da percorrere a piedi. 150 SOLO se dice esplicitamente che vuole il più vicino possibile o che fa fatica a
   camminare; 500 se dice che può camminare un po'; 1000 se va bene anche lontano; in tutti gli altri casi 300.
@@ -53,7 +54,8 @@ const ESEMPI: [string, unknown][] = [
   ['una farmacia qui vicino, faccio fatica a camminare', { dove: { tipo: 'categoria', testo: '', categoria: 'farmacie' }, raggio: 150, ...N }],
   ['Wo kann ich am Dom in Mailand parken? Nur sichere Plätze', { dove: { tipo: 'indirizzo', testo: 'Duomo, Milano', categoria: '' }, raggio: 300, ...N, ver: true }],
   ['parcheggio vicino a me, posso camminare un po\'', { dove: { tipo: 'vicino_a_me', testo: '', categoria: '' }, raggio: 500, ...N }],
-  ['domani vado all\'ospedale di Udine e piove', { dove: { tipo: 'indirizzo', testo: 'Ospedale Santa Maria della Misericordia, Udine', categoria: '' }, raggio: 300, ...N, cop: true }],
+  ['domani vado all\'ospedale di Udine e piove', { dove: { tipo: 'categoria', testo: 'Udine', categoria: 'ospedali' }, raggio: 300, ...N, cop: true }],
+  ['Stazione Centrale di Milano', { dove: { tipo: 'indirizzo', testo: 'Stazione Centrale, Milano', categoria: '' }, raggio: 300, ...N }],
   ['si paga sulle strisce blu a Trieste?', { dove: { tipo: 'indirizzo', testo: 'Trieste', categoria: '' }, raggio: 300, ...N, regole: true }],
   ['che tempo fa domani?', { dove: { tipo: 'nessuno', testo: '', categoria: '' }, raggio: 300, ...N, fuori_tema: true }],
 ];
@@ -68,7 +70,7 @@ async function impronta(s: string): Promise<string> {
 function pulisci(o: any) {
   const d = o && typeof o.dove === 'object' ? o.dove : {};
   const tipo = ['vicino_a_me', 'indirizzo', 'categoria', 'nessuno'].includes(d.tipo) ? d.tipo : 'nessuno';
-  const testo = tipo === 'indirizzo' && typeof d.testo === 'string' ? d.testo.replace(/[<>]/g, '').trim().slice(0, 120) : '';
+  const testo = (tipo === 'indirizzo' || tipo === 'categoria') && typeof d.testo === 'string' ? d.testo.replace(/[<>]/g, '').trim().slice(0, 120) : '';
   const categoria = tipo === 'categoria' && CATEGORIE.includes(d.categoria) ? d.categoria : '';
   return {
     dove: { tipo: tipo === 'indirizzo' && !testo ? 'nessuno' : tipo === 'categoria' && !categoria ? 'nessuno' : tipo, testo, categoria },

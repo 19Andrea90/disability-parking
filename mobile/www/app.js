@@ -2188,15 +2188,15 @@
     if (!me) { as.auto = false; asBot('La posizione non è ancora arrivata. Riprova tra un attimo, oppure scrivi l\'indirizzo.'); asDove(); return; }
     asScelto({ t: 'Vicino a te', sub: '', lat: me.lat, lon: me.lon, q: '' });
   }
-  async function asCategoria(c) {
+  async function asCategoria(c, dove) { // dove: { lat, lon, t } se la richiesta nomina una città («la stazione di Udine»)
     {
       asBot('<span class="muted as-attesa-t">Cerco i più vicini…</span>');
-      const centro = me ? { lat: me.lat, lon: me.lon } : { lat: map.getCenter().lat, lon: map.getCenter().lng };
+      const centro = dove || (me ? { lat: me.lat, lon: me.lon } : { lat: map.getCenter().lat, lon: map.getCenter().lng });
       let v = []; try { v = await cercaPoi(c, centro); } catch (err) { try { if (TT) v = await cercaTomTom(c, centro, new AbortController().signal); } catch (err2) { v = []; } }
       as.luoghi = v.slice(0, 5).map((x) => ({ t: x.t, sub: [x.via, x.comune].filter(Boolean).join(', '), lat: x.lat, lon: x.lon, q: '', comune: x.comune }));
       document.querySelectorAll('#as-log .as-attesa').forEach((x) => x.remove());
       if (!as.luoghi.length) { asBot(`Non trovo ${c.n.toLowerCase()} qui vicino. Prova a scrivere il nome o l'indirizzo.`, asBtn('scrivi', 'Scrivo l\'indirizzo', 'search')); return; }
-      asBot(`Ecco ${c.n.toLowerCase()} più vicini ${me ? 'a te' : 'al centro della mappa'}. Quale?`, as.luoghi.map((x, i) => asBtn('lg:' + i, x.t + ' · ' + fmtDist(dist(centro.lat, centro.lon, x.lat, x.lon)), c.ic)).join(''));
+      asBot(dove ? `Ecco ${c.n.toLowerCase()} a ${esc(dove.t)}. Quale?` : `Ecco ${c.n.toLowerCase()} più vicini ${me ? 'a te' : 'al centro della mappa'}. Quale?`, as.luoghi.map((x, i) => asBtn('lg:' + i, x.t + ' · ' + fmtDist(dist(centro.lat, centro.lon, x.lat, x.lon)), c.ic)).join(''));
     }
   }
   // Testo libero: la funzione Edge capisce dove e cosa serve; poi stesso percorso dei pulsanti, ma senza richiedere le esigenze.
@@ -2222,7 +2222,17 @@
     }
     as.auto = true;
     if (d.tipo === 'vicino_a_me') { asBot(`Ho capito: vicino a te, ${esc(sc)}.`); asVicino(); return; }
-    if (d.tipo === 'categoria') { const c = CATEGORIE.find((x) => x.k === d.categoria); if (c) { asBot(`Ho capito: ${esc(c.n.toLowerCase())}, ${esc(sc)}.`); asCategoria(c); return; } }
+    if (d.tipo === 'categoria') {
+      const c = CATEGORIE.find((x) => x.k === d.categoria);
+      if (c && d.testo) { // categoria in una città: prima trovo la città, poi cerco lì
+        asBot(`Ho capito: ${esc(c.n.toLowerCase())} a ${esc(d.testo)}, ${esc(sc)}.`);
+        const ce = me ? [me.lon, me.lat] : [map.getCenter().lng, map.getCenter().lat];
+        let g = []; try { g = await geocodifica(d.testo, ce, new AbortController().signal); } catch (e) { g = []; }
+        const x = g.find((y) => y.citta) || g[0];
+        if (x) { asCategoria(c, { lat: x.lat, lon: x.lon, t: x.t }); return; }
+      }
+      if (c) { asBot(`Ho capito: ${esc(c.n.toLowerCase())}, ${esc(sc)}.`); asCategoria(c); return; }
+    }
     asBot(`Ho capito: ${esc(d.testo)}, ${esc(sc)}.`); asBot('<span class="muted as-attesa-t">Cerco il luogo…</span>');
     const c = me ? [me.lon, me.lat] : [map.getCenter().lng, map.getCenter().lat];
     let res = []; try { res = await geocodifica(d.testo, c, new AbortController().signal); } catch (e) { res = []; }
