@@ -677,3 +677,6 @@ body.prob-pos #home,body.prob-pos #top,body.prob-pos #arrivo,body.prob-pos #dest
 html[lang=de] body{-webkit-hyphens:auto;hyphens:auto}
 .no-gl{max-width:34rem;margin:0 auto;padding:48px 20px;display:flex;flex-direction:column;gap:12px;font-size:1.0625rem;line-height:1.5}
 .no-gl h1{font-size:1.5rem;margin:8px 0 0}.no-gl p{margin:0}.no-gl a{color:var(--blu-t);font-weight:700}
+
+.as-fonte{display:flex;align-items:center;gap:6px;font-size:.8125rem;font-weight:700;color:var(--muted);margin-bottom:4px}.as-fonte .ic{width:16px;height:16px}
+.as-b .as-tit{display:block;margin-bottom:4px}

@@ -2209,6 +2209,19 @@
       document.querySelectorAll('#as-log .as-sc [data-as^="es:"]').forEach((y) => { const z = y.dataset.as.slice(3); y.setAttribute('aria-pressed', String(z === 'vicinissimo' ? as.raggio <= 150 : z === 'cammino' ? as.raggio >= 500 : !!as[z])); });
       return;
     }
+    if (k.startsWith('h:')) {
+      const id = k.slice(2);
+      if (id === 'faq') { apri('https://sostabile.it/faq.html' + (NATIVO() ? '?app=1' : '')); return; }
+      if (id === 'altro') { asMe('Era un\'altra domanda'); if (as.ultima) asChiedi(as.ultima, true); else asDove(); return; }
+      const x = AIUTO.find((y) => y.id === id); if (x) { asMe(x.t); aiutoRispondi([x]); } return;
+    }
+    if (k.startsWith('ha:')) {
+      const a = k.slice(3);
+      if (a === 'regole0') { apriRegole(null); return; }
+      $('#assist').hidden = true;
+      if (a === 'segnala') { seguo = false; apriAggiungi(); } else if (a === 'zone') apriZone(); else if (a === 'dati') apriDati(); else if (a === 'sugg') apriSuggerimento();
+      return;
+    }
     if (k === 'cerca') { asCerca(); return; }
     if (k === 'vicino') { asVicino(); return; }
     if (k.startsWith('luogo:')) { const q = k.slice(6), l = luogoDi(q); if (l) asScelto(Object.assign({}, l, { k: q, t: nomeLuogo(q), sub: l.t })); return; }
@@ -2242,9 +2255,53 @@
       asBot(dove ? `Ecco ${c.n.toLowerCase()} a ${esc(dove.t)}. Quale?` : `Ecco ${c.n.toLowerCase()} più vicini ${me ? 'a te' : 'al centro della mappa'}. Quale?`, as.luoghi.map((x, i) => asBtn('lg:' + i, x.t + ' · ' + fmtDist(dist(centro.lat, centro.lon, x.lat, x.lon)), c.ic)).join(''));
     }
   }
+  // ---------- aiuto sull'app, sul telefono (senza servizi esterni, funziona anche senza rete) ----------
+  // Le domande frequenti (le stesse di sostabile.it/faq.html, in breve) con le parole che le riconoscono, anche in inglese e tedesco.
+  // Se il testo scritto a «Chiedi a SostAbile» è una domanda sull'app, risponde da qui; altrimenti va alla ricerca del posto (Workers AI).
+  // c: parole chiave (minuscole, senza accenti; l'ultima parola, se ha almeno 5 lettere, vale anche come inizio di parola) col loro peso; a: azione del pulsante.
+  const AIUTO = [
+    { id: 'cosa', t: 'Che cos\'è SostAbile', r: 'È una mappa dei parcheggi riservati alle persone con disabilità in tutta Italia: ti mostra il posto più vicino a te o alla tua destinazione e ti porta lì con il navigatore.', c: { sostabile: 1, 'a cosa serve': 2, 'cos e': 1, 'what is': 1, 'was ist': 1, 'come funziona': 3, 'how does it work': 3, 'wie funktioniert': 3 } },
+    { id: 'cerca', t: 'Trovare un posto vicino alla destinazione', r: 'Tocca «Dove vai?» e scrivi un indirizzo, un luogo o una città. Vedi i posti in ordine di distanza a piedi dalla destinazione; puoi cambiare il raggio e usare i filtri Verificati, Coperti e 2+ posti.', c: { 'come trovo': 3, 'come cerco': 3, 'come faccio a trovare': 3, 'come si cerca': 3, 'how do i find': 3, 'how to find': 3, 'wie finde': 3, filtr: 1, raggio: 1, filter: 1, radius: 1 } },
+    { id: 'porta', t: 'Arrivare fino al posto', r: 'Tocca «Portami lì»: si apre Google Maps o Waze con la navigazione già pronta. Il navigatore lo scegli in «I tuoi posti» › Impostazioni › Navigatore. Se il posto è occupato, con un tocco passi al successivo.', c: { navigator: 4, navigazion: 4, 'google maps': 3, waze: 3, 'portami li': 2, indicazioni: 2, percorso: 1, navigation: 3, directions: 2, navi: 1 } },
+    { id: 'chiedi', t: 'Chiedere a SostAbile con parole tue', r: 'Scrivi dove devi andare e cosa ti serve, per esempio «domani vado all\'ospedale di Udine, mi serve un posto coperto»: SostAbile capisce il luogo e le esigenze e ti propone gli stalli dalla mappa. Quello che scrivi non viene salvato.', c: { assistente: 3, chatbot: 3, 'intelligenza artificiale': 3, 'parole mie': 2, chiedere: 1, assistant: 3, 'artificial intelligence': 3, assistent: 3 } },
+    { id: 'zone', t: 'Usare l\'app senza internet', r: 'In «I tuoi posti» › Impostazioni › Usa senza rete scarichi gli stalli di una zona di circa 5 × 5 km, fino a 5 zone. La zona della destinazione si scarica da sola quando cerchi un posto.', c: { 'senza rete': 4, 'senza internet': 4, offline: 4, 'senza connessione': 4, 'senza segnale': 4, 'non c e campo': 3, 'without internet': 4, 'no internet': 4, 'ohne internet': 4, 'ohne netz': 4, 'scaricare la mappa': 3, 'scaricare una zona': 3 }, a: ['zone', 'Usa senza rete', 'scarica'] },
+    { id: 'iphone', t: 'SostAbile su iPhone', r: 'Funziona dal browser: apri sostabile.it/app con Safari, tocca Condividi e poi «Aggiungi alla schermata Home». Un\'app vera e propria per iPhone non c\'è ancora.', c: { iphone: 4, ios: 4, apple: 3, safari: 3, ipad: 4, 'app store': 4 } },
+    { id: 'lingua', t: 'Le lingue dell\'app', r: 'Italiano, inglese e tedesco. Di base l\'app segue la lingua del telefono; la cambi in «I tuoi posti» › Impostazioni › Lingua.', c: { lingua: 3, lingue: 3, inglese: 3, tedesco: 3, language: 3, english: 3, german: 3, sprache: 3, englisch: 3, deutsch: 3 } },
+    { id: 'fonti', t: 'Da dove arrivano i posti', r: 'Dai dati aperti delle amministrazioni, dagli elenchi che alcuni Comuni ci inviano, da OpenStreetMap, dal riconoscimento sulle foto aeree e dalle segnalazioni di chi usa l\'app. Ogni posto dice se è ufficiale, verificato o da verificare. Sul posto vale sempre la segnaletica.', c: { 'da dove arriv': 4, 'da dove prend': 4, 'where do you get': 4, 'da dove vengono': 4, fonti: 3, fonte: 2, affidabil: 3, aggiornat: 2, 'where does the data': 4, 'data come from': 4, reliable: 3, 'woher kommen': 4, zuverlassig: 3, quell: 2 } },
+    { id: 'simboli', t: 'I simboli sulla mappa', r: 'Simbolo pieno: affidabile (dato ufficiale o confermato da chi c\'è stato). Vuoto: da verificare. Giallo: il posto che hai aperto o il più vicino. Un cerchio con un numero è un gruppo di posti vicini: il numero dice quanti sono.', c: { simbol: 3, icon: 3, color: 3, legenda: 4, 'pieno e vuoto': 4, cerchi: 3, significa: 2, 'cerchio con': 3, numer: 1, symbol: 3, legend: 4, farbe: 3 } },
+    { id: 'segnala', t: 'Segnalare un posto che manca', r: 'Tocca «Segnala un posto», sposta la mappa finché il segnaposto giallo è sopra lo stallo, scegli chi può usarlo e quanti posti ci sono. Una foto è facoltativa ma aiuta. Il posto compare subito come «da verificare».', c: { 'segnala un posto': 4, 'segnalare un posto': 4, 'aggiungere un posto': 4, 'aggiungo un posto': 4, 'posto nuovo': 3, manca: 3, 'non c e sulla mappa': 4, 'non e sulla mappa': 4, 'non e in mappa': 4, aggiung: 2, 'add a space': 4, missing: 3, 'not on the map': 4, hinzufug: 3, fehlt: 3, 'nicht auf der karte': 4 }, a: ['segnala', 'Segnala un posto', 'plus'] },
+    { id: 'problema', t: 'Un posto non c\'è più o è sbagliato', r: 'Quando sei sul posto, la scheda ti chiede se lo stallo c\'è o non c\'è più. Per altri errori (è in un altro punto, è riservato a una targa, indirizzo o numero sbagliato) apri la scheda e tocca «C\'è un problema con questo posto?».', c: { 'non c e piu': 4, 'non esiste piu': 4, sbagliat: 3, errat: 3, 'e stato tolto': 4, spostat: 2, cancellat: 2, 'segnalare un errore': 4, 'no longer there': 4, 'gone': 2, wrong: 3, 'nicht mehr da': 4, falsch: 3 } },
+    { id: 'regole', t: 'Strisce blu, disco orario e ZTL', r: 'Con il contrassegno sosti gratis sulle strisce blu (art. 188 del Codice della strada); parcheggi privati in struttura, aeroporti e stazioni possono avere regole proprie. Nelle zone a disco orario non hai limiti di tempo. Nelle ZTL puoi circolare, ma di solito va comunicata prima la targa al Comune.', c: { 'strisce blu': 5, 'disco orario': 5, ztl: 5, pagare: 2, gratis: 1, ticket: 2, parchimetro: 4, 'quanto posso restare': 4, 'blue lines': 5, 'pay': 2, 'parking meter': 4, 'blaue zone': 5, parkuhr: 4, bezahlen: 2, regol: 2, rules: 2, regeln: 2 }, a: ['regole0', 'Regole della sosta', 'shield'] },
+    { id: 'targa', t: 'Posti con un numero o una targa', r: 'Uno stallo con un numero o una targa è personalizzato: lo può usare solo la persona a cui è assegnato. Per questo non li mostriamo sulla mappa.', c: { targa: 4, personalizzat: 4, 'con il numero': 2, 'con un numero': 2, 'licence plate': 4, 'license plate': 4, kennzeichen: 4 } },
+    { id: 'account', t: 'Serve un account?', r: 'No, è facoltativo: senza account l\'app funziona in tutto. Con un account ritrovi i tuoi posti su ogni telefono, ricevi l\'avviso prima che scada il contrassegno e segui le tue segnalazioni.', c: { account: 3, registr: 3, accedere: 2, login: 3, password: 3, iscriver: 3, 'sign up': 3, konto: 3, anmeld: 3 } },
+    { id: 'dati', t: 'I tuoi dati e la privacy', r: 'Non registriamo i tuoi spostamenti né quello che scrivi qui. In «I tuoi posti» › Scarica i miei dati ottieni un file con tutto quello che conserviamo su di te; l\'account lo puoi eliminare quando vuoi.', c: { privacy: 4, 'miei dati': 4, 'i dati': 1, gdpr: 4, tracci: 3, 'eliminare l account': 4, 'cancellare l account': 4, 'cancellare i': 2, 'my data': 4, 'delete my account': 4, datenschutz: 4, 'meine daten': 4 }, a: ['dati', 'Scarica i miei dati', 'scarica'] },
+    { id: 'costo', t: 'Quanto costa', r: 'Oggi SostAbile è gratuita e senza pubblicità. Se in futuro arriveranno servizi a pagamento, saranno indicati chiaramente prima di usarli.', c: { 'quanto costa': 5, 'e gratis': 3, 'e gratuita': 4, 'a pagamento': 3, abbonament: 3, pubblicita: 3, 'how much': 4, 'is it free': 4, 'was kostet': 4, kostenlos: 3 } },
+    { id: 'comuni', t: 'Comuni e associazioni', r: 'Scrivici a info@sostabile.it: ai Comuni chiediamo l\'elenco aggiornato degli stalli riservati, anche solo con gli indirizzi, e lo mettiamo in mappa noi. Con le associazioni possiamo far conoscere l\'app e raccogliere segnalazioni.', c: { comune: 2, associazion: 3, collabor: 3, 'sono un comune': 5, municipality: 3, association: 3, gemeinde: 3, verein: 3 } },
+    { id: 'idea', t: 'Un\'idea o un errore nell\'app', r: 'Grazie! Usa «Suggerisci un miglioramento» in «I tuoi posti» oppure scrivi a info@sostabile.it.', c: { suggeriment: 4, idea: 3, 'non funziona': 4, bug: 4, migliorament: 3, migliorar: 2, contatt: 3, email: 2, 'doesn t work': 4, 'funktioniert nicht': 4, vorschlag: 4 }, a: ['sugg', 'Suggerisci un miglioramento', 'idea'] },
+  ];
+  const normAiuto = (t) => ' ' + String(t || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/g, ' ').trim() + ' ';
+  // segnali che si tratta di una domanda sull'app e non di una richiesta di posto
+  const DOMANDA = / (come|cosa|cos e|che cos|perche|posso|si puo|funziona|serve|quanto|chi|dove trovo|dove si|dove cambio|impostazion|how|what|why|where|can i|does|do you|is it|wie|was|warum|wo finde|kann|gibt es|ich) /;
+  function aiutoTrova(testo) {
+    const n = normAiuto(testo), dom = DOMANDA.test(n) || /\?\s*$/.test(testo);
+    const v = AIUTO.map((x) => { let p = 0; for (const [k, w] of Object.entries(x.c)) { const ult = k.split(' ').pop(), re = new RegExp(' ' + k + (ult.length >= 5 ? '' : ' ')); if (re.test(n)) p += w; } return { x, p }; }).filter((y) => y.p > 0).sort((a, b) => b.p - a.p);
+    if (!v.length) return null;
+    // «come trovo un parcheggio vicino all'ospedale» è una richiesta di posto, non una domanda sull'app
+    if (v[0].x.id === 'cerca' && / (ospedal|stazion|farmaci|supermercat|scuol|via|piazza|corso|viale|hospital|station|bahnhof|krankenhaus|apothek)/.test(n)) return null;
+    const best = v[0].p; if (best < 3 && !(dom && best >= 2)) return null; if (!dom && best < 4) return null;
+    return v.filter((y) => y.p >= best - 1).slice(0, 3).map((y) => y.x);
+  }
+  function aiutoRispondi(v) {
+    as.aiuto = v;
+    if (v.length === 1) {
+      const x = v[0], b = (x.a ? asBtn('ha:' + x.a[0], x.a[1], x.a[2]) : '') + asBtn('h:faq', 'Tutte le domande frequenti', 'check') + asBtn('h:altro', 'Era un\'altra domanda', 'search');
+      asBot(`<span class="as-fonte">${icon('chat')}<span>Dall'aiuto dell'app</span></span><b class="as-tit">${esc(x.t)}</b><span>${esc(x.r)}</span>`, b);
+    } else asBot('Forse cerchi una di queste risposte:', v.map((x) => asBtn('h:' + x.id, x.t, 'check')).join('') + asBtn('h:altro', 'Era un\'altra domanda', 'search'));
+  }
   // Testo libero: la funzione Edge capisce dove e cosa serve; poi stesso percorso dei pulsanti, ma senza richiedere le esigenze.
-  async function asChiedi(t) {
-    asMe(t); asBot('<span class="muted as-attesa-t">Ci penso…</span>');
+  async function asChiedi(t, soloPosto) {
+    if (!soloPosto) { asMe(t); as.ultima = t; const h = aiutoTrova(t); if (h) { aiutoRispondi(h); return; } }
+    asBot('<span class="muted as-attesa-t">Ci penso…</span>');
     let r = null, st = 0;
     try {
       const x = await entro(CFG.ASSISTENTE_URL, new AbortController().signal, 15000, { method: 'POST', headers: Object.assign({ 'Content-Type': 'application/json' }, H), body: JSON.stringify({ testo: t, lingua: LINGUA, disp: deviceId }) });
