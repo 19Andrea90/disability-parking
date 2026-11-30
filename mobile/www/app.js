@@ -155,7 +155,9 @@
   function fmtWalk(m) { return m > 2500 ? '' : Math.max(1, Math.round(m / 80)) + ' min a piedi'; }
   function quando(iso) { const g = Math.floor((Date.now() - new Date(iso).getTime()) / 864e5); return g <= 0 ? 'oggi' : g === 1 ? 'ieri' : g < 60 ? g + ' giorni fa' : Math.round(g / 30) + ' mesi fa'; }
   const nomeVero = (s) => s.nome && !/^Parcheggio con posti riservati$/i.test(s.nome) ? s.nome : '';
-  function titolo(s) { return nomeVero(s) || s.indirizzo || s._via || 'Posto riservato'; }
+  // alcuni elenchi dei Comuni mettono 0, ND o SN al posto del civico mancante: a schermo si toglie («Piazza Castello Nd» -> «Piazza Castello»)
+  const pulisciInd = (t) => { if (!t) return t; const p = String(t).replace(/\s+(0+|n\.?\s?d\.?|s\.?\s?n\.?(c\.?)?)$/i, '').trim(); return p.includes(' ') ? p : t; };
+  function titolo(s) { return nomeVero(s) || pulisciInd(s.indirizzo) || s._via || 'Posto riservato'; }
   // i posti senza indirizzo (molti arrivano da OpenStreetMap) lo ricevono dalla via più vicina, solo quando servono a schermo
   async function trovaVia(s) {
     if (s.indirizzo || nomeVero(s) || s._chiesto) return; s._chiesto = true;
@@ -1123,7 +1125,7 @@
     if (box.querySelector('.lontano')) return;
     if (b) b.remove(); const rg = raggio >= 1000 ? '1 km' : raggio + ' m';
     const d = document.createElement('div'), v = st.lontano; d.className = 'lontano';
-    if (v) d.innerHTML = `<div><b>Nessun posto entro ${rg}.</b> Il più vicino è a ${fmtDist(v.d)}${v.s.indirizzo ? ', in ' + esc(v.s.indirizzo) : ''}.</div><button data-nav="${esc(v.s.id)}">${icon('nav')}<span>Portami lì</span></button>`;
+    if (v) d.innerHTML = `<div><b>Nessun posto entro ${rg}.</b> Il più vicino è a ${fmtDist(v.d)}${v.s.indirizzo ? ', in ' + esc(pulisciInd(v.s.indirizzo)) : ''}.</div><button data-nav="${esc(v.s.id)}">${icon('nav')}<span>Portami lì</span></button>`;
     else d.innerHTML = '<div><b>Nessun posto entro 1 km.</b> Qui la mappa è ancora vuota.</div>';
     box.appendChild(d);
   }
