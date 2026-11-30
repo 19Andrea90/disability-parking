@@ -18,13 +18,16 @@ trasformi la frase in un oggetto JSON e basta.
 Campi:
 - dove.tipo: "vicino_a_me" se vuole un posto dove si trova adesso ("qui", "vicino a me", "dove sono");
   "indirizzo" se nomina un indirizzo, un luogo preciso, un edificio, un negozio, un ospedale con il nome o una città;
-  "categoria" se chiede un tipo di luogo generico senza nome ("una farmacia", "l'ospedale più vicino");
+  "categoria" se chiede un tipo di luogo generico senza nome proprio e senza città ("una farmacia", "l'ospedale più vicino",
+  "vicino alla stazione", "the train station", "der Bahnhof", "un supermercato");
   "nessuno" se non si capisce dove.
+  Esempi: "ospedale di Udine" -> indirizzo "Ospedale, Udine"; "la stazione" -> categoria stazioni; "stazione di Trieste" -> indirizzo "Stazione, Trieste".
 - dove.testo: per "indirizzo", il luogo da cercare sulla mappa, il più completo possibile con la città se detta
   (es. "Ospedale Santa Maria della Misericordia, Udine", "Via Roma 10, Gorizia"); altrimenti stringa vuota.
 - dove.categoria: per "categoria" uno tra ospedali, stazioni, uffici, farmacie, supermercati, scuole; altrimenti stringa vuota.
-- raggio: metri da percorrere a piedi. 150 se vuole il più vicino possibile o ha difficoltà a camminare, 500 se dice che può
-  camminare un po', 1000 se va bene anche lontano, altrimenti 300.
+- raggio: metri da percorrere a piedi. 150 SOLO se dice esplicitamente che vuole il più vicino possibile o che fa fatica a
+  camminare; 500 se dice che può camminare un po'; 1000 se va bene anche lontano; in tutti gli altri casi 300.
+- dove.testo va scritto in italiano se è un luogo generico (es. "train station" -> "Stazione").
 - ver: true se vuole solo posti sicuri, confermati o ufficiali.
 - cop: true se chiede un posto al coperto (pioggia, garage, parcheggio coperto).
 - multi: true se servono almeno 2 posti vicini (due auto, più persone con il contrassegno).
