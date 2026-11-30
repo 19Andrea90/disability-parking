@@ -22,6 +22,7 @@
     PLAY: 'https://play.google.com/store/apps/details?id=it.disabilityparking.app',
     TURNSTILE: '0x4AAAAAAGVzj8VvrCjB4I81',        // chiave pubblica (sitekey) di Cloudflare Turnstile per il web; VUOTA = passo anti-bot spento (vedi docs/anti-bot.md)
     PASSO_URL: 'https://wwereqrojlwktgwlrsib.supabase.co/functions/v1/passo', // funzione Edge che scambia la prova Turnstile con un passo
+    ASSISTENTE_URL: 'https://wwereqrojlwktgwlrsib.supabase.co/functions/v1/assistente', // testo libero -> richiesta strutturata (Workers AI), vedi supabase/28
     DONA: 'https://ko-fi.com/sostabile', // link per le donazioni (PayPal/Ko-fi), solo sito e web: le regole di Google Play vietano i pagamenti esterni nell'app Android. Vuoto = voce nascosta
     SITO: sitoBase(location.hostname, SITO_NATIVO()), // indirizzo base del sito vetrina (con / finale): vedi sitoBase() qui sopra
   };
@@ -1051,11 +1052,11 @@
   const norma = (t) => String(t || '').toLowerCase().normalize('NFD').replace(/[^a-z0-9]+/g, '');
   // Due servizi di ricerca: Photon (veloce, adatto mentre scrivi) e, se non risponde, Nominatim di OpenStreetMap.
   // fetch con un tempo massimo: se il servizio non risponde entro ms si passa oltre invece di restare in attesa
-  async function entro(url, signal, ms) {
+  async function entro(url, signal, ms, opz) {
     const ctl = new AbortController(), ferma = () => ctl.abort(); let scaduto = false;
     if (signal.aborted) ctl.abort(); else signal.addEventListener('abort', ferma);
     const t = setTimeout(() => { scaduto = true; ctl.abort(); }, ms);
-    try { return await fetch(url, { signal: ctl.signal }); }
+    try { return await fetch(url, Object.assign({}, opz, { signal: ctl.signal })); }
     catch (e) { if (scaduto) throw new Error('tempo scaduto'); throw e; }
     finally { clearTimeout(t); signal.removeEventListener('abort', ferma); }
   }
@@ -2103,8 +2104,11 @@
 
   // ---------- chiedi a SostAbile: assistente guidato ----------
   // Una conversazione a pulsanti: dove vai, di cosa hai bisogno, poi gli stalli veri della mappa (stessa ricerca della destinazione).
-  // Nessun testo libero va a servizi esterni oltre alla ricerca degli indirizzi; nessuna risposta inventata.
-  const as = { dest: null, raggio: 300, ver: false, cop: false, multi: false, ris: [], luoghi: [], cat: null };
+  // Con l'interruttore assistente_ai (app_config) c'è anche il campo di testo: la frase va alla funzione Edge «assistente», che con
+  // Cloudflare Workers AI la trasforma in dove + esigenze; gli stalli li cerca comunque l'app qui sotto. Nessuna risposta inventata,
+  // nessun testo salvato. Senza interruttore, o se il servizio non risponde, resta l'assistente a pulsanti.
+  const as = { dest: null, raggio: 300, ver: false, cop: false, multi: false, ris: [], luoghi: [], cat: null, auto: false };
+  let asAI = false; configApp.then((c) => { asAI = !!(c && c.assistente_ai === true); });
   const ESIG = [['vicinissimo', 'Il più vicino possibile (150 m)'], ['cammino', 'Posso camminare un po\' (500 m)'], ['ver', 'Solo posti sicuri (ufficiali o verificati)'], ['cop', 'Al coperto'], ['multi', 'Almeno 2 posti affiancati']];
   function asScorri() { const l = $('#as-log'); requestAnimationFrame(() => { l.scrollTop = l.scrollHeight; const p = $('#assist'); p.scrollTop = p.scrollHeight; }); }
   function asBot(html, scelte) { document.querySelectorAll('#as-log .as-sc').forEach((x) => x.remove()); $('#as-log').insertAdjacentHTML('beforeend', `<div class="as-b${/as-attesa-t/.test(html) ? ' as-attesa' : ''}">${html}</div>${scelte ? `<div class="as-sc">${scelte}</div>` : ''}`); asScorri(); }
@@ -2112,21 +2116,23 @@
   const asBtn = (k, t, ic) => `<button class="as-o" data-as="${esc(k)}">${ic ? icon(ic) : ''}<span>${esc(t)}</span></button>`;
   function asDove() {
     const r = ls.get('dp.recenti', []).slice(0, 2), lg = ['casa', 'lavoro'].filter((k) => luogoDi(k)).concat(altriLuoghi().map((x) => 'p:' + x.id));
-    asBot('Ciao! Ti aiuto a trovare lo stallo giusto. <b>Dove devi andare?</b>',
+    asBot(asAI ? 'Ciao! Ti aiuto a trovare lo stallo giusto. <b>Scrivimi dove devi andare</b> e di cosa hai bisogno, oppure scegli qui sotto.' : 'Ciao! Ti aiuto a trovare lo stallo giusto. <b>Dove devi andare?</b>',
       asBtn('vicino', 'Vicino a me', 'locate') + lg.map((k) => asBtn('luogo:' + k, nomeLuogo(k), icLuogo(k))).join('') + r.map((x, i) => asBtn('rec:' + i, x.t, 'clock')).join('') + asBtn('cat', 'Un tipo di luogo (ospedale, farmacia…)', 'ospedale') + asBtn('scrivi', 'Scrivo l\'indirizzo', 'search'));
   }
   function apriAssistente() {
-    Object.assign(as, { dest: null, raggio: raggio, ver: false, cop: false, multi: false, ris: [], luoghi: [], cat: null });
+    Object.assign(as, { dest: null, raggio: raggio, ver: false, cop: false, multi: false, ris: [], luoghi: [], cat: null, auto: false });
+    $('#as-chat').hidden = !asAI; $('#as-t').value = '';
     $('#as-log').innerHTML = ''; $('#assist').hidden = false; $('#as-tit').focus({ preventScroll: true }); asDove();
   }
-  function asScelto(d) { as.dest = d; asMe(d.t); asEsigenze(); }
+  function asScelto(d) { as.dest = d; asMe(d.t); if (as.auto) { as.auto = false; asCerca(true); } else asEsigenze(); }
   function asEsigenze() {
     const on = (k) => k === 'vicinissimo' ? as.raggio <= 150 : k === 'cammino' ? as.raggio >= 500 : as[k];
     asBot('<b>Di cosa hai bisogno?</b> Tocca quello che vale per te, poi «Cerca».', ESIG.map(([k, t]) => `<button class="as-o tg" data-as="es:${k}" aria-pressed="${on(k)}">${icon('check')}<span>${esc(t)}</span></button>`).join('') + `<button class="as-o pr" data-as="cerca">${icon('search')}<span>Cerca</span></button>`);
   }
-  async function asCerca() {
-    const d = as.dest, sc = [as.raggio <= 150 ? 'il più vicino possibile' : as.raggio >= 500 ? 'fino a 500 m a piedi' : 'entro 300 m', as.ver && 'solo posti sicuri', as.cop && 'al coperto', as.multi && 'almeno 2 posti'].filter(Boolean);
-    asMe(sc.map(T).join(', ').replace(/^./, (c) => c.toUpperCase())); asBot('<span class="muted as-attesa-t">Cerco…</span>');
+  const asRichieste = () => [as.raggio <= 150 ? 'il più vicino possibile' : as.raggio >= 1000 ? 'fino a 1 km' : as.raggio >= 500 ? 'fino a 500 m a piedi' : 'entro 300 m', as.ver && 'solo posti sicuri', as.cop && 'al coperto', as.multi && 'almeno 2 posti'].filter(Boolean);
+  async function asCerca(zitto) { // zitto: le richieste le ha già dette l'utente scrivendo, non le ripeto come sua risposta
+    const d = as.dest, sc = asRichieste();
+    if (!zitto) asMe(sc.map(T).join(', ').replace(/^./, (c) => c.toUpperCase())); asBot('<span class="muted as-attesa-t">Cerco…</span>');
     await carica(d.lat - 0.012, d.lon - 0.017, d.lat + 0.012, d.lon + 0.017, false);
     const ok = (s) => !(as.ver && s.stato === 'proposto') && !(as.cop && !s.coperto) && !(as.multi && !(s.posti >= 2));
     const tutti = attorno(d.lat, d.lon).filter((x) => ok(x.s)), dentro = tutti.filter((x) => x.d <= as.raggio), rg = as.raggio >= 1000 ? '1 km' : as.raggio + ' m';
@@ -2161,33 +2167,72 @@
       return;
     }
     if (k === 'cerca') { asCerca(); return; }
-    if (k === 'vicino') {
-      if (!me) { const ok = await attivaPosizione(true); if (!ok) { asBot('Non riesco a sapere dove sei: serve il permesso alla posizione. Puoi scegliere un luogo o scrivere l\'indirizzo.'); asDove(); return; } await new Promise((ok2) => setTimeout(ok2, 1500)); }
-      if (!me) { asBot('La posizione non è ancora arrivata. Riprova tra un attimo, oppure scrivi l\'indirizzo.'); asDove(); return; }
-      asScelto({ t: 'Vicino a te', sub: '', lat: me.lat, lon: me.lon, q: '' }); return;
-    }
+    if (k === 'vicino') { asVicino(); return; }
     if (k.startsWith('luogo:')) { const q = k.slice(6), l = luogoDi(q); if (l) asScelto(Object.assign({}, l, { k: q, t: nomeLuogo(q), sub: l.t })); return; }
     if (k.startsWith('rec:')) { const r = ls.get('dp.recenti', [])[+k.slice(4)]; if (r) asScelto(r); return; }
     if (k === 'scrivi') { asMe('Scrivo l\'indirizzo'); asBot('Scrivi via e città, o il nome del luogo.', `<form class="as-form"><label class="vh" for="as-q">Indirizzo</label><input id="as-q" type="search" autocomplete="off" enterkeyhint="search" placeholder="Via, luogo o città"><button class="as-o pr">${icon('search')}<span>Cerca</span></button></form>`); setTimeout(() => { const i = $('#as-q'); if (i) i.focus(); }, 60); return; }
     if (k.startsWith('lg:')) { const x = as.luoghi[+k.slice(3)]; if (x) asScelto(x); return; }
     if (k === 'cat') { asMe('Un tipo di luogo'); asBot('Che tipo di luogo?', CATEGORIE.map((c) => asBtn('ct:' + c.k, c.n, c.ic)).join('')); return; }
-    if (k.startsWith('ct:')) {
-      const c = CATEGORIE.find((x) => x.k === k.slice(3)); if (!c) return; asMe(c.n); asBot('<span class="muted as-attesa-t">Cerco i più vicini…</span>');
+    if (k.startsWith('ct:')) { const c = CATEGORIE.find((x) => x.k === k.slice(3)); if (c) { asMe(c.n); asCategoria(c); } return; }
+    if (k === 'regole0') { apriRegole(null); return; }
+    if (k.startsWith('st:')) { const x = as.ris[+k.slice(3)]; if (x) asApriSullaMappa(x.s.id); return; }
+    if (k === 'porta') { const x = as.ris[0]; if (x) naviga(x.s); return; }
+    if (k === 'mappa') { asApriSullaMappa(null); return; }
+    if (k === 'regole') { const x = as.ris[0]; apriRegole((x && x.s.comune) || as.dest.comune || null); return; }
+    if (k === 'allarga') { as.raggio = 1000; asCerca(); return; }
+    if (k === 'ancora') { as.ris = []; as.auto = false; asDove(); return; }
+    if (k === 'segnala') { $('#assist').hidden = true; seguo = false; map.jumpTo({ center: [as.dest.lon, as.dest.lat], zoom: 17 }); apriAggiungi(); }
+  });
+  async function asVicino() {
+    if (!me) { const ok = await attivaPosizione(true); if (!ok) { as.auto = false; asBot('Non riesco a sapere dove sei: serve il permesso alla posizione. Puoi scegliere un luogo o scrivere l\'indirizzo.'); asDove(); return; } await new Promise((ok2) => setTimeout(ok2, 1500)); }
+    if (!me) { as.auto = false; asBot('La posizione non è ancora arrivata. Riprova tra un attimo, oppure scrivi l\'indirizzo.'); asDove(); return; }
+    asScelto({ t: 'Vicino a te', sub: '', lat: me.lat, lon: me.lon, q: '' });
+  }
+  async function asCategoria(c) {
+    {
+      asBot('<span class="muted as-attesa-t">Cerco i più vicini…</span>');
       const centro = me ? { lat: me.lat, lon: me.lon } : { lat: map.getCenter().lat, lon: map.getCenter().lng };
       let v = []; try { v = await cercaPoi(c, centro); } catch (err) { try { if (TT) v = await cercaTomTom(c, centro, new AbortController().signal); } catch (err2) { v = []; } }
       as.luoghi = v.slice(0, 5).map((x) => ({ t: x.t, sub: [x.via, x.comune].filter(Boolean).join(', '), lat: x.lat, lon: x.lon, q: '', comune: x.comune }));
       document.querySelectorAll('#as-log .as-attesa').forEach((x) => x.remove());
       if (!as.luoghi.length) { asBot(`Non trovo ${c.n.toLowerCase()} qui vicino. Prova a scrivere il nome o l'indirizzo.`, asBtn('scrivi', 'Scrivo l\'indirizzo', 'search')); return; }
       asBot(`Ecco ${c.n.toLowerCase()} più vicini ${me ? 'a te' : 'al centro della mappa'}. Quale?`, as.luoghi.map((x, i) => asBtn('lg:' + i, x.t + ' · ' + fmtDist(dist(centro.lat, centro.lon, x.lat, x.lon)), c.ic)).join(''));
-      return;
     }
-    if (k.startsWith('st:')) { const x = as.ris[+k.slice(3)]; if (x) asApriSullaMappa(x.s.id); return; }
-    if (k === 'porta') { const x = as.ris[0]; if (x) naviga(x.s); return; }
-    if (k === 'mappa') { asApriSullaMappa(null); return; }
-    if (k === 'regole') { const x = as.ris[0]; apriRegole((x && x.s.comune) || as.dest.comune || null); return; }
-    if (k === 'allarga') { as.raggio = 1000; asCerca(); return; }
-    if (k === 'ancora') { as.ris = []; asDove(); return; }
-    if (k === 'segnala') { $('#assist').hidden = true; seguo = false; map.jumpTo({ center: [as.dest.lon, as.dest.lat], zoom: 17 }); apriAggiungi(); }
+  }
+  // Testo libero: la funzione Edge capisce dove e cosa serve; poi stesso percorso dei pulsanti, ma senza richiedere le esigenze.
+  async function asChiedi(t) {
+    asMe(t); asBot('<span class="muted as-attesa-t">Ci penso…</span>');
+    let r = null, st = 0;
+    try {
+      const x = await entro(CFG.ASSISTENTE_URL, new AbortController().signal, 15000, { method: 'POST', headers: Object.assign({ 'Content-Type': 'application/json' }, H), body: JSON.stringify({ testo: t, lingua: LINGUA, disp: deviceId }) });
+      st = x.status; if (x.ok) r = await x.json();
+    } catch (e) { r = null; }
+    document.querySelectorAll('#as-log .as-attesa').forEach((x) => x.remove());
+    if (!r) {
+      if (st === 429) asBot('Per oggi le domande scritte sono finite. Puoi continuare con i pulsanti.');
+      else asBot('Non riesco a capire la richiesta adesso. Puoi continuare con i pulsanti.');
+      asDove(); return;
+    }
+    if (r.fuori_tema) { asBot('Posso aiutarti solo a trovare i parcheggi riservati e le regole della sosta.'); asDove(); return; }
+    as.raggio = r.raggio || 300; as.ver = !!r.ver; as.cop = !!r.cop; as.multi = !!r.multi;
+    const d = r.dove || {}, sc = asRichieste().map(T).join(', ');
+    if (d.tipo === 'nessuno') {
+      if (r.regole) { asBot('Ti mostro le regole della sosta con il contrassegno.', asBtn('regole0', 'Regole della sosta', 'shield') + asBtn('ancora', 'Cerca un posto', 'search')); return; }
+      asBot(`Ho capito le tue esigenze (${esc(sc)}), ma non dove devi andare. Scrivimi il luogo, oppure scegli qui sotto.`); as.auto = true; asDove(); return;
+    }
+    as.auto = true;
+    if (d.tipo === 'vicino_a_me') { asBot(`Ho capito: vicino a te, ${esc(sc)}.`); asVicino(); return; }
+    if (d.tipo === 'categoria') { const c = CATEGORIE.find((x) => x.k === d.categoria); if (c) { asBot(`Ho capito: ${esc(c.n.toLowerCase())}, ${esc(sc)}.`); asCategoria(c); return; } }
+    asBot(`Ho capito: ${esc(d.testo)}, ${esc(sc)}.`); asBot('<span class="muted as-attesa-t">Cerco il luogo…</span>');
+    const c = me ? [me.lon, me.lat] : [map.getCenter().lng, map.getCenter().lat];
+    let res = []; try { res = await geocodifica(d.testo, c, new AbortController().signal); } catch (e) { res = []; }
+    as.luoghi = res.slice(0, 5); document.querySelectorAll('#as-log .as-attesa').forEach((x) => x.remove());
+    if (!as.luoghi.length) { as.auto = false; asBot('Non trovo questo luogo sulla mappa. Prova con via e città, per esempio «Via Roma, Udine».', asBtn('scrivi', 'Scrivo l\'indirizzo', 'search')); return; }
+    if (as.luoghi.length === 1) { asScelto(as.luoghi[0]); return; }
+    asBot('Quale di questi?', as.luoghi.map((x, i) => asBtn('lg:' + i, x.t + (x.sub ? ' · ' + x.sub : ''), 'pin')).join('') + asBtn('scrivi', 'Nessuno, riscrivo', 'search'));
+  }
+  $('#as-chat').addEventListener('submit', (e) => {
+    e.preventDefault(); const i = $('#as-t'), t = i.value.trim(); if (t.length < 3) return; i.value = ''; asChiedi(t.slice(0, 300));
   });
 
   // ---------- le mie segnalazioni: i posti che ho segnalato e a che punto sono ----------

@@ -56,6 +56,7 @@
     <symbol id="i-aggiorna" viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-2.3 5.7M20 4v7h-7"/></symbol>
     <symbol id="i-stella" viewBox="0 0 24 24"><path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.5 6.7 19.4l1.2-6L3.4 9.3l6-.7z"/></symbol>
     <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></symbol>
+    <symbol id="i-invia" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
     <symbol id="i-mappa" viewBox="0 0 24 24"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2z"/><path d="M9 4v14M15 6v14"/></symbol>
   </defs>
 </svg>
@@ -349,6 +350,14 @@
 <div id="assist" class="page" hidden aria-labelledby="as-tit">
   <div class="p-top"><button id="as-back" aria-label="Torna alla mappa"><svg class="ic"><use href="#i-back"/></svg></button><h1 id="as-tit" tabindex="-1">Chiedi a SostAbile</h1></div>
   <div id="as-log" class="as-log" role="log" aria-live="polite"></div>
+  <form id="as-chat" class="as-chat" hidden>
+    <div class="as-riga">
+      <label class="vh" for="as-t">Scrivi la tua domanda</label>
+      <input id="as-t" type="text" maxlength="300" autocomplete="off" enterkeyhint="send" placeholder="Dove devi andare? Di cosa hai bisogno?">
+      <button class="as-invia" aria-label="Invia"><svg class="ic"><use href="#i-invia"/></svg></button>
+    </div>
+    <span class="muted small">Non scrivere dati sulla salute: per trovarti lo stallo bastano il luogo e le tue esigenze.</span>
+  </form>
 </div>
 
 <!-- Nuovo posto tra i preferiti (o modifica): nome e icona, poi l'indirizzo dalla ricerca -->
