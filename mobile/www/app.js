@@ -2405,7 +2405,7 @@
 
   // ---------- primo avvio ----------
   // condizioni d'uso: si accettano al primo avvio; se cambia CONDIZIONI_VER chi aveva già l'app le riaccetta una volta
-  const CONDIZIONI_VER = '2026-11-20';
+  const CONDIZIONI_VER = '2026-11-30';
   document.querySelectorAll('.l-cond').forEach((a) => a.onclick = (e) => { e.preventDefault(); apri(CFG.SITO + 'condizioni.html'); });
   document.querySelectorAll('.l-priv').forEach((a) => a.onclick = (e) => { e.preventDefault(); apri(CFG.SITO + 'privacy.html'); });
   $('#w-acc').onchange = () => { $('#w-go').disabled = $('#w-skip').disabled = !$('#w-acc').checked; };
