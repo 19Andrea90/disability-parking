@@ -15,6 +15,8 @@ modo = sys.argv[1] if len(sys.argv) > 1 else 'prova'
 KEY = os.environ['SUPABASE_SERVICE_KEY']; TT = os.environ['TOMTOM_KEY']
 
 def norm(s): return re.sub(r'[^a-z0-9]+', ' ', unicodedata.normalize('NFKD', str(s or '')).encode('ascii', 'ignore').decode().lower()).strip()
+STOP = {'via', 'viale', 'piazza', 'piazzale', 'largo', 'corso', 'strada', 'vicolo', 'vico', 'contrada', 'localita', 'della', 'delle', 'dello', 'degli', 'del', 'dei', 'di', 'da', 'san', 'santa', 'santo', 'sant'}
+def parole(s): return {w for w in norm(s).split() if len(w) >= 3 and w not in STOP}
 def dist(a, b): return math.hypot((a[0] - b[0]) * 111320, (a[1] - b[1]) * 111320 * math.cos(math.radians(a[0])))
 
 righe = sb.get('stalli?note=ilike.*posizione%20approssimata*&stato=in.(proposto,verificato,ufficiale)', KEY,
@@ -47,7 +49,7 @@ for r in righe:
         voce.update(tipo=a.get('type'), via_tt=ad.get('streetName'), civ_tt=ad.get('streetNumber'), comune_tt=ad.get('municipality'), dist=round(d))
         n_tt = re.match(r'\d+', ad.get('streetNumber') or '')
         if a.get('type') in ('Point Address', 'Address Range') and n_tt and n_tt.group() == civ:
-            if (stesso or d < 1500) and d < 3000:
+            if (stesso or d < 1500) and d < 3000 and parole(via) & parole(ad.get('streetName')):
                 voce.update(esito='aggiornato', lat=p[0], lon=p[1])
                 prec = 'posizione dal numero civico (±20 m)' if a['type'] == 'Point Address' else 'posizione interpolata sul numero civico (±50 m)'
                 nota = re.sub(r'posizione approssimata[^·;]*', prec, r['note'])
