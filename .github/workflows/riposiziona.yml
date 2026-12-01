@@ -1,0 +1,23 @@
+name: riposiziona
+# Riposiziona sul civico (TomTom) gli stalli con posizione approssimata. modo: prova (solo resoconto) o applica.
+on:
+  workflow_dispatch:
+    inputs:
+      modo: { description: 'prova oppure applica', required: true, default: 'prova' }
+permissions: { contents: write }
+jobs:
+  riposiziona:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Riposiziona
+        env:
+          SUPABASE_SERVICE_KEY: '${{ secrets.SUPABASE_SERVICE_KEY }}'
+          TOMTOM_KEY: '${{ secrets.TOMTOM_KEY }}'
+          SB_NOCACHE: '1'
+        run: python3 tools/riposiziona_tomtom.py "${{ inputs.modo }}"
+      - name: Salva il resoconto
+        run: |
+          git config user.name "github-actions[bot]"; git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git add data/geocodifica/; git commit -m "Riposizionamento TomTom (${{ inputs.modo }})" || exit 0
+          git pull --rebase -q origin "${GITHUB_REF_NAME}" && git push -q origin "HEAD:${GITHUB_REF_NAME}"
