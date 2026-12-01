@@ -1,0 +1,1250 @@
+{
+ "record": [
+  {
+   "osm_id": "opendata:fermo:largocalzecchi",
+   "lat": 43.16046,
+   "lon": 13.71862,
+   "tipo": "generico",
+   "posti": 1,
+   "indirizzo": "Largo Calzecchi",
+   "comune": "Fermo",
+   "note": "Dato ufficiale (accesso civico, dicembre 2026; elenco aggiornato al 01/12/2026) · posizione approssimata sul luogo indicato: da verificare",
+   "stato": "proposto",
+   "fonte": "opendata"
+  },
+  {
+   "osm_id": "opendata:fermo:corsocavour51tribunalep",
+   "lat": 43.1618813,
+   "lon": 13.7138762,
+   "tipo": "personalizzato",
+   "posti": 1,
+   "indirizzo": "Corso Cavour 51 (Tribunale)",
+   "comune": "Fermo",
+   "note": "Dato ufficiale (accesso civico, dicembre 2026; elenco aggiornato al 01/12/2026) · posizione dal numero civico (±20 m)",
+   "stato": "ufficiale",
+   "fonte": "opendata"
+  },
+  {
+   "osm_id": "opendata:fermo:contradacampiglionechiesa",
+   "lat": 43.17548,
+   "lon": 13.66585,
+   "tipo": "generico",
+   "posti": 1,
+   "indirizzo": "Contrada Campiglione (chiesa)",
+   "comune": "Fermo",
+   "note": "Dato ufficiale (accesso civico, dicembre 2026; elenco aggiornato al 01/12/2026) · posizione approssimata sul luogo indicato: da verificare",
+   "stato": "proposto",
+   "fonte": "opendata"
+  },
+  {
+   "osm_id": "opendata:fermo:centrocommercialegirasoleparcheggiointernoesterno",
+   "lat": 43.17821,
+   "lon": 13.67196,
+   "tipo": "generico",
+   "posti": 1,
+   "indirizzo": "Centro Commerciale Girasole (parcheggio interno/esterno)",
+   "comune": "Fermo",
+   "note": "Dato ufficiale (accesso civico, dicembre 2026; elenco aggiornato al 01/12/2026) · posizione approssimata sul luogo indicato: da verificare",
+   "stato": "proposto",
+   "fonte": "opendata"
+  },
+  {
+   "osm_id": "opendata:fermo:viaugolamalfa19",
+   "lat": 43.2257061,
+   "lon": 13.7802417,
+   "tipo": "generico",
+   "posti": 1,
+   "indirizzo": "Via Ugo La Malfa 19",
+   "comune": "Fermo",
+   "note": "Dato ufficiale (accesso civico, dicembre 2026; elenco aggiornato al 01/12/2026) · posizione dal numero civico (±20 m)",
+   "stato": "ufficiale",
+   "fonte": "opendata"
+  },
+  {
+   "osm_id": "opendata:fermo:viagiambattistapergolesiscuoladondinomancini",
+   "lat": 43.16727,
+   "lon": 13.72819,
+   "tipo": "generico",
+   "posti": 1,
+   "indirizzo": "Via Giambattista Pergolesi (scuola Don Dino Mancini)",
+   "comune": "Fermo",
+   "note": "Dato ufficiale (accesso civico, dicembre 2026; elenco aggiornato al 01/12/2026) · posizione approssimata sul luogo indicato: da verificare",
+   "stato": "proposto",
+   "fonte": "opendata"
+  },
+  {
+   "osm_id": "opendata:fermo:pistadiatleticapistaappoggettiepistino",
+   "lat": 43.16805,
+   "lon": 13.73766,
+   "tipo": "generico",
+   "posti": 7,
+   "indirizzo": "Pista di atletica (pista, appoggetti e pistino)",
+   "comune": "Fermo",
+   "note": "Dato ufficiale (accesso civico, dicembre 2026; elenco aggiornato al 01/12/2026) · posizione approssimata sul luogo indicato: da verificare",
+   "stato": "proposto",
+   "fonte": "opendata"
+  },
+  {
+   "osm_id": "opendata:fermo:piscinacomunale",
+   "lat": 43.16371,
+   "lon": 13.702,
+   "tipo": "generico",
+   "posti": 2,
+   "indirizzo": "Piscina comunale",
+   "comune": "Fermo",
+   "note": "Dato ufficiale (accesso civico, dicembre 2026; elenco aggiornato al 01/12/2026) · posizione approssimata sul luogo indicato: da verificare",
+   "stato": "proposto",
+   "fonte": "opendata"
+  },
+  {
+   "osm_id": "opendata:fermo:viarossiniscuoladondinomancini",
+   "lat": 43.16727,
+   "lon": 13.72819,
+   "tipo": "generico",
+   "posti": 1,
+   "indirizzo": "Via Rossini (scuola Don Dino Mancini)",
+   "comune": "Fermo",
+   "note": "Dato ufficiale (accesso civico, dicembre 2026; elenco aggiornato al 01/12/2026) · posizione approssimata sul luogo indicato: da verificare",
+   "stato": "proposto",
+   "fonte": "opendata"
+  },
+  {
+   "osm_id": "opendata:fermo:scuoladondinomancinifrontestadio",
+   "lat": 43.16778,
+   "lon": 13.7294,
+   "tipo": "generico",
+   "posti": 1,
+   "indirizzo": "Scuola Don Dino Mancini (fronte stadio)",
+   "comune": "Fermo",
+   "note": "Dato ufficiale (accesso civico, dicembre 2026; elenco aggiornato al 01/12/2026) · posizione approssimata sul luogo indicato: da verificare",
+   "stato": "proposto",
+   "fonte": "opendata"
+  },
+  {
+   "osm_id": "opendata:fermo:vialeottavioadami3550",
+   "lat": 43.2130313,
+   "lon": 13.7839889,
+   "tipo": "generico",
+   "posti": 2,
+   "indirizzo": "Viale Ottavio Adami 35, 50",
+   "comune": "Fermo",
+   "note": "Dato ufficiale (accesso civico, dicembre 2026; elenco aggiornato al 01/12/2026) · posizione approssimata sulla via: da verificare",
+   "stato": "proposto",
+   "fonte": "opendata"
+  },
+  {
+   "osm_id": "opendata:fermo:autostradaadriatica54",
+   "lat": 43.159682,
+   "lon": 13.7987279,
+   "tipo": "generico",
+   "posti": 1,
+   "indirizzo": "Autostrada Adriatica 54",
+   "comune": "Fermo",
+   "note": "Dato ufficiale (accesso civico, dicembre 2026; elenco aggiornato al 01/12/2026) · posizione approssimata sulla via: da verificare",
+   "stato": "proposto",
+   "fonte": "opendata"
+  },
+  {
+   "osm_id": "opendata:fermo:viasalessandro3",
+   "lat": 43.1672204,
+   "lon": 13.70409,
+   "tipo": "generico",
+   "posti": 2,
+   "indirizzo": "Via S. Alessandro 3",
+   "comune": "Fermo",
+   "note": "Dato ufficiale (accesso civico, dicembre 2026; elenco aggiornato al 01/12/2026) · posizione approssimata sulla via: da verificare",
+   "stato": "proposto",
+   "fonte": "opendata"
+  },
+  {
+   "osm_id": "opendata:fermo:viasantanna34",
+   "lat": 43.1631553,
+   "lon": 13.7180112,
+   "tipo": "generico",
+   "posti": 1,
+   "indirizzo": "Via Sant'Anna 34",
+   "comune": "Fermo",
+   "note": "Dato ufficiale (accesso civico, dicembre 2026; elenco aggiornato al 01/12/2026) · posizione approssimata sulla via: da verificare",
+   "stato": "proposto",
+   "fonte": "opendata"
+  },
+  {
+   "osm_id": "opendata:fermo:viadegliappenniniscalecentrosociale",
+   "lat": 43.1538815,
+   "lon": 13.7012341,
+   "tipo": "generico",
+   "posti": 1,
+   "indirizzo": "Via degli Appennini scale centro sociale",
+   "comune": "Fermo",
+   "note": "Dato ufficiale (accesso civico, dicembre 2026; elenco aggiornato al 01/12/2026) · posizione approssimata sulla via: da verificare",
+   "stato": "proposto",
+   "fonte": "opendata"
+  },
+  {
+   "osm_id": "opendata:fermo:viasantandrea23",
+   "lat": 43.1563751,
+   "lon": 13.7365842,
+   "tipo": "generico",
+   "posti": 1,
+   "indirizzo": "Via Sant'Andrea 23",
+   "comune": "Fermo",
+   "note": "Dato ufficiale (accesso civico, dicembre 2026; elenco aggiornato al 01/12/2026) · posizione approssimata sulla via: da verificare",
+   "stato": "proposto",
+   "fonte": "opendata"
+  },
+  {
+   "osm_id": "opendata:fermo:viasantantonio38",
+   "lat": 43.1628603,
+   "lon": 13.714975,
+   "tipo": "generico",
+   "posti": 1,
+   "indirizzo": "Via sant'Antonio 38",
+   "comune": "Fermo",
+   "note": "Dato ufficiale (accesso civico, dicembre 2026; elenco aggiornato al 01/12/2026) · posizione approssimata sulla via: da verificare",
+   "stato": "proposto",
+   "fonte": "opendata"
+  },
+  {
+   "osm_id": "opendata:fermo:viaantoniodafermo2frontecivico2",
+   "lat": 43.1604299,
+   "lon": 13.7844697,
+   "tipo": "generico",
+   "posti": 1,
+   "indirizzo": "Via Antonio da Fermo 2 (fronte civico 2)",
+   "comune": "Fermo",
+   "note": "Dato ufficiale (accesso civico, dicembre 2026; elenco aggiornato al 01/12/2026) · posizione approssimata sulla via: da verificare",
+   "stato": "proposto",
+   "fonte": "opendata"
+  },
+  {
+   "osm_id": "opendata:fermo:viabrunforte404647",
+   "lat": 43.1592829,
+   "lon": 13.7217999,
+   "tipo": "generico",
+   "posti": 4,
+   "indirizzo": "Via Brunforte 40, 46, 47",
+   "comune": "Fermo",
+   "note": "Dato ufficiale (accesso civico, dicembre 2026; elenco aggiornato al 01/12/2026) · posizione approssimata sulla via: da verificare",
+   "stato": "proposto",
+   "fonte": "opendata"
+  },
+  {
+   "osm_id": "opendata:fermo:viabrunforte7p",
+   "lat": 43.1592829,
+   "lon": 13.7217999,
+   "tipo": "personalizzato",
+   "posti": 1,
+   "indirizzo": "Via Brunforte 7",
+   "comune": "Fermo",
+   "note": "Dato ufficiale (accesso civico, dicembre 2026; elenco aggiornato al 01/12/2026) · posizione approssimata sulla via: da verificare",
+   "stato": "proposto",
+   "fonte": "opendata"
+  },
+  {
+   "osm_id": "opendata:fermo:piazzalecarducciparcheggio",
+   "lat": 43.1627408,
+   "lon": 13.7161843,
+   "tipo": "generico",
+   "posti": 3,
+   "indirizzo": "Piazzale Carducci parcheggio",
+   "comune": "Fermo",
+   "note": "Dato ufficiale (accesso civico, dicembre 2026; elenco aggiornato al 01/12/2026) · posizione approssimata sulla via: da verificare",
+   "stato": "proposto",
+   "fonte": "opendata"
+  },
+  {
+   "osm_id": "opendata:fermo:vialedellacarriera2663",
+   "lat": 43.1589379,
+   "lon": 13.7194346,
+   "tipo": "generico",
+   "posti": 3,
+   "indirizzo": "Viale della Carriera 26, 63",
+   "comune": "Fermo",
+   "note": "Dato ufficiale (accesso civico, dicembre 2026; elenco aggiornato al 01/12/2026) · posizione approssimata sulla via: da verificare",
+   "stato": "proposto",
+   "fonte": "opendata"
+  },
+  {
+   "osm_id": "opendata:fermo:vialedellacarriera6385p",
+   "lat": 43.1589379,
+   "lon": 13.7194346,
+   "tipo": "personalizzato",
+   "posti": 2,
+   "indirizzo": "Viale della Carriera 63, 85",
+   "comune": "Fermo",
+   "note": "Dato ufficiale (accesso civico, dicembre 2026; elenco aggiornato al 01/12/2026) · posizione approssimata sulla via: da verificare",
+   "stato": "proposto",
+   "fonte": "opendata"
+  },
+  {
+   "osm_id": "opendata:fermo:vialecasabianca21",
+   "lat": 43.2103746,
+   "lon": 13.7821597,
+   "tipo": "generico",
+   "posti": 1,
+   "indirizzo": "Viale Casabianca 21",
+   "comune": "Fermo",
+   "note": "Dato ufficiale (accesso civico, dicembre 2026; elenco aggiornato al 01/12/2026) · posizione approssimata sulla via: da verificare",
+   "stato": "proposto",
+   "fonte": "opendata"
+  },
+  {
+   "osm_id": "opendata:fermo:vialenicolaciccolungoascensoreinclinato152angolovi",
+   "lat": 43.1592556,
+   "lon": 13.7173938,
+   "tipo": "generico",
+   "posti": 3,
+   "indirizzo": "Viale Nicola Ciccolungo ascensore inclinato, 152, angolo Via XX Settembre",
+   "comune": "Fermo",
+   "note": "Dato ufficiale (accesso civico, dicembre 2026; elenco aggiornato al 01/12/2026) · posizione approssimata sulla via: da verificare",
+   "stato": "proposto",
+   "fonte": "opendata"
+  },
+  {
+   "osm_id": "opendata:fermo:viacollevissianobocciofilatirassegno",
+   "lat": 43.1791042,
+   "lon": 13.711094,
+   "tipo": "generico",
+   "posti": 1,
+   "indirizzo": "Via Colle Vissiano bocciofila Tirassegno",
+   "comune": "Fermo",
+   "note": "Dato ufficiale (accesso civico, dicembre 2026; elenco aggiornato al 01/12/2026) · posizione approssimata sulla via: da verificare",
+   "stato": "proposto",
+   "fonte": "opendata"
+  },
+  {
+   "osm_id": "opendata:fermo:viacorsica20p",
+   "lat": 43.1621366,
+   "lon": 13.7111828,
+   "tipo": "personalizzato",
+   "posti": 1,
+   "indirizzo": "Via Corsica 20",
+   "comune": "Fermo",
+   "note": "Dato ufficiale (accesso civico, dicembre 2026; elenco aggiornato al 01/12/2026) · posizione approssimata sulla via: da verificare",
+   "stato": "proposto",
+   "fonte": "opendata"
+  },
+  {
+   "osm_id": "opendata:fermo:viadantezeppilliparcheggiocentroprelieviexufficioe",
+   "lat": 43.1644571,
+   "lon": 13.7234369,
+   "tipo": "generico",
+   "posti": 3,
+   "indirizzo": "Via Dante Zeppilli parcheggio, centro prelievi, ex ufficio entrate",
+   "comune": "Fermo",
+   "note": "Dato ufficiale (accesso civico, dicembre 2026; elenco aggiornato al 01/12/2026) · posizione approssimata sulla via: da verificare",
+   "stato": "proposto",
+   "fonte": "opendata"
+  },
+  {
+   "osm_id": "opendata:fermo:viasalvodacquistoparcheggiopoloscolastico",
+   "lat": 43.1630833,
+   "lon": 13.7110351,
+   "tipo": "generico",
+   "posti": 1,
+   "indirizzo": "Via Salvo D'Acquisto parcheggio polo scolastico",
+   "comune": "Fermo",
+   "note": "Dato ufficiale (accesso civico, dicembre 2026; elenco aggiornato al 01/12/2026) · posizione approssimata sulla via: da verificare",
+   "stato": "proposto",
+   "fonte": "opendata"
+  },
+  {
+   "osm_id": "opendata:fermo:viadellannunziatacgil",
+   "lat": 43.1630266,
+   "lon": 13.722038,
+   "tipo": "generico",
+   "posti": 1,
+   "indirizzo": "Via Dell'Annunziata CGIL",
+   "comune": "Fermo",
+   "note": "Dato ufficiale (accesso civico, dicembre 2026; elenco aggiornato al 01/12/2026) · posizione approssimata sulla via: da verificare",
+   "stato": "proposto",
+   "fonte": "opendata"
+  },
+  {
+   "osm_id": "opendata:fermo:vialegioniromane27",
+   "lat": 43.161496,
+   "lon": 13.7858645,
+   "tipo": "generico",
+   "posti": 1,
+   "indirizzo": "Via Legioni Romane 27",
+   "comune": "Fermo",
+   "note": "Dato ufficiale (accesso civico, dicembre 2026; elenco aggiornato al 01/12/2026) · posizione approssimata sulla via: da verificare",
+   "stato": "proposto",
+   "fonte": "opendata"
+  },
+  {
+   "osm_id": "opendata:fermo:viaarmandodiaz237205exdistributoredifronteabengasi",
+   "lat": 43.1581283,
+   "lon": 13.7050261,
+   "tipo": "generico",
+   "posti": 4,
+   "indirizzo": "Via Armando Diaz 237, 205, ex distributore di fronte a Bengasi",
+   "comune": "Fermo",
+   "note": "Dato ufficiale (accesso civico, dicembre 2026; elenco aggiornato al 01/12/2026) · posizione approssimata sulla via: da verificare",
+   "stato": "proposto",
+   "fonte": "opendata"
+  },
+  {
+   "osm_id": "opendata:fermo:vialattanziofirmianoincrocioviamecozzi",
+   "lat": 43.1605803,
+   "lon": 13.7115342,
+   "tipo": "generico",
+   "posti": 1,
+   "indirizzo": "Via Lattanzio Firmiano incrocio Via Mecozzi",
+   "comune": "Fermo",
+   "note": "Dato ufficiale (accesso civico, dicembre 2026; elenco aggiornato al 01/12/2026) · posizione approssimata sulla via: da verificare",
+   "stato": "proposto",
+   "fonte": "opendata"
+  },
+  {
+   "osm_id": "opendata:fermo:vialuigifontana22",
+   "lat": 43.1906238,
+   "lon": 13.7588886,
+   "tipo": "generico",
+   "posti": 1,
+   "indirizzo": "Via Luigi Fontana 22",
+   "comune": "Fermo",
+   "note": "Dato ufficiale (accesso civico, dicembre 2026; elenco aggiornato al 01/12/2026) · posizione approssimata sulla via: da verificare",
+   "stato": "proposto",
+   "fonte": "opendata"
+  },
+  {
+   "osm_id": "opendata:fermo:viaforlaninicarlo821",
+   "lat": 43.1638938,
+   "lon": 13.7028989,
+   "tipo": "generico",
+   "posti": 2,
+   "indirizzo": "Via Forlanini Carlo 8, 21",
+   "comune": "Fermo",
+   "note": "Dato ufficiale (accesso civico, dicembre 2026; elenco aggiornato al 01/12/2026) · posizione approssimata sulla via: da verificare",
+   "stato": "proposto",
+   "fonte": "opendata"
+  },
+  {
+   "osm_id": "opendata:fermo:viagaribaldiincrocioviamartello",
+   "lat": 43.1623123,
+   "lon": 13.7209735,
+   "tipo": "generico",
+   "posti": 1,
+   "indirizzo": "Via Garibaldi incrocio Via Martello",
+   "comune": "Fermo",
+   "note": "Dato ufficiale (accesso civico, dicembre 2026; elenco aggiornato al 01/12/2026) · posizione approssimata sulla via: da verificare",
+   "stato": "proposto",
+   "fonte": "opendata"
+  },
+  {
+   "osm_id": "opendata:fermo:viapatriziogennari26palazzina624",
+   "lat": 43.1564524,
+   "lon": 13.7231654,
+   "tipo": "generico",
+   "posti": 2,
+   "indirizzo": "Via Patrizio Gennari 26 (palazzina 6), 24",
+   "comune": "Fermo",
+   "note": "Dato ufficiale (accesso civico, dicembre 2026; elenco aggiornato al 01/12/2026) · posizione approssimata sulla via: da verificare",
+   "stato": "proposto",
+   "fonte": "opendata"
+  },
+  {
+   "osm_id": "opendata:fermo:viaandreottinogirardi2828p",
+   "lat": 43.208879,
+   "lon": 13.7837509,
+   "tipo": "personalizzato",
+   "posti": 2,
+   "indirizzo": "Via Andreottino Girardi 28, 28",
+   "comune": "Fermo",
+   "note": "Dato ufficiale (accesso civico, dicembre 2026; elenco aggiornato al 01/12/2026) · posizione approssimata sulla via: da verificare",
+   "stato": "proposto",
+   "fonte": "opendata"
+  },
+  {
+   "osm_id": "opendata:fermo:viaandreottinogirardi2811721angoloviabiondoaltovit",
+   "lat": 43.208879,
+   "lon": 13.7837509,
+   "tipo": "generico",
+   "posti": 7,
+   "indirizzo": "Via Andreottino Girardi 28, 117, 21, angolo Via Biondo Altoviti, 101, 61",
+   "comune": "Fermo",
+   "note": "Dato ufficiale (accesso civico, dicembre 2026; elenco aggiornato al 01/12/2026) · posizione approssimata sulla via: da verificare",
+   "stato": "proposto",
+   "fonte": "opendata"
+  },
+  {
+   "osm_id": "opendata:fermo:viaachilleguarnieri8incrociosanleonardo12",
+   "lat": 43.1554708,
+   "lon": 13.7231185,
+   "tipo": "generico",
+   "posti": 6,
+   "indirizzo": "Via Achille Guarnieri 8, incrocio San Leonardo, 12",
+   "comune": "Fermo",
+   "note": "Dato ufficiale (accesso civico, dicembre 2026; elenco aggiornato al 01/12/2026) · posizione approssimata sulla via: da verificare",
+   "stato": "proposto",
+   "fonte": "opendata"
+  },
+  {
+   "osm_id": "opendata:fermo:viaindipendenza17",
+   "lat": 43.1893714,
+   "lon": 13.7584405,
+   "tipo": "generico",
+   "posti": 1,
+   "indirizzo": "Via Indipendenza 17",
+   "comune": "Fermo",
+   "note": "Dato ufficiale (accesso civico, dicembre 2026; elenco aggiornato al 01/12/2026) · posizione approssimata sulla via: da verificare",
+   "stato": "proposto",
+   "fonte": "opendata"
+  },
+  {
+   "osm_id": "opendata:fermo:viaugolamalfaparcheggio",
+   "lat": 43.2254378,
+   "lon": 13.7780415,
+   "tipo": "generico",
+   "posti": 1,
+   "indirizzo": "Via Ugo La Malfa parcheggio",
+   "comune": "Fermo",
+   "note": "Dato ufficiale (accesso civico, dicembre 2026; elenco aggiornato al 01/12/2026) · posizione approssimata sulla via: da verificare",
+   "stato": "proposto",
+   "fonte": "opendata"
+  },
+  {
+   "osm_id": "opendata:fermo:viaippolitolangloisangolovialeciccolungo40",
+   "lat": 43.1603421,
+   "lon": 13.7108566,
+   "tipo": "generico",
+   "posti": 2,
+   "indirizzo": "Via Ippolito Langlois angolo Viale Ciccolungo, 40",
+   "comune": "Fermo",
+   "note": "Dato ufficiale (accesso civico, dicembre 2026; elenco aggiornato al 01/12/2026) · posizione approssimata sulla via: da verificare",
+   "stato": "proposto",
+   "fonte": "opendata"
+  },
+  {
+   "osm_id": "opendata:fermo:vialazio11",
+   "lat": 43.1761499,
+   "lon": 13.7496694,
+   "tipo": "generico",
+   "posti": 1,
+   "indirizzo": "Via Lazio 11",
+   "comune": "Fermo",
+   "note": "Dato ufficiale (accesso civico, dicembre 2026; elenco aggiornato al 01/12/2026) · posizione approssimata sulla via: da verificare",
+   "stato": "proposto",
+   "fonte": "opendata"
+  },
+  {
+   "osm_id": "opendata:fermo:viagiacomoleopardi22",
+   "lat": 43.1616233,
+   "lon": 13.7195574,
+   "tipo": "generico",
+   "posti": 1,
+   "indirizzo": "Via Giacomo Leopardi 22",
+   "comune": "Fermo",
+   "note": "Dato ufficiale (accesso civico, dicembre 2026; elenco aggiornato al 01/12/2026) · posizione approssimata sulla via: da verificare",
+   "stato": "proposto",
+   "fonte": "opendata"
+  },
+  {
+   "osm_id": "opendata:fermo:vialedellido9p",
+   "lat": 43.2050314,
+   "lon": 13.7853843,
+   "tipo": "personalizzato",
+   "posti": 1,
+   "indirizzo": "Viale del Lido 9",
+   "comune": "Fermo",
+   "note": "Dato ufficiale (accesso civico, dicembre 2026; elenco aggiornato al 01/12/2026) · posizione approssimata sulla via: da verificare",
+   "stato": "proposto",
+   "fonte": "opendata"
+  },
+  {
+   "osm_id": "opendata:fermo:viaraffaelelucchi6",
+   "lat": 43.1569889,
+   "lon": 13.7334939,
+   "tipo": "generico",
+   "posti": 2,
+   "indirizzo": "Via Raffaele Lucchi 6",
+   "comune": "Fermo",
+   "note": "Dato ufficiale (accesso civico, dicembre 2026; elenco aggiornato al 01/12/2026) · posizione approssimata sulla via: da verificare",
+   "stato": "proposto",
+   "fonte": "opendata"
+  },
+  {
+   "osm_id": "opendata:fermo:viagoffredomameli17",
+   "lat": 43.1628626,
+   "lon": 13.7206122,
+   "tipo": "generico",
+   "posti": 1,
+   "indirizzo": "Via Goffredo Mameli 17",
+   "comune": "Fermo",
+   "note": "Dato ufficiale (accesso civico, dicembre 2026; elenco aggiornato al 01/12/2026) · posizione approssimata sulla via: da verificare",
+   "stato": "proposto",
+   "fonte": "opendata"
+  },
+  {
+   "osm_id": "opendata:fermo:viarobertomanardi17",
+   "lat": 43.1742254,
+   "lon": 13.6713371,
+   "tipo": "generico",
+   "posti": 1,
+   "indirizzo": "Via Roberto Manardi 17",
+   "comune": "Fermo",
+   "note": "Dato ufficiale (accesso civico, dicembre 2026; elenco aggiornato al 01/12/2026) · posizione approssimata sulla via: da verificare",
+   "stato": "proposto",
+   "fonte": "opendata"
+  },
+  {
+   "osm_id": "opendata:fermo:viasangiacomodellamarcaincrocioviaegidiscuola",
+   "lat": 43.159657,
+   "lon": 13.7839556,
+   "tipo": "generico",
+   "posti": 2,
+   "indirizzo": "Via San Giacomo della Marca incrocio Via Egidi, scuola",
+   "comune": "Fermo",
+   "note": "Dato ufficiale (accesso civico, dicembre 2026; elenco aggiornato al 01/12/2026) · posizione approssimata sulla via: da verificare",
+   "stato": "proposto",
+   "fonte": "opendata"
+  },
+  {
+   "osm_id": "opendata:fermo:viamercantini46",
+   "lat": 43.1585427,
+   "lon": 13.7153817,
+   "tipo": "generico",
+   "posti": 1,
+   "indirizzo": "Via Mercantini 46",
+   "comune": "Fermo",
+   "note": "Dato ufficiale (accesso civico, dicembre 2026; elenco aggiornato al 01/12/2026) · posizione approssimata sulla via: da verificare",
+   "stato": "proposto",
+   "fonte": "opendata"
+  },
+  {
+   "osm_id": "opendata:fermo:corsoguglielmomarconiultimoparcheggio",
+   "lat": 43.1607502,
+   "lon": 13.7089343,
+   "tipo": "generico",
+   "posti": 1,
+   "indirizzo": "Corso Guglielmo Marconi ultimo parcheggio",
+   "comune": "Fermo",
+   "note": "Dato ufficiale (accesso civico, dicembre 2026; elenco aggiornato al 01/12/2026) · posizione approssimata sulla via: da verificare",
+   "stato": "proposto",
+   "fonte": "opendata"
+  },
+  {
+   "osm_id": "opendata:fermo:viagiuseppemazzini44p",
+   "lat": 43.1605423,
+   "lon": 13.7152192,
+   "tipo": "personalizzato",
+   "posti": 1,
+   "indirizzo": "Via Giuseppe Mazzini 44",
+   "comune": "Fermo",
+   "note": "Dato ufficiale (accesso civico, dicembre 2026; elenco aggiornato al 01/12/2026) · posizione approssimata sulla via: da verificare",
+   "stato": "proposto",
+   "fonte": "opendata"
+  },
+  {
+   "osm_id": "opendata:fermo:viamedagliedoro10925552921",
+   "lat": 43.1624148,
+   "lon": 13.7028176,
+   "tipo": "generico",
+   "posti": 5,
+   "indirizzo": "Via Medaglie D'Oro 109, 25, 55, 29, 21",
+   "comune": "Fermo",
+   "note": "Dato ufficiale (accesso civico, dicembre 2026; elenco aggiornato al 01/12/2026) · posizione approssimata sulla via: da verificare",
+   "stato": "proposto",
+   "fonte": "opendata"
+  },
+  {
+   "osm_id": "opendata:fermo:piazzalemichelangeloscalettecefalonia",
+   "lat": 43.1623545,
+   "lon": 13.7166987,
+   "tipo": "generico",
+   "posti": 1,
+   "indirizzo": "Piazzale Michelangelo scalette Cefalonia",
+   "comune": "Fermo",
+   "note": "Dato ufficiale (accesso civico, dicembre 2026; elenco aggiornato al 01/12/2026) · posizione approssimata sulla via: da verificare",
+   "stato": "proposto",
+   "fonte": "opendata"
+  },
+  {
+   "osm_id": "opendata:fermo:vialudovicomiglioratiincrocioviadellazecca",
+   "lat": 43.1610663,
+   "lon": 13.7127061,
+   "tipo": "generico",
+   "posti": 1,
+   "indirizzo": "Via Ludovico Migliorati incrocio Via della Zecca",
+   "comune": "Fermo",
+   "note": "Dato ufficiale (accesso civico, dicembre 2026; elenco aggiornato al 01/12/2026) · posizione approssimata sulla via: da verificare",
+   "stato": "proposto",
+   "fonte": "opendata"
+  },
+  {
+   "osm_id": "opendata:fermo:vialudovicomigliorati28p",
+   "lat": 43.1610663,
+   "lon": 13.7127061,
+   "tipo": "personalizzato",
+   "posti": 1,
+   "indirizzo": "Via Ludovico Migliorati 28",
+   "comune": "Fermo",
+   "note": "Dato ufficiale (accesso civico, dicembre 2026; elenco aggiornato al 01/12/2026) · posizione approssimata sulla via: da verificare",
+   "stato": "proposto",
+   "fonte": "opendata"
+  },
+  {
+   "osm_id": "opendata:fermo:viagiuseppemonti23",
+   "lat": 43.154916,
+   "lon": 13.7288206,
+   "tipo": "generico",
+   "posti": 1,
+   "indirizzo": "Via Giuseppe Monti 23",
+   "comune": "Fermo",
+   "note": "Dato ufficiale (accesso civico, dicembre 2026; elenco aggiornato al 01/12/2026) · posizione approssimata sulla via: da verificare",
+   "stato": "proposto",
+   "fonte": "opendata"
+  },
+  {
+   "osm_id": "opendata:fermo:viaaugustomurriincrocioviabacciop",
+   "lat": 43.161791,
+   "lon": 13.7048739,
+   "tipo": "personalizzato",
+   "posti": 1,
+   "indirizzo": "Via Augusto Murri incrocio Via Baccio",
+   "comune": "Fermo",
+   "note": "Dato ufficiale (accesso civico, dicembre 2026; elenco aggiornato al 01/12/2026) · posizione approssimata sulla via: da verificare",
+   "stato": "proposto",
+   "fonte": "opendata"
+  },
+  {
+   "osm_id": "opendata:fermo:viaognissanti3341",
+   "lat": 43.1612429,
+   "lon": 13.7141116,
+   "tipo": "generico",
+   "posti": 2,
+   "indirizzo": "Via Ognissanti 33, 41",
+   "comune": "Fermo",
+   "note": "Dato ufficiale (accesso civico, dicembre 2026; elenco aggiornato al 01/12/2026) · posizione approssimata sulla via: da verificare",
+   "stato": "proposto",
+   "fonte": "opendata"
+  },
+  {
+   "osm_id": "opendata:fermo:viadellapace19",
+   "lat": 43.1448072,
+   "lon": 13.8127289,
+   "tipo": "generico",
+   "posti": 1,
+   "indirizzo": "Via della Pace 19",
+   "comune": "Fermo",
+   "note": "Dato ufficiale (accesso civico, dicembre 2026; elenco aggiornato al 01/12/2026) · posizione approssimata sulla via: da verificare",
+   "stato": "proposto",
+   "fonte": "opendata"
+  },
+  {
+   "osm_id": "opendata:fermo:viagiovannidapalestrina144",
+   "lat": 43.1688613,
+   "lon": 13.7287702,
+   "tipo": "generico",
+   "posti": 1,
+   "indirizzo": "Via Giovanni da Palestrina 144",
+   "comune": "Fermo",
+   "note": "Dato ufficiale (accesso civico, dicembre 2026; elenco aggiornato al 01/12/2026) · posizione approssimata sulla via: da verificare",
+   "stato": "proposto",
+   "fonte": "opendata"
+  },
+  {
+   "osm_id": "opendata:fermo:viagasparepazzi2166",
+   "lat": 43.212439,
+   "lon": 13.7818001,
+   "tipo": "generico",
+   "posti": 2,
+   "indirizzo": "Via Gaspare Pazzi 21, 66",
+   "comune": "Fermo",
+   "note": "Dato ufficiale (accesso civico, dicembre 2026; elenco aggiornato al 01/12/2026) · posizione approssimata sulla via: da verificare",
+   "stato": "proposto",
+   "fonte": "opendata"
+  },
+  {
+   "osm_id": "opendata:fermo:viaantonioperpentiliceodellescienzeumane",
+   "lat": 43.1627513,
+   "lon": 13.7195572,
+   "tipo": "generico",
+   "posti": 1,
+   "indirizzo": "Via Antonio Perpenti liceo delle scienze umane",
+   "comune": "Fermo",
+   "note": "Dato ufficiale (accesso civico, dicembre 2026; elenco aggiornato al 01/12/2026) · posizione approssimata sulla via: da verificare",
+   "stato": "proposto",
+   "fonte": "opendata"
+  },
+  {
+   "osm_id": "opendata:fermo:contradasantapetronillacentrosociale",
+   "lat": 43.1748777,
+   "lon": 13.7478715,
+   "tipo": "generico",
+   "posti": 2,
+   "indirizzo": "Contrada Santa Petronilla centro sociale",
+   "comune": "Fermo",
+   "note": "Dato ufficiale (accesso civico, dicembre 2026; elenco aggiornato al 01/12/2026) · posizione approssimata sulla via: da verificare",
+   "stato": "proposto",
+   "fonte": "opendata"
+  },
+  {
+   "osm_id": "opendata:fermo:viaandreapostacchini21",
+   "lat": 43.1565956,
+   "lon": 13.7223779,
+   "tipo": "generico",
+   "posti": 1,
+   "indirizzo": "Via Andrea Postacchini 21",
+   "comune": "Fermo",
+   "note": "Dato ufficiale (accesso civico, dicembre 2026; elenco aggiornato al 01/12/2026) · posizione approssimata sulla via: da verificare",
+   "stato": "proposto",
+   "fonte": "opendata"
+  },
+  {
+   "osm_id": "opendata:fermo:piazzadelpopolologgionilatoest",
+   "lat": 43.1614298,
+   "lon": 13.7183835,
+   "tipo": "generico",
+   "posti": 1,
+   "indirizzo": "Piazza del Popolo loggioni lato est",
+   "comune": "Fermo",
+   "note": "Dato ufficiale (accesso civico, dicembre 2026; elenco aggiornato al 01/12/2026) · posizione approssimata sulla via: da verificare",
+   "stato": "proposto",
+   "fonte": "opendata"
+  },
+  {
+   "osm_id": "opendata:fermo:viagregoriopossenti5p",
+   "lat": 43.1554983,
+   "lon": 13.7328096,
+   "tipo": "personalizzato",
+   "posti": 1,
+   "indirizzo": "Via Gregorio Possenti 5",
+   "comune": "Fermo",
+   "note": "Dato ufficiale (accesso civico, dicembre 2026; elenco aggiornato al 01/12/2026) · posizione approssimata sulla via: da verificare",
+   "stato": "proposto",
+   "fonte": "opendata"
+  },
+  {
+   "osm_id": "opendata:fermo:viapompeiana1149",
+   "lat": 43.159738,
+   "lon": 13.7414754,
+   "tipo": "generico",
+   "posti": 2,
+   "indirizzo": "Via Pompeiana 114, 9",
+   "comune": "Fermo",
+   "note": "Dato ufficiale (accesso civico, dicembre 2026; elenco aggiornato al 01/12/2026) · posizione approssimata sulla via: da verificare",
+   "stato": "proposto",
+   "fonte": "opendata"
+  },
+  {
+   "osm_id": "opendata:fermo:piazzadellarepubblica14",
+   "lat": 43.1892276,
+   "lon": 13.7611804,
+   "tipo": "generico",
+   "posti": 1,
+   "indirizzo": "Piazza della Repubblica 14",
+   "comune": "Fermo",
+   "note": "Dato ufficiale (accesso civico, dicembre 2026; elenco aggiornato al 01/12/2026) · posizione approssimata sulla via: da verificare",
+   "stato": "proposto",
+   "fonte": "opendata"
+  },
+  {
+   "osm_id": "opendata:fermo:viaottorinorespighi814",
+   "lat": 43.1657127,
+   "lon": 13.7241208,
+   "tipo": "generico",
+   "posti": 2,
+   "indirizzo": "Via Ottorino Respighi 8, 14",
+   "comune": "Fermo",
+   "note": "Dato ufficiale (accesso civico, dicembre 2026; elenco aggiornato al 01/12/2026) · posizione approssimata sulla via: da verificare",
+   "stato": "proposto",
+   "fonte": "opendata"
+  },
+  {
+   "osm_id": "opendata:fermo:piazzaledellaricostruzione19",
+   "lat": 43.1602466,
+   "lon": 13.708674,
+   "tipo": "generico",
+   "posti": 2,
+   "indirizzo": "Piazzale della Ricostruzione 19",
+   "comune": "Fermo",
+   "note": "Dato ufficiale (accesso civico, dicembre 2026; elenco aggiornato al 01/12/2026) · posizione approssimata sulla via: da verificare",
+   "stato": "proposto",
+   "fonte": "opendata"
+  },
+  {
+   "osm_id": "opendata:fermo:viagiusepperomita1",
+   "lat": 43.2278415,
+   "lon": 13.778369,
+   "tipo": "generico",
+   "posti": 1,
+   "indirizzo": "Via Giuseppe Romita 1",
+   "comune": "Fermo",
+   "note": "Dato ufficiale (accesso civico, dicembre 2026; elenco aggiornato al 01/12/2026) · posizione approssimata sulla via: da verificare",
+   "stato": "proposto",
+   "fonte": "opendata"
+  },
+  {
+   "osm_id": "opendata:fermo:viatommasosalvadoripaleotti20",
+   "lat": 43.2311525,
+   "lon": 13.7764849,
+   "tipo": "generico",
+   "posti": 1,
+   "indirizzo": "Via Tommaso Salvadori Paleotti 20",
+   "comune": "Fermo",
+   "note": "Dato ufficiale (accesso civico, dicembre 2026; elenco aggiornato al 01/12/2026) · posizione approssimata sulla via: da verificare",
+   "stato": "proposto",
+   "fonte": "opendata"
+  },
+  {
+   "osm_id": "opendata:fermo:viaraffaellosanzio12",
+   "lat": 43.1677803,
+   "lon": 13.7075904,
+   "tipo": "generico",
+   "posti": 1,
+   "indirizzo": "Via Raffaello Sanzio 12",
+   "comune": "Fermo",
+   "note": "Dato ufficiale (accesso civico, dicembre 2026; elenco aggiornato al 01/12/2026) · posizione approssimata sulla via: da verificare",
+   "stato": "proposto",
+   "fonte": "opendata"
+  },
+  {
+   "osm_id": "opendata:fermo:viadellasapienzalatodestropalazzovincip",
+   "lat": 43.1600279,
+   "lon": 13.7209242,
+   "tipo": "personalizzato",
+   "posti": 1,
+   "indirizzo": "Via della Sapienza lato destro Palazzo Vinci",
+   "comune": "Fermo",
+   "note": "Dato ufficiale (accesso civico, dicembre 2026; elenco aggiornato al 01/12/2026) · posizione approssimata sulla via: da verificare",
+   "stato": "proposto",
+   "fonte": "opendata"
+  },
+  {
+   "osm_id": "opendata:fermo:viadellasapienzasottolascuola11",
+   "lat": 43.1600279,
+   "lon": 13.7209242,
+   "tipo": "generico",
+   "posti": 2,
+   "indirizzo": "Via della Sapienza sotto la scuola, 11",
+   "comune": "Fermo",
+   "note": "Dato ufficiale (accesso civico, dicembre 2026; elenco aggiornato al 01/12/2026) · posizione approssimata sulla via: da verificare",
+   "stato": "proposto",
+   "fonte": "opendata"
+  },
+  {
+   "osm_id": "opendata:fermo:largosaragat3",
+   "lat": 43.230184,
+   "lon": 13.7770807,
+   "tipo": "generico",
+   "posti": 1,
+   "indirizzo": "Largo Saragat 3",
+   "comune": "Fermo",
+   "note": "Dato ufficiale (accesso civico, dicembre 2026; elenco aggiornato al 01/12/2026) · posizione approssimata sulla via: da verificare",
+   "stato": "proposto",
+   "fonte": "opendata"
+  },
+  {
+   "osm_id": "opendata:fermo:viagiuseppesperanzacameramortuaria140",
+   "lat": 43.1625274,
+   "lon": 13.7061555,
+   "tipo": "generico",
+   "posti": 2,
+   "indirizzo": "Via Giuseppe Speranza camera mortuaria, 140",
+   "comune": "Fermo",
+   "note": "Dato ufficiale (accesso civico, dicembre 2026; elenco aggiornato al 01/12/2026) · posizione approssimata sulla via: da verificare",
+   "stato": "proposto",
+   "fonte": "opendata"
+  },
+  {
+   "osm_id": "opendata:fermo:viapalmirotogliatti36",
+   "lat": 43.2288308,
+   "lon": 13.7774893,
+   "tipo": "generico",
+   "posti": 1,
+   "indirizzo": "Via Palmiro Togliatti 36",
+   "comune": "Fermo",
+   "note": "Dato ufficiale (accesso civico, dicembre 2026; elenco aggiornato al 01/12/2026) · posizione approssimata sulla via: da verificare",
+   "stato": "proposto",
+   "fonte": "opendata"
+  },
+  {
+   "osm_id": "opendata:fermo:vialetrento138p",
+   "lat": 43.1660669,
+   "lon": 13.7251267,
+   "tipo": "personalizzato",
+   "posti": 1,
+   "indirizzo": "Viale Trento 138",
+   "comune": "Fermo",
+   "note": "Dato ufficiale (accesso civico, dicembre 2026; elenco aggiornato al 01/12/2026) · posizione approssimata sulla via: da verificare",
+   "stato": "proposto",
+   "fonte": "opendata"
+  },
+  {
+   "osm_id": "opendata:fermo:vialetrento19021620",
+   "lat": 43.1660669,
+   "lon": 13.7251267,
+   "tipo": "generico",
+   "posti": 3,
+   "indirizzo": "Viale Trento 190, 216, 20",
+   "comune": "Fermo",
+   "note": "Dato ufficiale (accesso civico, dicembre 2026; elenco aggiornato al 01/12/2026) · posizione approssimata sulla via: da verificare",
+   "stato": "proposto",
+   "fonte": "opendata"
+  },
+  {
+   "osm_id": "opendata:fermo:vialetrentonunzi60",
+   "lat": 43.1593733,
+   "lon": 13.7092267,
+   "tipo": "generico",
+   "posti": 1,
+   "indirizzo": "Viale Trento Nunzi 60",
+   "comune": "Fermo",
+   "note": "Dato ufficiale (accesso civico, dicembre 2026; elenco aggiornato al 01/12/2026) · posizione approssimata sulla via: da verificare",
+   "stato": "proposto",
+   "fonte": "opendata"
+  },
+  {
+   "osm_id": "opendata:fermo:vialetrentonunzi101102p",
+   "lat": 43.1593733,
+   "lon": 13.7092267,
+   "tipo": "personalizzato",
+   "posti": 2,
+   "indirizzo": "Viale Trento Nunzi 101, 102",
+   "comune": "Fermo",
+   "note": "Dato ufficiale (accesso civico, dicembre 2026; elenco aggiornato al 01/12/2026) · posizione approssimata sulla via: da verificare",
+   "stato": "proposto",
+   "fonte": "opendata"
+  },
+  {
+   "osm_id": "opendata:fermo:vialetriestesupermercatoconad",
+   "lat": 43.1579751,
+   "lon": 13.7229302,
+   "tipo": "generico",
+   "posti": 1,
+   "indirizzo": "Viale Trieste supermercato Conad",
+   "comune": "Fermo",
+   "note": "Dato ufficiale (accesso civico, dicembre 2026; elenco aggiornato al 01/12/2026) · posizione approssimata sulla via: da verificare",
+   "stato": "proposto",
+   "fonte": "opendata"
+  },
+  {
+   "osm_id": "opendata:fermo:vialeonardodavinciscuola",
+   "lat": 43.1569978,
+   "lon": 13.7150299,
+   "tipo": "generico",
+   "posti": 1,
+   "indirizzo": "Via Leonardo da Vinci scuola",
+   "comune": "Fermo",
+   "note": "Dato ufficiale (accesso civico, dicembre 2026; elenco aggiornato al 01/12/2026) · posizione approssimata sulla via: da verificare",
+   "stato": "proposto",
+   "fonte": "opendata"
+  },
+  {
+   "osm_id": "opendata:fermo:viaviscontidoleggio455783",
+   "lat": 43.1597585,
+   "lon": 13.7091147,
+   "tipo": "generico",
+   "posti": 3,
+   "indirizzo": "Via Visconti D'Oleggio 45, 57, 83",
+   "comune": "Fermo",
+   "note": "Dato ufficiale (accesso civico, dicembre 2026; elenco aggiornato al 01/12/2026) · posizione approssimata sulla via: da verificare",
+   "stato": "proposto",
+   "fonte": "opendata"
+  }
+ ],
+ "senza_posizione": [
+  {
+   "indirizzo": "Via Antonini (angolo Via Martello)",
+   "posti": 1,
+   "tipo": "personalizzato"
+  },
+  {
+   "indirizzo": "Via Barletta 74",
+   "posti": 1,
+   "tipo": "generico"
+  },
+  {
+   "indirizzo": "Via Barletta 41",
+   "posti": 1,
+   "tipo": "generico"
+  },
+  {
+   "indirizzo": "Via Barletta 23",
+   "posti": 1,
+   "tipo": "generico"
+  },
+  {
+   "indirizzo": "Via Bartolacci 3",
+   "posti": 1,
+   "tipo": "generico"
+  },
+  {
+   "indirizzo": "Via Battirelli 16",
+   "posti": 1,
+   "tipo": "generico"
+  },
+  {
+   "indirizzo": "Largo Cavallotti",
+   "posti": 2,
+   "tipo": "generico"
+  },
+  {
+   "indirizzo": "Largo Ciferri (parcheggio)",
+   "posti": 1,
+   "tipo": "generico"
+  },
+  {
+   "indirizzo": "Via Don Biagio Cipriani 6",
+   "posti": 1,
+   "tipo": "generico"
+  },
+  {
+   "indirizzo": "Via Don Biagio Cipriani 8",
+   "posti": 1,
+   "tipo": "generico"
+  },
+  {
+   "indirizzo": "Piazzale Colombo 8",
+   "posti": 1,
+   "tipo": "personalizzato"
+  },
+  {
+   "indirizzo": "Via di Crollalanza (pizzeria La Fermanella)",
+   "posti": 1,
+   "tipo": "generico"
+  },
+  {
+   "indirizzo": "Via Giuseppe Flaiani 25",
+   "posti": 1,
+   "tipo": "generico"
+  },
+  {
+   "indirizzo": "Via Ugo Foscolo 15 (ex palestra ITIS)",
+   "posti": 1,
+   "tipo": "generico"
+  },
+  {
+   "indirizzo": "Via Giuseppe Giammarco 41",
+   "posti": 1,
+   "tipo": "generico"
+  },
+  {
+   "indirizzo": "Via Giordano 7",
+   "posti": 1,
+   "tipo": "generico"
+  },
+  {
+   "indirizzo": "Via Porzia e Valeria Gigliucci 15",
+   "posti": 1,
+   "tipo": "generico"
+  },
+  {
+   "indirizzo": "Via Graffigna 11",
+   "posti": 1,
+   "tipo": "generico"
+  },
+  {
+   "indirizzo": "Via Italia 8",
+   "posti": 1,
+   "tipo": "generico"
+  },
+  {
+   "indirizzo": "Via Italia 17",
+   "posti": 1,
+   "tipo": "generico"
+  },
+  {
+   "indirizzo": "Via Ruggero Leoncavallo 2 (angolo Via Ponchielli)",
+   "posti": 1,
+   "tipo": "generico"
+  },
+  {
+   "indirizzo": "Via Liguria 3",
+   "posti": 1,
+   "tipo": "generico"
+  },
+  {
+   "indirizzo": "Via Macerata 13",
+   "posti": 1,
+   "tipo": "generico"
+  },
+  {
+   "indirizzo": "Via Lorenzo Macchiavelli 13",
+   "posti": 1,
+   "tipo": "personalizzato"
+  },
+  {
+   "indirizzo": "Via Lorenzo Macchiavelli 33",
+   "posti": 1,
+   "tipo": "generico"
+  },
+  {
+   "indirizzo": "Via Marsala 19",
+   "posti": 1,
+   "tipo": "generico"
+  },
+  {
+   "indirizzo": "Piazza Matteotti (parcheggio)",
+   "posti": 1,
+   "tipo": "generico"
+  },
+  {
+   "indirizzo": "Piazza Mascagni (chiesa)",
+   "posti": 1,
+   "tipo": "generico"
+  },
+  {
+   "indirizzo": "Via Molini di Tenna 86",
+   "posti": 1,
+   "tipo": "generico"
+  },
+  {
+   "indirizzo": "Via Napoli 4",
+   "posti": 1,
+   "tipo": "generico"
+  },
+  {
+   "indirizzo": "Vicolo Paolucci 10",
+   "posti": 1,
+   "tipo": "generico"
+  },
+  {
+   "indirizzo": "Via Ponchielli (asilo Villa Vitali)",
+   "posti": 1,
+   "tipo": "generico"
+  },
+  {
+   "indirizzo": "Via Ponchielli 1",
+   "posti": 1,
+   "tipo": "personalizzato"
+  },
+  {
+   "indirizzo": "Via Re di Puglia 8",
+   "posti": 1,
+   "tipo": "personalizzato"
+  },
+  {
+   "indirizzo": "Via Gaetano Salvemini (scuola)",
+   "posti": 1,
+   "tipo": "generico"
+  },
+  {
+   "indirizzo": "Via Scavi Archeologici 19",
+   "posti": 1,
+   "tipo": "generico"
+  },
+  {
+   "indirizzo": "Via Sante Sillani 16",
+   "posti": 1,
+   "tipo": "generico"
+  },
+  {
+   "indirizzo": "Via Gaspare Spontini (ingresso pedonale Piazza Verdi)",
+   "posti": 1,
+   "tipo": "generico"
+  },
+  {
+   "indirizzo": "Via Urbino 20",
+   "posti": 1,
+   "tipo": "generico"
+  },
+  {
+   "indirizzo": "Via XX Settembre 2",
+   "posti": 1,
+   "tipo": "generico"
+  }
+ ]
+}
