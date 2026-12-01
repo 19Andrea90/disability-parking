@@ -212,16 +212,12 @@
   "comune": "Arezzo",
   "indirizzo": "Via 10 Dicembre 1948",
   "q": "Via 10, Arezzo, Italia",
-  "esito": "aggiornato",
+  "esito": "scartato",
   "tipo": "Point Address",
   "via_tt": "Via 10 Dicembre 1948",
   "civ_tt": "10",
   "comune_tt": "Arezzo",
-  "dist": 42,
-  "lat": 43.4535625,
-  "lon": 11.8707519,
-  "nota": "Dato del Comune (accesso civico, novembre 2026): ordinanza n. 32/2017; l'elenco delle ordinanze potrebbe non essere aggiornato · posizione dal numero civico (±20 m)",
-  "stato": "proposto"
+  "dist": 42
  },
  {
   "id": "05b15fac-2bd3-44ea-9832-25f49b2bd83a",
@@ -1676,16 +1672,12 @@
   "comune": "Carbonia",
   "indirizzo": "Via Monte Rosa 5",
   "q": "Via Monte Rosa 5, Carbonia, Italia",
-  "esito": "aggiornato",
+  "esito": "scartato",
   "tipo": "Point Address",
   "via_tt": "Via Monterosa",
   "civ_tt": "5",
   "comune_tt": "Carbonia",
-  "dist": 24,
-  "lat": 39.2408437,
-  "lon": 8.4689309,
-  "nota": "Dato ufficiale (accesso civico, novembre 2026) · posizione dal numero civico (±20 m)",
-  "stato": "ufficiale"
+  "dist": 24
  },
  {
   "id": "2e4adf5b-0b42-4d39-90da-f238012fb5b8",
@@ -5536,16 +5528,12 @@
   "comune": "Carbonia",
   "indirizzo": "Via Angioy 12",
   "q": "Via Angioy 12, Carbonia, Italia",
-  "esito": "aggiornato",
+  "esito": "scartato",
   "tipo": "Point Address",
   "via_tt": "Via Giovanni Maria Angioi",
   "civ_tt": "12",
   "comune_tt": "Carbonia",
-  "dist": 241,
-  "lat": 39.1599507,
-  "lon": 8.5297331,
-  "nota": "Dato ufficiale (accesso civico, novembre 2026) · civ. 12/1 · posizione dal numero civico (±20 m)",
-  "stato": "ufficiale"
+  "dist": 241
  },
  {
   "id": "812c6c1b-e81e-40c7-927f-db184be0be8f",
@@ -6092,16 +6080,12 @@
   "comune": "Concesio",
   "indirizzo": "Via Carrobbio 11",
   "q": "Via Carrobbio 11, Concesio, Italia",
-  "esito": "aggiornato",
+  "esito": "scartato",
   "tipo": "Point Address",
   "via_tt": "Via Carobbio",
   "civ_tt": "11",
   "comune_tt": "Concesio",
-  "dist": 71,
-  "lat": 45.5992963,
-  "lon": 10.2240018,
-  "nota": "posizione dal numero civico (±20 m); Dato ufficiale Comune di Concesio (open data, CC BY)",
-  "stato": "ufficiale"
+  "dist": 71
  },
  {
   "id": "92953ea6-0bf7-4ffd-99a9-bce30ed46244",
@@ -8872,16 +8856,12 @@
   "comune": "Oristano",
   "indirizzo": "Via Sant’Antioco 8",
   "q": "Via Sant’Antioco 8, Oristano, Italia",
-  "esito": "aggiornato",
+  "esito": "scartato",
   "tipo": "Point Address",
   "via_tt": "Via Sant'Antioco",
   "civ_tt": "8",
   "comune_tt": "Oristano",
-  "dist": 36,
-  "lat": 39.9009318,
-  "lon": 8.6027059,
-  "nota": "Dato ufficiale (accesso civico, novembre 2026) · Ord. n. 429 del 24/11/2023 · pressi civico 8 · posizione dal numero civico (±20 m)",
-  "stato": "ufficiale"
+  "dist": 36
  },
  {
   "id": "d930dd71-b19f-401e-86fe-acfaab76affa",
@@ -9056,16 +9036,12 @@
   "comune": "Concesio",
   "indirizzo": "Via Carrobbio 58",
   "q": "Via Carrobbio 58, Concesio, Italia",
-  "esito": "aggiornato",
+  "esito": "scartato",
   "tipo": "Point Address",
   "via_tt": "Via Carobbio",
   "civ_tt": "58",
   "comune_tt": "Concesio",
-  "dist": 401,
-  "lat": 45.5976372,
-  "lon": 10.2275089,
-  "nota": "posizione dal numero civico (±20 m); Dato ufficiale Comune di Concesio (open data, CC BY)",
-  "stato": "ufficiale"
+  "dist": 401
  },
  {
   "id": "dd1f321f-b995-4e5e-bd5a-6daa57064359",
