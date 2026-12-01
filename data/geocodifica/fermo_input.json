@@ -1,0 +1,638 @@
+[
+ {
+  "id": "0",
+  "q": "Via Ottavio Adami 35, 63900 Fermo FM"
+ },
+ {
+  "id": "1",
+  "q": "Via Ottavio Adami 50, 63900 Fermo FM"
+ },
+ {
+  "id": "2",
+  "q": "Via Adriatica 54, 63900 Fermo FM"
+ },
+ {
+  "id": "3",
+  "q": "Via Sant'Alessandro 3, 63900 Fermo FM"
+ },
+ {
+  "id": "4",
+  "q": "Via Sant'Anna 34, 63900 Fermo FM"
+ },
+ {
+  "id": "5",
+  "q": "Via Appennini, 63900 Fermo FM"
+ },
+ {
+  "id": "6",
+  "q": "Via Sant'Andrea 23, 63900 Fermo FM"
+ },
+ {
+  "id": "7",
+  "q": "Via Antonini, 63900 Fermo FM"
+ },
+ {
+  "id": "8",
+  "q": "Via Sant'Antonio 38, 63900 Fermo FM"
+ },
+ {
+  "id": "9",
+  "q": "Via Sant'Antonio da Fermo 2, 63900 Fermo FM"
+ },
+ {
+  "id": "10",
+  "q": "Via Barletta 74, 63900 Fermo FM"
+ },
+ {
+  "id": "11",
+  "q": "Via Barletta 41, 63900 Fermo FM"
+ },
+ {
+  "id": "12",
+  "q": "Via Barletta 23, 63900 Fermo FM"
+ },
+ {
+  "id": "13",
+  "q": "Via Bartolacci 3, 63900 Fermo FM"
+ },
+ {
+  "id": "14",
+  "q": "Via Battirelli 16, 63900 Fermo FM"
+ },
+ {
+  "id": "15",
+  "q": "Via Brunforte 40, 63900 Fermo FM"
+ },
+ {
+  "id": "16",
+  "q": "Via Brunforte 7, 63900 Fermo FM"
+ },
+ {
+  "id": "17",
+  "q": "Via Brunforte 46, 63900 Fermo FM"
+ },
+ {
+  "id": "18",
+  "q": "Via Brunforte 47, 63900 Fermo FM"
+ },
+ {
+  "id": "19",
+  "q": "Piazzale Carducci, 63900 Fermo FM"
+ },
+ {
+  "id": "21",
+  "q": "Via della Carriera 26, 63900 Fermo FM"
+ },
+ {
+  "id": "22",
+  "q": "Via della Carriera 63, 63900 Fermo FM"
+ },
+ {
+  "id": "23",
+  "q": "Via della Carriera 63, 63900 Fermo FM"
+ },
+ {
+  "id": "24",
+  "q": "Via della Carriera 85, 63900 Fermo FM"
+ },
+ {
+  "id": "25",
+  "q": "Viale Casabianca 21, 63900 Fermo FM"
+ },
+ {
+  "id": "27",
+  "q": "Corso Cavour 51, 63900 Fermo FM"
+ },
+ {
+  "id": "28",
+  "q": "Viale Ciccolungo, 63900 Fermo FM"
+ },
+ {
+  "id": "29",
+  "q": "Viale Ciccolungo 152, 63900 Fermo FM"
+ },
+ {
+  "id": "30",
+  "q": "Viale Ciccolungo, 63900 Fermo FM"
+ },
+ {
+  "id": "31",
+  "q": "Largo Ciferri, 63900 Fermo FM"
+ },
+ {
+  "id": "32",
+  "q": "Contrada Campiglione, 63900 Fermo FM"
+ },
+ {
+  "id": "33",
+  "q": "Via Don Biagio Cipriani 6, 63900 Fermo FM"
+ },
+ {
+  "id": "34",
+  "q": "Via Don Biagio Cipriani 8, 63900 Fermo FM"
+ },
+ {
+  "id": "35",
+  "q": "Piazzale Colombo 8, 63900 Fermo FM"
+ },
+ {
+  "id": "36",
+  "q": "Via del Colle Vissiano, 63900 Fermo FM"
+ },
+ {
+  "id": "37",
+  "q": "Via Corsica 20, 63900 Fermo FM"
+ },
+ {
+  "id": "38",
+  "q": "Via di Crollalanza, 63900 Fermo FM"
+ },
+ {
+  "id": "39",
+  "q": "Piazza Dante, 63900 Fermo FM"
+ },
+ {
+  "id": "40",
+  "q": "Via Salvo D'Acquisto, 63900 Fermo FM"
+ },
+ {
+  "id": "41",
+  "q": "Via dell'Annunziata, 63900 Fermo FM"
+ },
+ {
+  "id": "42",
+  "q": "Via delle Legioni Romane 27, 63900 Fermo FM"
+ },
+ {
+  "id": "43",
+  "q": "Via Diaz 237, 63900 Fermo FM"
+ },
+ {
+  "id": "44",
+  "q": "Via Diaz 205, 63900 Fermo FM"
+ },
+ {
+  "id": "45",
+  "q": "Via Diaz, 63900 Fermo FM"
+ },
+ {
+  "id": "46",
+  "q": "Via Firmiano, 63900 Fermo FM"
+ },
+ {
+  "id": "47",
+  "q": "Via Giuseppe Flaiani 25, 63900 Fermo FM"
+ },
+ {
+  "id": "48",
+  "q": "Via Luigi Fontana 22, 63900 Fermo FM"
+ },
+ {
+  "id": "49",
+  "q": "Via Carlo Forlanini 8, 63900 Fermo FM"
+ },
+ {
+  "id": "50",
+  "q": "Via Carlo Forlanini 21, 63900 Fermo FM"
+ },
+ {
+  "id": "51",
+  "q": "Via Ugo Foscolo 15, 63900 Fermo FM"
+ },
+ {
+  "id": "52",
+  "q": "Via Giuseppe Garibaldi, 63900 Fermo FM"
+ },
+ {
+  "id": "53",
+  "q": "Via Giuseppe Giammarco 41, 63900 Fermo FM"
+ },
+ {
+  "id": "54",
+  "q": "Via Patrizio Gennari 26, 63900 Fermo FM"
+ },
+ {
+  "id": "55",
+  "q": "Via Patrizio Gennari 24, 63900 Fermo FM"
+ },
+ {
+  "id": "56",
+  "q": "Via Giordano 7, 63900 Fermo FM"
+ },
+ {
+  "id": "57",
+  "q": "Via Porzia e Valeria Gigliucci 15, 63900 Fermo FM"
+ },
+ {
+  "id": "58",
+  "q": "Via Andreottino Girardi 28, 63900 Fermo FM"
+ },
+ {
+  "id": "59",
+  "q": "Via Andreottino Girardi 28, 63900 Fermo FM"
+ },
+ {
+  "id": "60",
+  "q": "Via Andreottino Girardi 117, 63900 Fermo FM"
+ },
+ {
+  "id": "61",
+  "q": "Via Andreottino Girardi 21, 63900 Fermo FM"
+ },
+ {
+  "id": "62",
+  "q": "Via Andreottino Girardi, 63900 Fermo FM"
+ },
+ {
+  "id": "63",
+  "q": "Via Andreottino Girardi 101, 63900 Fermo FM"
+ },
+ {
+  "id": "64",
+  "q": "Via Andreottino Girardi 28, 63900 Fermo FM"
+ },
+ {
+  "id": "65",
+  "q": "Via Andreottino Girardi 61, 63900 Fermo FM"
+ },
+ {
+  "id": "67",
+  "q": "Via Graffigna 11, 63900 Fermo FM"
+ },
+ {
+  "id": "68",
+  "q": "Via Achille Guarnieri 8, 63900 Fermo FM"
+ },
+ {
+  "id": "69",
+  "q": "Via Achille Guarnieri, 63900 Fermo FM"
+ },
+ {
+  "id": "70",
+  "q": "Via Achille Guarnieri 12, 63900 Fermo FM"
+ },
+ {
+  "id": "71",
+  "q": "Via Italia 8, 63900 Fermo FM"
+ },
+ {
+  "id": "72",
+  "q": "Via Italia 17, 63900 Fermo FM"
+ },
+ {
+  "id": "73",
+  "q": "Via Indipendenza 17, 63900 Fermo FM"
+ },
+ {
+  "id": "74",
+  "q": "Via Ugo La Malfa, 63900 Fermo FM"
+ },
+ {
+  "id": "75",
+  "q": "Via Ugo La Malfa 19, 63900 Fermo FM"
+ },
+ {
+  "id": "76",
+  "q": "Via Ippolito Langlois, 63900 Fermo FM"
+ },
+ {
+  "id": "77",
+  "q": "Via Ippolito Langlois 40, 63900 Fermo FM"
+ },
+ {
+  "id": "78",
+  "q": "Via Lazio 11, 63900 Fermo FM"
+ },
+ {
+  "id": "79",
+  "q": "Via Ruggero Leoncavallo 2, 63900 Fermo FM"
+ },
+ {
+  "id": "80",
+  "q": "Via Giacomo Leopardi 22, 63900 Fermo FM"
+ },
+ {
+  "id": "81",
+  "q": "Viale del Lido 9, 63900 Fermo FM"
+ },
+ {
+  "id": "82",
+  "q": "Via Liguria 3, 63900 Fermo FM"
+ },
+ {
+  "id": "83",
+  "q": "Via Raffaele Lucchi 6, 63900 Fermo FM"
+ },
+ {
+  "id": "84",
+  "q": "Via Macerata 13, 63900 Fermo FM"
+ },
+ {
+  "id": "85",
+  "q": "Via Lorenzo Macchiavelli 13, 63900 Fermo FM"
+ },
+ {
+  "id": "86",
+  "q": "Via Lorenzo Macchiavelli 33, 63900 Fermo FM"
+ },
+ {
+  "id": "87",
+  "q": "Via Mameli 17, 63900 Fermo FM"
+ },
+ {
+  "id": "88",
+  "q": "Via Manardi 17, 63900 Fermo FM"
+ },
+ {
+  "id": "89",
+  "q": "Via San Giacomo della Marca, 63900 Fermo FM"
+ },
+ {
+  "id": "90",
+  "q": "Via San Giacomo della Marca, 63900 Fermo FM"
+ },
+ {
+  "id": "91",
+  "q": "Via Marsala 19, 63900 Fermo FM"
+ },
+ {
+  "id": "92",
+  "q": "Piazza Matteotti, 63900 Fermo FM"
+ },
+ {
+  "id": "93",
+  "q": "Via Mercantini 46, 63900 Fermo FM"
+ },
+ {
+  "id": "94",
+  "q": "Corso Marconi, 63900 Fermo FM"
+ },
+ {
+  "id": "95",
+  "q": "Piazza Mascagni, 63900 Fermo FM"
+ },
+ {
+  "id": "96",
+  "q": "Via Giuseppe Mazzini 44, 63900 Fermo FM"
+ },
+ {
+  "id": "97",
+  "q": "Via Medaglie d'Oro 109, 63900 Fermo FM"
+ },
+ {
+  "id": "98",
+  "q": "Via Medaglie d'Oro 25, 63900 Fermo FM"
+ },
+ {
+  "id": "99",
+  "q": "Via Medaglie d'Oro 55, 63900 Fermo FM"
+ },
+ {
+  "id": "100",
+  "q": "Via Medaglie d'Oro 29, 63900 Fermo FM"
+ },
+ {
+  "id": "101",
+  "q": "Via Medaglie d'Oro 21, 63900 Fermo FM"
+ },
+ {
+  "id": "102",
+  "q": "Piazzale Michelangelo, 63900 Fermo FM"
+ },
+ {
+  "id": "103",
+  "q": "Via Migliorati, 63900 Fermo FM"
+ },
+ {
+  "id": "104",
+  "q": "Via Migliorati 28, 63900 Fermo FM"
+ },
+ {
+  "id": "105",
+  "q": "Via Molini di Tenna 86, 63900 Fermo FM"
+ },
+ {
+  "id": "106",
+  "q": "Via Giuseppe Monti 23, 63900 Fermo FM"
+ },
+ {
+  "id": "107",
+  "q": "Via Augusto Murri, 63900 Fermo FM"
+ },
+ {
+  "id": "108",
+  "q": "Via Napoli 4, 63900 Fermo FM"
+ },
+ {
+  "id": "109",
+  "q": "Via Ognissanti 33, 63900 Fermo FM"
+ },
+ {
+  "id": "110",
+  "q": "Via Ognissanti 41, 63900 Fermo FM"
+ },
+ {
+  "id": "111",
+  "q": "Via della Pace 19, 63900 Fermo FM"
+ },
+ {
+  "id": "112",
+  "q": "Via Giovanni da Palestrina 144, 63900 Fermo FM"
+ },
+ {
+  "id": "113",
+  "q": "Vicolo Paolucci 10, 63900 Fermo FM"
+ },
+ {
+  "id": "114",
+  "q": "Via Gaspare Pazzi 21, 63900 Fermo FM"
+ },
+ {
+  "id": "115",
+  "q": "Via Gaspare Pazzi 66, 63900 Fermo FM"
+ },
+ {
+  "id": "116",
+  "q": "Via Giambattista Pergolesi, 63900 Fermo FM"
+ },
+ {
+  "id": "117",
+  "q": "Via Perpenti, 63900 Fermo FM"
+ },
+ {
+  "id": "118",
+  "q": "Via Santa Petronilla, 63900 Fermo FM"
+ },
+ {
+  "id": "121",
+  "q": "Via Ponchielli, 63900 Fermo FM"
+ },
+ {
+  "id": "122",
+  "q": "Via Ponchielli 1, 63900 Fermo FM"
+ },
+ {
+  "id": "123",
+  "q": "Via Postacchini 21, 63900 Fermo FM"
+ },
+ {
+  "id": "124",
+  "q": "Piazza del Popolo, 63900 Fermo FM"
+ },
+ {
+  "id": "125",
+  "q": "Via Gregorio Possenti 5, 63900 Fermo FM"
+ },
+ {
+  "id": "126",
+  "q": "Via Pompeiana 114, 63900 Fermo FM"
+ },
+ {
+  "id": "127",
+  "q": "Via Pompeiana 9, 63900 Fermo FM"
+ },
+ {
+  "id": "128",
+  "q": "Via Re di Puglia 8, 63900 Fermo FM"
+ },
+ {
+  "id": "129",
+  "q": "Piazza della Repubblica 14, 63900 Fermo FM"
+ },
+ {
+  "id": "130",
+  "q": "Via Respighi 8, 63900 Fermo FM"
+ },
+ {
+  "id": "131",
+  "q": "Via Respighi 14, 63900 Fermo FM"
+ },
+ {
+  "id": "133",
+  "q": "Largo della Ricostruzione 19, 63900 Fermo FM"
+ },
+ {
+  "id": "134",
+  "q": "Via Romita 1, 63900 Fermo FM"
+ },
+ {
+  "id": "135",
+  "q": "Via Rossini, 63900 Fermo FM"
+ },
+ {
+  "id": "136",
+  "q": "Via Salvadori Paleotti 20, 63900 Fermo FM"
+ },
+ {
+  "id": "137",
+  "q": "Via Gaetano Salvemini, 63900 Fermo FM"
+ },
+ {
+  "id": "138",
+  "q": "Via Raffaello Sanzio 12, 63900 Fermo FM"
+ },
+ {
+  "id": "139",
+  "q": "Via Sapienza, 63900 Fermo FM"
+ },
+ {
+  "id": "140",
+  "q": "Via Sapienza, 63900 Fermo FM"
+ },
+ {
+  "id": "141",
+  "q": "Via Sapienza 11, 63900 Fermo FM"
+ },
+ {
+  "id": "142",
+  "q": "Largo Saragat 3, 63900 Fermo FM"
+ },
+ {
+  "id": "143",
+  "q": "Via Scavi Archeologici 19, 63900 Fermo FM"
+ },
+ {
+  "id": "144",
+  "q": "Via Sante Sillani 16, 63900 Fermo FM"
+ },
+ {
+  "id": "145",
+  "q": "Via Giuseppe Speranza, 63900 Fermo FM"
+ },
+ {
+  "id": "146",
+  "q": "Via Giuseppe Speranza 140, 63900 Fermo FM"
+ },
+ {
+  "id": "147",
+  "q": "Via Gaspare Spontini, 63900 Fermo FM"
+ },
+ {
+  "id": "148",
+  "q": "Via Togliatti 36, 63900 Fermo FM"
+ },
+ {
+  "id": "149",
+  "q": "Viale Trento 138, 63900 Fermo FM"
+ },
+ {
+  "id": "150",
+  "q": "Viale Trento 190, 63900 Fermo FM"
+ },
+ {
+  "id": "151",
+  "q": "Viale Trento 216, 63900 Fermo FM"
+ },
+ {
+  "id": "152",
+  "q": "Viale Trento 20, 63900 Fermo FM"
+ },
+ {
+  "id": "153",
+  "q": "Viale Trento Nunzi 60, 63900 Fermo FM"
+ },
+ {
+  "id": "154",
+  "q": "Viale Trento Nunzi 101, 63900 Fermo FM"
+ },
+ {
+  "id": "155",
+  "q": "Viale Trento Nunzi 102, 63900 Fermo FM"
+ },
+ {
+  "id": "156",
+  "q": "Viale Trieste, 63900 Fermo FM"
+ },
+ {
+  "id": "157",
+  "q": "Via Urbino 20, 63900 Fermo FM"
+ },
+ {
+  "id": "158",
+  "q": "Via Leonardo da Vinci, 63900 Fermo FM"
+ },
+ {
+  "id": "159",
+  "q": "Via Visconti d'Oleggio 45, 63900 Fermo FM"
+ },
+ {
+  "id": "160",
+  "q": "Via Visconti d'Oleggio 57, 63900 Fermo FM"
+ },
+ {
+  "id": "161",
+  "q": "Via Visconti d'Oleggio 83, 63900 Fermo FM"
+ },
+ {
+  "id": "162",
+  "q": "Via Zeppilli, 63900 Fermo FM"
+ },
+ {
+  "id": "163",
+  "q": "Via Dante Zeppilli, 63900 Fermo FM"
+ },
+ {
+  "id": "164",
+  "q": "Via XX Settembre 2, 63900 Fermo FM"
+ }
+]
