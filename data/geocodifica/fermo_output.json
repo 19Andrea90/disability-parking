@@ -1,0 +1,1433 @@
+{
+ "0": {
+  "lat": 43.2142032,
+  "lon": 13.7836702,
+  "tipo": "Point Address",
+  "score": 14.3641214371,
+  "comune": "Fermo",
+  "via": "Via Ottavio Adami",
+  "civico": "35"
+ },
+ "1": {
+  "lat": 43.2119322,
+  "lon": 13.7838865,
+  "tipo": "Point Address",
+  "score": 14.3641214371,
+  "comune": "Fermo",
+  "via": "Via Ottavio Adami",
+  "civico": "50"
+ },
+ "2": {
+  "lat": 43.1894373,
+  "lon": 13.7620875,
+  "tipo": "Point Address",
+  "score": 12.1801099777,
+  "comune": "Fermo",
+  "via": "Via Adriatica",
+  "civico": "54"
+ },
+ "3": {
+  "lat": 43.1664687,
+  "lon": 13.7025024,
+  "tipo": "Point Address",
+  "score": 14.3529491425,
+  "comune": "Fermo",
+  "via": "Via Sant'Alessandro",
+  "civico": "3/3"
+ },
+ "4": {
+  "lat": 43.16295744285714,
+  "lon": 13.716298067346939,
+  "tipo": "Address Range",
+  "score": 14.1977415085,
+  "comune": "Fermo",
+  "via": "Via Sant'Anna",
+  "civico": "34"
+ },
+ "5": {
+  "lat": 43.1537233,
+  "lon": 13.699264,
+  "tipo": "Street",
+  "score": 9.7258501053,
+  "comune": "Fermo",
+  "via": "Via degli Appennini",
+  "civico": null
+ },
+ "6": {
+  "lat": 43.1559637,
+  "lon": 13.7346018,
+  "tipo": "Point Address",
+  "score": 14.3641214371,
+  "comune": "Fermo",
+  "via": "Via Sant'Andrea",
+  "civico": "23"
+ },
+ "7": {
+  "lat": 43.1625663,
+  "lon": 13.7208843,
+  "tipo": "Street",
+  "score": 9.7258501053,
+  "comune": "Fermo",
+  "via": "Via Luigi Antonini",
+  "civico": null
+ },
+ "8": {
+  "lat": 43.1625564,
+  "lon": 13.7130694,
+  "tipo": "Point Address",
+  "score": 14.3641214371,
+  "comune": "Fermo",
+  "via": "Via Sant'Antonio",
+  "civico": "38"
+ },
+ "9": {
+  "lat": 43.1628123,
+  "lon": 13.7149665,
+  "tipo": "Point Address",
+  "score": 14.7856311798,
+  "comune": "Fermo",
+  "via": "Via Sant'Antonio",
+  "civico": "2"
+ },
+ "10": {
+  "lat": 43.2011496,
+  "lon": 13.7811983,
+  "tipo": "Point Address",
+  "score": 12.1801099777,
+  "comune": "Fermo",
+  "via": "Via Barletta",
+  "civico": "74"
+ },
+ "11": {
+  "lat": 43.2012472,
+  "lon": 13.780925,
+  "tipo": "Point Address",
+  "score": 12.1801099777,
+  "comune": "Fermo",
+  "via": "Via Barletta",
+  "civico": "41"
+ },
+ "12": {
+  "lat": 43.2024784,
+  "lon": 13.7806108,
+  "tipo": "Point Address",
+  "score": 12.1801099777,
+  "comune": "Fermo",
+  "via": "Via Barletta",
+  "civico": "23"
+ },
+ "13": {
+  "lat": 43.1555242,
+  "lon": 13.7282075,
+  "tipo": "Point Address",
+  "score": 11.4721765518,
+  "comune": "Fermo",
+  "via": "Via Luigi Bartolacci",
+  "civico": "3"
+ },
+ "14": {
+  "lat": 43.16125,
+  "lon": 13.7209664,
+  "tipo": "Street",
+  "score": 10.4347925186,
+  "comune": "Fermo",
+  "via": "Via Battirelli",
+  "civico": null
+ },
+ "15": {
+  "lat": 43.1591619,
+  "lon": 13.7221835,
+  "tipo": "Point Address",
+  "score": 12.1801099777,
+  "comune": "Fermo",
+  "via": "Via Brunforte",
+  "civico": "40"
+ },
+ "16": {
+  "lat": 43.1595876,
+  "lon": 13.7213259,
+  "tipo": "Point Address",
+  "score": 12.1801099777,
+  "comune": "Fermo",
+  "via": "Via Brunforte",
+  "civico": "7"
+ },
+ "17": {
+  "lat": 43.1589884,
+  "lon": 13.7223912,
+  "tipo": "Point Address",
+  "score": 12.1801099777,
+  "comune": "Fermo",
+  "via": "Via Brunforte",
+  "civico": "46"
+ },
+ "18": {
+  "lat": 43.1589226,
+  "lon": 13.722312,
+  "tipo": "Point Address",
+  "score": 12.1801099777,
+  "comune": "Fermo",
+  "via": "Via Brunforte",
+  "civico": "47"
+ },
+ "19": {
+  "lat": 43.1627178,
+  "lon": 13.7163921,
+  "tipo": "Street",
+  "score": 10.4347925186,
+  "comune": "Fermo",
+  "via": "Piazzale Carducci",
+  "civico": null
+ },
+ "21": {
+  "lat": 43.1583949,
+  "lon": 13.7209769,
+  "tipo": "Point Address",
+  "score": 14.3641214371,
+  "comune": "Fermo",
+  "via": "Viale della Carriera",
+  "civico": "26"
+ },
+ "22": {
+  "lat": 43.1589514,
+  "lon": 13.718564,
+  "tipo": "Street",
+  "score": 12.6512937546,
+  "comune": "Fermo",
+  "via": "Viale della Carriera",
+  "civico": null
+ },
+ "23": {
+  "lat": 43.1589514,
+  "lon": 13.718564,
+  "tipo": "Street",
+  "score": 12.6512937546,
+  "comune": "Fermo",
+  "via": "Viale della Carriera",
+  "civico": null
+ },
+ "24": {
+  "lat": 43.159089,
+  "lon": 13.718675,
+  "tipo": "Point Address",
+  "score": 14.3641214371,
+  "comune": "Fermo",
+  "via": "Viale della Carriera",
+  "civico": "85"
+ },
+ "25": {
+  "lat": 43.2109422,
+  "lon": 13.7833021,
+  "tipo": "Point Address",
+  "score": 11.4721765518,
+  "comune": "Fermo",
+  "via": "Viale di Casabianca",
+  "civico": "21"
+ },
+ "27": {
+  "lat": 43.1619069,
+  "lon": 13.7139247,
+  "tipo": "Point Address",
+  "score": 12.1730003357,
+  "comune": "Fermo",
+  "via": "Corso Cavour",
+  "civico": "51"
+ },
+ "28": {
+  "lat": 43.1589031,
+  "lon": 13.7159268,
+  "tipo": "Street",
+  "score": 9.7258501053,
+  "comune": "Fermo",
+  "via": "Viale Nicola Ciccolungo",
+  "civico": null
+ },
+ "29": {
+  "lat": 43.1589031,
+  "lon": 13.7159268,
+  "tipo": "Street",
+  "score": 9.7258501053,
+  "comune": "Fermo",
+  "via": "Viale Nicola Ciccolungo",
+  "civico": null
+ },
+ "30": {
+  "lat": 43.1589031,
+  "lon": 13.7159268,
+  "tipo": "Street",
+  "score": 9.7258501053,
+  "comune": "Fermo",
+  "via": "Viale Nicola Ciccolungo",
+  "civico": null
+ },
+ "31": {
+  "lat": 43.1631886,
+  "lon": 13.7188654,
+  "tipo": "Street",
+  "score": 7.9442505836,
+  "comune": "Fermo",
+  "via": "Largo Benzoni",
+  "civico": null
+ },
+ "32": {
+  "lat": 43.1763386,
+  "lon": 13.6485854,
+  "tipo": "Street",
+  "score": 10.4347925186,
+  "comune": "Fermo",
+  "via": "Contrada Campiglione",
+  "civico": null
+ },
+ "33": {
+  "lat": 43.1612567,
+  "lon": 13.7216592,
+  "tipo": "Address Range",
+  "score": 16.3149433136,
+  "comune": "Fermo",
+  "via": "Via Don Biagio Cipriani",
+  "civico": "6"
+ },
+ "34": {
+  "lat": 43.1596077,
+  "lon": 13.7219606,
+  "tipo": "Point Address",
+  "score": 16.5061340332,
+  "comune": "Fermo",
+  "via": "Via Don Biagio Cipriani",
+  "civico": "8"
+ },
+ "35": {
+  "lat": 43.1414437,
+  "lon": 13.8098072,
+  "tipo": "Street",
+  "score": 9.9794015884,
+  "comune": "Fermo",
+  "via": "Piazzale Cristoforo Colombo",
+  "civico": null
+ },
+ "36": {
+  "lat": 43.1687324,
+  "lon": 13.7071655,
+  "tipo": "Street",
+  "score": 14.8251686096,
+  "comune": "Fermo",
+  "via": "Via del Colle Vissiano",
+  "civico": null
+ },
+ "37": {
+  "lat": 43.1621067,
+  "lon": 13.7110426,
+  "tipo": "Point Address",
+  "score": 12.1801099777,
+  "comune": "Fermo",
+  "via": "Via Corsica",
+  "civico": "20"
+ },
+ "38": {
+  "lat": 43.1606654,
+  "lon": 13.7224997,
+  "tipo": "Street",
+  "score": 12.085934639,
+  "comune": "Fermo",
+  "via": "Viale Giovanni Battista Di Crollalanza",
+  "civico": null
+ },
+ "39": {
+  "lat": 43.1636162,
+  "lon": 13.7216983,
+  "tipo": "Street",
+  "score": 10.3904619217,
+  "comune": "Fermo",
+  "via": "Piazza Dante Alighieri",
+  "civico": null
+ },
+ "40": {
+  "lat": 43.1627575,
+  "lon": 13.7084727,
+  "tipo": "Street",
+  "score": 14.8251686096,
+  "comune": "Fermo",
+  "via": "Via Salvo D'Acquisto",
+  "civico": null
+ },
+ "41": {
+  "lat": 43.1630381,
+  "lon": 13.7228094,
+  "tipo": "Street",
+  "score": 12.6512937546,
+  "comune": "Fermo",
+  "via": "Viale dell'Annunziata",
+  "civico": null
+ },
+ "42": {
+  "lat": 43.1613922,
+  "lon": 13.7852448,
+  "tipo": "Address Range",
+  "score": 13.7294864655,
+  "comune": "Fermo",
+  "via": "Via Legioni Romane",
+  "civico": "27"
+ },
+ "43": {
+  "lat": 43.1573425,
+  "lon": 13.7047566,
+  "tipo": "Point Address",
+  "score": 11.4721765518,
+  "comune": "Fermo",
+  "via": "Via Armando Diaz",
+  "civico": "237"
+ },
+ "44": {
+  "lat": 43.1578789,
+  "lon": 13.7047484,
+  "tipo": "Point Address",
+  "score": 11.4721765518,
+  "comune": "Fermo",
+  "via": "Via Armando Diaz",
+  "civico": "205"
+ },
+ "45": {
+  "lat": 43.1564383,
+  "lon": 13.7048573,
+  "tipo": "Street",
+  "score": 9.7258501053,
+  "comune": "Fermo",
+  "via": "Via Armando Diaz",
+  "civico": null
+ },
+ "46": {
+  "lat": 43.1602871,
+  "lon": 13.7122316,
+  "tipo": "Street",
+  "score": 9.7258501053,
+  "comune": "Fermo",
+  "via": "Via Lattanzio Firmiano",
+  "civico": null
+ },
+ "47": {
+  "lat": 43.1621155,
+  "lon": 13.7003889,
+  "tipo": "Point Address",
+  "score": 14.3641214371,
+  "comune": "Fermo",
+  "via": "Via Giuseppe Flaiani",
+  "civico": "25"
+ },
+ "48": {
+  "lat": 43.1902755,
+  "lon": 13.7583277,
+  "tipo": "Point Address",
+  "score": 14.3641214371,
+  "comune": "Fermo",
+  "via": "Via Luigi Fontana",
+  "civico": "22"
+ },
+ "49": {
+  "lat": 43.1637121,
+  "lon": 13.7040272,
+  "tipo": "Address Range",
+  "score": 14.1977415085,
+  "comune": "Fermo",
+  "via": "Via Carlo Forlanini",
+  "civico": "8"
+ },
+ "50": {
+  "lat": 43.1634509,
+  "lon": 13.7025867,
+  "tipo": "Point Address",
+  "score": 14.3641214371,
+  "comune": "Fermo",
+  "via": "Via Carlo Forlanini",
+  "civico": "21"
+ },
+ "51": {
+  "lat": 43.1630639,
+  "lon": 13.7078177,
+  "tipo": "Point Address",
+  "score": 14.3641214371,
+  "comune": "Fermo",
+  "via": "Via Ugo Foscolo",
+  "civico": "15"
+ },
+ "52": {
+  "lat": 43.1622823,
+  "lon": 13.7209282,
+  "tipo": "Street",
+  "score": 12.6512937546,
+  "comune": "Fermo",
+  "via": "Via Giuseppe Garibaldi",
+  "civico": null
+ },
+ "53": {
+  "lat": 43.1775907,
+  "lon": 13.7588703,
+  "tipo": "Point Address",
+  "score": 14.3641214371,
+  "comune": "Fermo",
+  "via": "Via Giuseppe Giammarco",
+  "civico": "41"
+ },
+ "54": {
+  "lat": 43.1564104,
+  "lon": 13.7231665,
+  "tipo": "Address Range",
+  "score": 14.1977415085,
+  "comune": "Fermo",
+  "via": "Via Patrizio Gennari",
+  "civico": "26"
+ },
+ "55": {
+  "lat": 43.1564146,
+  "lon": 13.7231852,
+  "tipo": "Address Range",
+  "score": 14.1977415085,
+  "comune": "Fermo",
+  "via": "Via Patrizio Gennari",
+  "civico": "24"
+ },
+ "56": {
+  "lat": 43.167195,
+  "lon": 13.7322643,
+  "tipo": "Point Address",
+  "score": 11.4721765518,
+  "comune": "Fermo",
+  "via": "Via Umberto Giordano",
+  "civico": "7"
+ },
+ "57": {
+  "lat": 43.1630096,
+  "lon": 13.7045798,
+  "tipo": "Point Address",
+  "score": 17.6606616974,
+  "comune": "Fermo",
+  "via": "Via Porzio e Valeria Gigliucci",
+  "civico": "15"
+ },
+ "58": {
+  "lat": 43.207976,
+  "lon": 13.7834563,
+  "tipo": "Point Address",
+  "score": 14.3641214371,
+  "comune": "Fermo",
+  "via": "Via Andreottino Girardi",
+  "civico": "28"
+ },
+ "59": {
+  "lat": 43.207976,
+  "lon": 13.7834563,
+  "tipo": "Point Address",
+  "score": 14.3641214371,
+  "comune": "Fermo",
+  "via": "Via Andreottino Girardi",
+  "civico": "28"
+ },
+ "60": {
+  "lat": 43.2086903,
+  "lon": 13.7830797,
+  "tipo": "Street",
+  "score": 12.6512937546,
+  "comune": "Fermo",
+  "via": "Via Andreottino Girardi",
+  "civico": null
+ },
+ "61": {
+  "lat": 43.2085255,
+  "lon": 13.782624,
+  "tipo": "Point Address",
+  "score": 14.3641214371,
+  "comune": "Fermo",
+  "via": "Via Andreottino Girardi",
+  "civico": "21"
+ },
+ "62": {
+  "lat": 43.2086903,
+  "lon": 13.7830797,
+  "tipo": "Street",
+  "score": 12.6512937546,
+  "comune": "Fermo",
+  "via": "Via Andreottino Girardi",
+  "civico": null
+ },
+ "63": {
+  "lat": 43.2091884,
+  "lon": 13.7838711,
+  "tipo": "Point Address",
+  "score": 14.3641214371,
+  "comune": "Fermo",
+  "via": "Via Andreottino Girardi",
+  "civico": "101"
+ },
+ "64": {
+  "lat": 43.207976,
+  "lon": 13.7834563,
+  "tipo": "Point Address",
+  "score": 14.3641214371,
+  "comune": "Fermo",
+  "via": "Via Andreottino Girardi",
+  "civico": "28"
+ },
+ "65": {
+  "lat": 43.2083612,
+  "lon": 13.783968,
+  "tipo": "Point Address",
+  "score": 14.3641214371,
+  "comune": "Fermo",
+  "via": "Via Andreottino Girardi",
+  "civico": "61"
+ },
+ "67": {
+  "lat": 43.1598278,
+  "lon": 13.7221716,
+  "tipo": "Point Address",
+  "score": 12.1801099777,
+  "comune": "Fermo",
+  "via": "Via Graffigna",
+  "civico": "11"
+ },
+ "68": {
+  "lat": 43.1556841,
+  "lon": 13.7237519,
+  "tipo": "Point Address",
+  "score": 14.3419933319,
+  "comune": "Fermo",
+  "via": "Via Achille Guarnieri",
+  "civico": "8/7"
+ },
+ "69": {
+  "lat": 43.1555264,
+  "lon": 13.7230271,
+  "tipo": "Street",
+  "score": 12.6512937546,
+  "comune": "Fermo",
+  "via": "Via Achille Guarnieri",
+  "civico": null
+ },
+ "70": {
+  "lat": 43.1555473,
+  "lon": 13.7238549,
+  "tipo": "Point Address",
+  "score": 14.3641214371,
+  "comune": "Fermo",
+  "via": "Via Achille Guarnieri",
+  "civico": "12"
+ },
+ "71": {
+  "lat": 43.1581111,
+  "lon": 13.704452,
+  "tipo": "Address Range",
+  "score": 12.0390281677,
+  "comune": "Fermo",
+  "via": "Via Italia",
+  "civico": "8"
+ },
+ "72": {
+  "lat": 43.1578629,
+  "lon": 13.7035792,
+  "tipo": "Point Address",
+  "score": 12.1801099777,
+  "comune": "Fermo",
+  "via": "Via Italia",
+  "civico": "17"
+ },
+ "73": {
+  "lat": 43.1893364,
+  "lon": 13.7595376,
+  "tipo": "Point Address",
+  "score": 12.1801099777,
+  "comune": "Fermo",
+  "via": "Viale Indipendenza",
+  "civico": "17"
+ },
+ "74": {
+  "lat": 43.2248794,
+  "lon": 13.7793904,
+  "tipo": "Street",
+  "score": 14.8251686096,
+  "comune": "Fermo",
+  "via": "Via Ugo La Malfa",
+  "civico": null
+ },
+ "75": {
+  "lat": 43.2258323,
+  "lon": 13.7798243,
+  "tipo": "Point Address",
+  "score": 16.5061340332,
+  "comune": "Fermo",
+  "via": "Via Ugo La Malfa",
+  "civico": "19"
+ },
+ "76": {
+  "lat": 43.1603996,
+  "lon": 13.7103009,
+  "tipo": "Street",
+  "score": 12.6512937546,
+  "comune": "Fermo",
+  "via": "Via Ippolito Langlois",
+  "civico": null
+ },
+ "77": {
+  "lat": 43.160375,
+  "lon": 13.7098334,
+  "tipo": "Point Address",
+  "score": 14.3641214371,
+  "comune": "Fermo",
+  "via": "Via Ippolito Langlois",
+  "civico": "40"
+ },
+ "78": {
+  "lat": 43.176235315384616,
+  "lon": 13.749910876923078,
+  "tipo": "Address Range",
+  "score": 12.0390281677,
+  "comune": "Fermo",
+  "via": "Via Lazio",
+  "civico": "11"
+ },
+ "79": {
+  "lat": 43.1664879,
+  "lon": 13.7267154,
+  "tipo": "Point Address",
+  "score": 14.3641214371,
+  "comune": "Fermo",
+  "via": "Via Ruggero Leoncavallo",
+  "civico": "2"
+ },
+ "80": {
+  "lat": 43.1610479,
+  "lon": 13.7200766,
+  "tipo": "Point Address",
+  "score": 14.3641214371,
+  "comune": "Fermo",
+  "via": "Via Giacomo Leopardi",
+  "civico": "22"
+ },
+ "81": {
+  "lat": 43.2047752,
+  "lon": 13.7846248,
+  "tipo": "Point Address",
+  "score": 14.3641223907,
+  "comune": "Fermo",
+  "via": "Viale del Lido",
+  "civico": "9"
+ },
+ "82": {
+  "lat": 43.1752979,
+  "lon": 13.7445327,
+  "tipo": "Point Address",
+  "score": 12.1801099777,
+  "comune": "Fermo",
+  "via": "Via Liguria",
+  "civico": "3"
+ },
+ "83": {
+  "lat": 43.1574339,
+  "lon": 13.7339658,
+  "tipo": "Point Address",
+  "score": 14.3641214371,
+  "comune": "Fermo",
+  "via": "Via Raffaele Lucchi",
+  "civico": "6"
+ },
+ "84": {
+  "lat": 43.1991326,
+  "lon": 13.7840672,
+  "tipo": "Point Address",
+  "score": 12.1801099777,
+  "comune": "Fermo",
+  "via": "Via Macerata",
+  "civico": "13"
+ },
+ "85": {
+  "lat": 43.2098003,
+  "lon": 13.7850402,
+  "tipo": "Point Address",
+  "score": 11.28565979,
+  "comune": "Fermo",
+  "via": "Via L. Machiavelli",
+  "civico": "13"
+ },
+ "86": {
+  "lat": 43.2086345,
+  "lon": 13.7851746,
+  "tipo": "Point Address",
+  "score": 11.28565979,
+  "comune": "Fermo",
+  "via": "Via L. Machiavelli",
+  "civico": "33"
+ },
+ "87": {
+  "lat": 43.1630510923077,
+  "lon": 13.72064176923077,
+  "tipo": "Address Range",
+  "score": 11.3392944336,
+  "comune": "Fermo",
+  "via": "Via Goffredo Mameli",
+  "civico": "17"
+ },
+ "88": {
+  "lat": 43.1744137,
+  "lon": 13.671869,
+  "tipo": "Point Address",
+  "score": 11.4721765518,
+  "comune": "Fermo",
+  "via": "Via Roberto Manardi",
+  "civico": "17"
+ },
+ "89": {
+  "lat": 43.1600448,
+  "lon": 13.783622,
+  "tipo": "Street",
+  "score": 16.9576396942,
+  "comune": "Fermo",
+  "via": "Via San Giacomo della Marca",
+  "civico": null
+ },
+ "90": {
+  "lat": 43.1600448,
+  "lon": 13.783622,
+  "tipo": "Street",
+  "score": 16.9576396942,
+  "comune": "Fermo",
+  "via": "Via San Giacomo della Marca",
+  "civico": null
+ },
+ "91": {
+  "lat": 43.1674224,
+  "lon": 13.7344882,
+  "tipo": "Point Address",
+  "score": 12.1801099777,
+  "comune": "Fermo",
+  "via": "Via Marsala",
+  "civico": "19"
+ },
+ "92": {
+  "lat": 43.161509,
+  "lon": 13.7185911,
+  "tipo": "Street",
+  "score": 10.4347925186,
+  "comune": "Fermo",
+  "via": "Piazza Matteotti",
+  "civico": null
+ },
+ "93": {
+  "lat": 43.1585602,
+  "lon": 13.7153429,
+  "tipo": "Address Range",
+  "score": 11.3392944336,
+  "comune": "Fermo",
+  "via": "Via Luigi Mercantini",
+  "civico": "46"
+ },
+ "94": {
+  "lat": 43.1607574,
+  "lon": 13.7086217,
+  "tipo": "Street",
+  "score": 9.9794015884,
+  "comune": "Fermo",
+  "via": "Corso Guglielmo Marconi",
+  "civico": null
+ },
+ "95": {
+  "lat": 43.1767911,
+  "lon": 13.6683618,
+  "tipo": "Street",
+  "score": 7.9442505836,
+  "comune": "Fermo",
+  "via": "Piazza Svampa",
+  "civico": null
+ },
+ "96": {
+  "lat": 43.1603134,
+  "lon": 13.7161655,
+  "tipo": "Point Address",
+  "score": 14.3641214371,
+  "comune": "Fermo",
+  "via": "Via Giuseppe Mazzini",
+  "civico": "44"
+ },
+ "97": {
+  "lat": 43.1602223,
+  "lon": 13.706024,
+  "tipo": "Point Address",
+  "score": 16.5061340332,
+  "comune": "Fermo",
+  "via": "Via Medaglie d'Oro",
+  "civico": "109"
+ },
+ "98": {
+  "lat": 43.1619688,
+  "lon": 13.7033637,
+  "tipo": "Point Address",
+  "score": 16.5061340332,
+  "comune": "Fermo",
+  "via": "Via Medaglie d'Oro",
+  "civico": "25"
+ },
+ "99": {
+  "lat": 43.1614976,
+  "lon": 13.7043156,
+  "tipo": "Point Address",
+  "score": 16.5061340332,
+  "comune": "Fermo",
+  "via": "Via Medaglie d'Oro",
+  "civico": "55"
+ },
+ "100": {
+  "lat": 43.161836,
+  "lon": 13.7036233,
+  "tipo": "Point Address",
+  "score": 16.5061340332,
+  "comune": "Fermo",
+  "via": "Via Medaglie d'Oro",
+  "civico": "29"
+ },
+ "101": {
+  "lat": 43.1621868,
+  "lon": 13.7031248,
+  "tipo": "Point Address",
+  "score": 16.5061340332,
+  "comune": "Fermo",
+  "via": "Via Medaglie d'Oro",
+  "civico": "21"
+ },
+ "102": {
+  "lat": 43.1623934,
+  "lon": 13.7164607,
+  "tipo": "Street",
+  "score": 10.4347925186,
+  "comune": "Fermo",
+  "via": "Piazzale Michelangelo",
+  "civico": null
+ },
+ "103": {
+  "lat": 43.1611193,
+  "lon": 13.7129411,
+  "tipo": "Street",
+  "score": 9.7258501053,
+  "comune": "Fermo",
+  "via": "Via Ludovico Migliorati",
+  "civico": null
+ },
+ "104": {
+  "lat": 43.1610894,
+  "lon": 13.7124801,
+  "tipo": "Point Address",
+  "score": 11.4721765518,
+  "comune": "Fermo",
+  "via": "Via Ludovico Migliorati",
+  "civico": "28"
+ },
+ "105": {
+  "lat": 43.1686626,
+  "lon": 13.6779571,
+  "tipo": "Street",
+  "score": 13.183839798,
+  "comune": "Fermo",
+  "via": "Via Einaudi",
+  "civico": null
+ },
+ "106": {
+  "lat": 43.1543473,
+  "lon": 13.7289231,
+  "tipo": "Address Range",
+  "score": 14.1977415085,
+  "comune": "Fermo",
+  "via": "Via Giuseppe Monti",
+  "civico": "23"
+ },
+ "107": {
+  "lat": 43.1620348,
+  "lon": 13.7045123,
+  "tipo": "Street",
+  "score": 12.6512937546,
+  "comune": "Fermo",
+  "via": "Via Augusto Murri",
+  "civico": null
+ },
+ "108": {
+  "lat": 43.1276736,
+  "lon": 13.6252632,
+  "tipo": "Point Address",
+  "score": 11.6932907104,
+  "comune": "Ponzano di Fermo",
+  "via": "Via Napoli",
+  "civico": "4"
+ },
+ "109": {
+  "lat": 43.16066157142857,
+  "lon": 13.712988419047619,
+  "tipo": "Address Range",
+  "score": 12.0390281677,
+  "comune": "Fermo",
+  "via": "Via Ognissanti",
+  "civico": "33"
+ },
+ "110": {
+  "lat": 43.160673,
+  "lon": 13.713015709090909,
+  "tipo": "Address Range",
+  "score": 12.0390281677,
+  "comune": "Fermo",
+  "via": "Via Ognissanti",
+  "civico": "41"
+ },
+ "111": {
+  "lat": 43.1448246,
+  "lon": 13.8132865,
+  "tipo": "Point Address",
+  "score": 14.3641214371,
+  "comune": "Fermo",
+  "via": "Via della Pace",
+  "civico": "19"
+ },
+ "112": {
+  "lat": 43.1701267,
+  "lon": 13.7329893,
+  "tipo": "Point Address",
+  "score": 16.5061340332,
+  "comune": "Fermo",
+  "via": "Via Giovanni da Palestrina",
+  "civico": "144"
+ },
+ "113": {
+  "lat": 43.2058275,
+  "lon": 13.787187,
+  "tipo": "Point Address",
+  "score": 9.7109766006,
+  "comune": "Fermo",
+  "via": "Via Raffaele Paolucci",
+  "civico": "10"
+ },
+ "114": {
+  "lat": 43.2123928,
+  "lon": 13.7818836,
+  "tipo": "Point Address",
+  "score": 14.3641214371,
+  "comune": "Fermo",
+  "via": "Via Gaspare Pazzi",
+  "civico": "21"
+ },
+ "115": {
+  "lat": 43.2114557,
+  "lon": 13.7828274,
+  "tipo": "Point Address",
+  "score": 14.3641214371,
+  "comune": "Fermo",
+  "via": "Via Gaspare Pazzi",
+  "civico": "66"
+ },
+ "116": {
+  "lat": 43.2490807,
+  "lon": 13.7642944,
+  "tipo": "Street",
+  "score": 10.1360931396,
+  "comune": "Porto Sant'Elpidio",
+  "via": "Via Giambattista Pergolesi",
+  "civico": null
+ },
+ "117": {
+  "lat": 43.1627025,
+  "lon": 13.7193736,
+  "tipo": "Street",
+  "score": 9.7258501053,
+  "comune": "Fermo",
+  "via": "Via Antonio Perpenti",
+  "civico": null
+ },
+ "118": {
+  "lat": 43.1733507,
+  "lon": 13.7453355,
+  "tipo": "Street",
+  "score": 12.6512937546,
+  "comune": "Fermo",
+  "via": "Via Santa Petronilla",
+  "civico": null
+ },
+ "121": {
+  "lat": 43.1604326,
+  "lon": 13.7844434,
+  "tipo": "Street",
+  "score": 7.988202095,
+  "comune": "Fermo",
+  "via": "Via Antonio da Fermo",
+  "civico": null
+ },
+ "122": {
+  "lat": 43.2530144,
+  "lon": 13.759991,
+  "tipo": "Point Address",
+  "score": 9.6937103271,
+  "comune": "Porto Sant'Elpidio",
+  "via": "Via Ponchielli",
+  "civico": "1"
+ },
+ "123": {
+  "lat": 43.1571562,
+  "lon": 13.7225081,
+  "tipo": "Point Address",
+  "score": 11.4721765518,
+  "comune": "Fermo",
+  "via": "Via Andrea Postacchini",
+  "civico": "21"
+ },
+ "124": {
+  "lat": 43.1613109,
+  "lon": 13.7182994,
+  "tipo": "Street",
+  "score": 12.6512937546,
+  "comune": "Fermo",
+  "via": "Piazza del Popolo",
+  "civico": null
+ },
+ "125": {
+  "lat": 43.1556523,
+  "lon": 13.7334837,
+  "tipo": "Point Address",
+  "score": 14.3641214371,
+  "comune": "Fermo",
+  "via": "Via Gregorio Possenti",
+  "civico": "5"
+ },
+ "126": {
+  "lat": 43.1567418,
+  "lon": 13.7314665,
+  "tipo": "Address Range",
+  "score": 12.0390281677,
+  "comune": "Fermo",
+  "via": "Via Pompeiana",
+  "civico": "114"
+ },
+ "127": {
+  "lat": 43.1560435,
+  "lon": 13.7279821,
+  "tipo": "Point Address",
+  "score": 12.1801099777,
+  "comune": "Fermo",
+  "via": "Via Pompeiana",
+  "civico": "9"
+ },
+ "128": {
+  "lat": 43.1556897,
+  "lon": 13.7262267,
+  "tipo": "Point Address",
+  "score": 16.5061340332,
+  "comune": "Fermo",
+  "via": "Via Re di Puglia",
+  "civico": "8"
+ },
+ "129": {
+  "lat": 43.1894749,
+  "lon": 13.7612316,
+  "tipo": "Point Address",
+  "score": 14.3571500778,
+  "comune": "Fermo",
+  "via": "Piazza della Repubblica",
+  "civico": "14"
+ },
+ "130": {
+  "lat": 43.1664537,
+  "lon": 13.7246611,
+  "tipo": "Point Address",
+  "score": 11.4721765518,
+  "comune": "Fermo",
+  "via": "Via Ottorino Respighi",
+  "civico": "8"
+ },
+ "131": {
+  "lat": 43.1668286,
+  "lon": 13.7249718,
+  "tipo": "Point Address",
+  "score": 11.4721765518,
+  "comune": "Fermo",
+  "via": "Via Ottorino Respighi",
+  "civico": "14"
+ },
+ "133": {
+  "lat": 43.1599852,
+  "lon": 13.7083679,
+  "tipo": "Point Address",
+  "score": 14.3571500778,
+  "comune": "Fermo",
+  "via": "Largo della Ricostruzione",
+  "civico": "19"
+ },
+ "134": {
+  "lat": 43.2270768,
+  "lon": 13.7788869,
+  "tipo": "Point Address",
+  "score": 11.4721765518,
+  "comune": "Fermo",
+  "via": "Via Giuseppe Romita",
+  "civico": "1"
+ },
+ "135": {
+  "lat": 43.1672767,
+  "lon": 13.7287243,
+  "tipo": "Street",
+  "score": 9.7258501053,
+  "comune": "Fermo",
+  "via": "Via Gioacchino Rossini",
+  "civico": null
+ },
+ "136": {
+  "lat": 43.2314854,
+  "lon": 13.7767851,
+  "tipo": "Point Address",
+  "score": 14.3641214371,
+  "comune": "Fermo",
+  "via": "Via Salvadori Paleotti",
+  "civico": "20"
+ },
+ "137": {
+  "lat": 43.1685745,
+  "lon": 13.6772651,
+  "tipo": "Street",
+  "score": 12.6512937546,
+  "comune": "Fermo",
+  "via": "Via Gaetano Salvemini",
+  "civico": null
+ },
+ "138": {
+  "lat": 43.1669884,
+  "lon": 13.7055595,
+  "tipo": "Point Address",
+  "score": 14.3641214371,
+  "comune": "Fermo",
+  "via": "Via Raffaello Sanzio",
+  "civico": "12"
+ },
+ "139": {
+  "lat": 43.1601982,
+  "lon": 13.7208088,
+  "tipo": "Street",
+  "score": 9.7258501053,
+  "comune": "Fermo",
+  "via": "Via della Sapienza",
+  "civico": null
+ },
+ "140": {
+  "lat": 43.1601982,
+  "lon": 13.7208088,
+  "tipo": "Street",
+  "score": 9.7258501053,
+  "comune": "Fermo",
+  "via": "Via della Sapienza",
+  "civico": null
+ },
+ "141": {
+  "lat": 43.1602655,
+  "lon": 13.7207885,
+  "tipo": "Point Address",
+  "score": 11.4721765518,
+  "comune": "Fermo",
+  "via": "Via della Sapienza",
+  "civico": "11"
+ },
+ "142": {
+  "lat": 43.2301751,
+  "lon": 13.7769697,
+  "tipo": "Point Address",
+  "score": 11.7158527374,
+  "comune": "Fermo",
+  "via": "Largo Giuseppe Saragat",
+  "civico": "3"
+ },
+ "143": {
+  "lat": 43.1633205,
+  "lon": 13.7034722,
+  "tipo": "Point Address",
+  "score": 14.3641214371,
+  "comune": "Fermo",
+  "via": "Via Scavi Archeologici",
+  "civico": "19"
+ },
+ "144": {
+  "lat": 43.1621498,
+  "lon": 13.7013261,
+  "tipo": "Point Address",
+  "score": 14.3641214371,
+  "comune": "Fermo",
+  "via": "Via Sante Sillani",
+  "civico": "16"
+ },
+ "145": {
+  "lat": 43.1641681,
+  "lon": 13.7016928,
+  "tipo": "Street",
+  "score": 12.6512937546,
+  "comune": "Fermo",
+  "via": "Viale Giuseppe Speranza",
+  "civico": null
+ },
+ "146": {
+  "lat": 43.1641681,
+  "lon": 13.7016928,
+  "tipo": "Street",
+  "score": 12.6512937546,
+  "comune": "Fermo",
+  "via": "Viale Giuseppe Speranza",
+  "civico": null
+ },
+ "147": {
+  "lat": 43.1669242,
+  "lon": 13.7267897,
+  "tipo": "Street",
+  "score": 12.6512937546,
+  "comune": "Fermo",
+  "via": "Via Gaspare Spontini",
+  "civico": null
+ },
+ "148": {
+  "lat": 43.2292845,
+  "lon": 13.77833,
+  "tipo": "Point Address",
+  "score": 11.4721765518,
+  "comune": "Fermo",
+  "via": "Via Palmiro Togliatti",
+  "civico": "36"
+ },
+ "149": {
+  "lat": 43.167532,
+  "lon": 13.7277421,
+  "tipo": "Point Address",
+  "score": 12.1801099777,
+  "comune": "Fermo",
+  "via": "Viale Trento",
+  "civico": "138"
+ },
+ "150": {
+  "lat": 43.1688756,
+  "lon": 13.730977,
+  "tipo": "Point Address",
+  "score": 12.1801099777,
+  "comune": "Fermo",
+  "via": "Viale Trento",
+  "civico": "190"
+ },
+ "151": {
+  "lat": 43.1693182,
+  "lon": 13.7319664,
+  "tipo": "Point Address",
+  "score": 12.1801099777,
+  "comune": "Fermo",
+  "via": "Viale Trento",
+  "civico": "216"
+ },
+ "152": {
+  "lat": 43.1649939,
+  "lon": 13.7230226,
+  "tipo": "Point Address",
+  "score": 12.1801099777,
+  "comune": "Fermo",
+  "via": "Viale Trento",
+  "civico": "20"
+ },
+ "153": {
+  "lat": 43.158643,
+  "lon": 13.7125373,
+  "tipo": "Point Address",
+  "score": 14.3641214371,
+  "comune": "Fermo",
+  "via": "Viale Trento Nunzi",
+  "civico": "60"
+ },
+ "154": {
+  "lat": 43.1591657,
+  "lon": 13.7086127,
+  "tipo": "Point Address",
+  "score": 14.3641214371,
+  "comune": "Fermo",
+  "via": "Viale Trento Nunzi",
+  "civico": "101"
+ },
+ "155": {
+  "lat": 43.1590683,
+  "lon": 13.7085778,
+  "tipo": "Point Address",
+  "score": 14.3641214371,
+  "comune": "Fermo",
+  "via": "Viale Trento Nunzi",
+  "civico": "102"
+ },
+ "156": {
+  "lat": 43.1565832,
+  "lon": 13.7244085,
+  "tipo": "Street",
+  "score": 10.4347925186,
+  "comune": "Fermo",
+  "via": "Viale Trieste",
+  "civico": null
+ },
+ "157": {
+  "lat": 43.1978091,
+  "lon": 13.7821957,
+  "tipo": "Point Address",
+  "score": 12.1801099777,
+  "comune": "Fermo",
+  "via": "Via Urbino",
+  "civico": "20"
+ },
+ "158": {
+  "lat": 43.1575827,
+  "lon": 13.7152536,
+  "tipo": "Street",
+  "score": 14.8251686096,
+  "comune": "Fermo",
+  "via": "Via Leonardo da Vinci",
+  "civico": null
+ },
+ "159": {
+  "lat": 43.1600054,
+  "lon": 13.7091714,
+  "tipo": "Point Address",
+  "score": 16.5061340332,
+  "comune": "Fermo",
+  "via": "Via Visconti D'Oleggio",
+  "civico": "45"
+ },
+ "160": {
+  "lat": 43.1598411,
+  "lon": 13.7090886,
+  "tipo": "Point Address",
+  "score": 17.749332428,
+  "comune": "Fermo",
+  "via": "Via Visconti D'Oleggio",
+  "civico": "57"
+ },
+ "161": {
+  "lat": 43.1593936,
+  "lon": 13.7084926,
+  "tipo": "Point Address",
+  "score": 16.5061340332,
+  "comune": "Fermo",
+  "via": "Via Visconti D'Oleggio",
+  "civico": "83"
+ },
+ "162": {
+  "lat": 43.1628554,
+  "lon": 13.7235889,
+  "tipo": "Street",
+  "score": 9.7258501053,
+  "comune": "Fermo",
+  "via": "Via Dante Zeppilli",
+  "civico": null
+ },
+ "163": {
+  "lat": 43.1628554,
+  "lon": 13.7235889,
+  "tipo": "Street",
+  "score": 12.6512937546,
+  "comune": "Fermo",
+  "via": "Via Dante Zeppilli",
+  "civico": null
+ },
+ "164": {
+  "lat": 43.1600639,
+  "lon": 13.7066405,
+  "tipo": "Point Address",
+  "score": 11.4721765518,
+  "comune": "Fermo",
+  "via": "Via 28 Settembre",
+  "civico": "2"
+ }
+}
