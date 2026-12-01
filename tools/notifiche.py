@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
 """Email all'admin quando arrivano suggerimenti, segnalazioni di posti o errori dell'app.
 
-Gira ogni 15 minuti su GitHub Actions (.github/workflows/notifiche.yml). Ricorda fin dove ha già guardato in
+Le email immediate le manda la funzione Supabase "notifica" (supabase/29_notifiche_immediate.sql); questo script è la riserva:
+gira su GitHub Actions (.github/workflows/notifiche.yml, ogni 15 minuti in teoria, in pratica quando GitHub lo fa partire),
+salta quello che risulta già inviato (tabella notifiche_inviate) e manda il resto più il riepilogo degli errori dell'app. Ricorda fin dove ha già guardato in
 Supabase Storage (modelli/scan/notifiche.json), così non manda mai due volte la stessa cosa.
 
 Variabili: SUPABASE_SERVICE_KEY, RESEND_KEY, NOTIFICHE_A (destinatario), NOTIFICHE_DA (mittente, facoltativo).
@@ -30,17 +32,46 @@ def leggi_stato():
     except Exception: return {}
 
 
+PROB = {'non_esiste': "Il posto non c'è più", 'spostato': 'È in un altro punto', 'targa': 'Riservato a una sola targa',
+        'dati_errati': 'Indirizzo o posti sbagliati', 'altro': 'Altro'}
+
+
+def inviate(*liste):
+    """Coppie (tabella, id) già notificate dalla funzione Supabase. Se la tabella non c'è ancora: nessuna."""
+    ids = sorted({str(x['id']) for l in liste for x in l})
+    if not ids: return set()
+    try:
+        r = sb('/rest/v1/notifiche_inviate?select=tabella,riga&riga=in.(' + ','.join(urllib.parse.quote(i, safe='') for i in ids) + ')')
+        return {(x['tabella'], x['riga']) for x in r}
+    except Exception: return set()
+
+
+def segna(coppie):
+    if not coppie: return
+    try: sb('/rest/v1/notifiche_inviate', 'POST', [{'tabella': t, 'riga': str(i)} for t, i in coppie], {'Prefer': 'resolution=ignore-duplicates,return=minimal'})
+    except Exception as x: print('notifiche_inviate non aggiornata:', x)
+
+
 def main():
     prova = '--prova' in sys.argv
     adesso = dt.datetime.now(dt.timezone.utc)
     st = leggi_stato(); da = st.get('ultimo') or (adesso - dt.timedelta(hours=1)).isoformat()
-    q = urllib.parse.quote(da)
-    sugg = sb(f'/rest/v1/suggerimenti?select=creato,categoria,testo,email,piattaforma&creato=gt.{q}&order=creato')
-    segn = sb(f'/rest/v1/stalli?select=created_at,comune,indirizzo,tipo,foto_url&fonte=eq.utente&created_at=gt.{q}&order=created_at')
+    fino = (adesso - dt.timedelta(minutes=5)).isoformat()  # le righe degli ultimi 5 minuti le lascia alla funzione Supabase
+    q = urllib.parse.quote(da) + '&creato=lt.' + urllib.parse.quote(fino)
+    sugg = sb(f'/rest/v1/suggerimenti?select=id,creato,categoria,testo,email,piattaforma&creato=gt.{q}&order=creato')
+    segn = sb(f'/rest/v1/stalli?select=id,created_at,comune,indirizzo,tipo,foto_url&fonte=eq.utente&created_at=gt.{urllib.parse.quote(da)}&created_at=lt.{urllib.parse.quote(fino)}&order=created_at')
+    try: prob = sb(f'/rest/v1/problemi_posti?select=id,creato,tipo,note,stalli(indirizzo,comune)&creato=gt.{q}&order=creato')
+    except Exception: prob = []
+    tempi = [x['creato'] for x in sugg] + [x['created_at'] for x in segn] + [x['creato'] for x in prob]
+    gia = inviate(sugg, segn, prob)
+    sugg = [x for x in sugg if ('suggerimenti', str(x['id'])) not in gia]
+    segn = [x for x in segn if ('stalli', str(x['id'])) not in gia]
+    prob = [x for x in prob if ('problemi_posti', str(x['id'])) not in gia]
     err = sb(f'/rest/v1/eventi?select=creato,dettaglio,piattaforma,versione&tipo=eq.errore&creato=gt.{q}&order=creato')
-    print(f'Dal {da}: {len(sugg)} suggerimenti, {len(segn)} segnalazioni, {len(err)} errori')
-    if not (sugg or segn or err or prova):
-        sb(STATO, 'POST', {'ultimo': adesso.isoformat()}, {'Content-Type': 'application/json', 'x-upsert': 'true'}); return
+    tempi += [x['creato'] for x in err]
+    print(f'Dal {da}, ancora da inviare: {len(sugg)} suggerimenti, {len(segn)} segnalazioni, {len(prob)} problemi, {len(err)} errori')
+    if not (sugg or segn or prob or err or prova):
+        sb(STATO, 'POST', {'ultimo': fino}, {'Content-Type': 'application/json', 'x-upsert': 'true'}); return
 
     e = html.escape; CAT = {'manca': 'Manca una funzione', 'errore': 'Qualcosa non va', 'idea': 'Idea', 'altro': 'Altro'}
     parti, oggetto = [], []
@@ -52,6 +83,10 @@ def main():
         oggetto.append(f'{len(segn)} segnalazion{"e" if len(segn) == 1 else "i"}')
         parti.append('<h3>Posti segnalati dagli utenti</h3><ul>' + ''.join(f'<li>{e(x.get("indirizzo") or "posto")} · {e(x.get("comune") or "")} · {e(x.get("tipo") or "")}'
                      f'{" · con foto" if x.get("foto_url") else ""}</li>' for x in segn) + '</ul>')
+    if prob:
+        oggetto.append(f'{len(prob)} problem{"a" if len(prob) == 1 else "i"} sui posti')
+        parti.append('<h3>Problemi segnalati sui posti</h3><ul>' + ''.join(f'<li><b>{e(PROB.get(x["tipo"], x["tipo"]))}</b> · {e((x.get("stalli") or {}).get("indirizzo") or "posto")} · {e((x.get("stalli") or {}).get("comune") or "")}'
+                     f'{"<br>" + e(x["note"]) if x.get("note") else ""}</li>' for x in prob) + '</ul>')
     if err:
         gruppi = {}
         for x in err: gruppi.setdefault(x.get('dettaglio') or '?', []).append(x)
@@ -65,8 +100,8 @@ def main():
     req = urllib.request.Request('https://api.resend.com/emails', method='POST', data=json.dumps(msg).encode(),
                                  headers={'Authorization': 'Bearer ' + os.environ['RESEND_KEY'], 'Content-Type': 'application/json', 'User-Agent': 'disability-parking-notifiche'})
     with urllib.request.urlopen(req, timeout=60) as r: print('Email inviata:', r.status, r.read()[:200])
-    tempi = [x['creato'] for x in sugg] + [x['created_at'] for x in segn] + [x['creato'] for x in err]
-    sb(STATO, 'POST', {'ultimo': max(tempi) if tempi else adesso.isoformat()}, {'Content-Type': 'application/json', 'x-upsert': 'true'})
+    segna([('suggerimenti', x['id']) for x in sugg] + [('stalli', x['id']) for x in segn] + [('problemi_posti', x['id']) for x in prob])
+    sb(STATO, 'POST', {'ultimo': fino}, {'Content-Type': 'application/json', 'x-upsert': 'true'})
 
 
 if __name__ == '__main__':
