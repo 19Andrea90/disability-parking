@@ -424,6 +424,7 @@ button.handle::after{content:"";position:absolute;left:50%;top:10px;width:44px;h
 @media (max-width:899px){body.con-auto .maplibregl-ctrl-bottom-right{top:calc(var(--sat) + 198px)}body.con-auto #toast{top:calc(var(--sat) + 194px)}}
 .mauto{width:46px;height:46px;border-radius:50%;background:var(--blu);color:var(--giallo);border:3px solid var(--giallo);box-shadow:0 4px 12px rgba(11,31,68,.4);display:grid;place-items:center}
 .mauto .ic{width:24px;height:24px}
+.vista-lontana .mnum{display:none}
 .mnum.occ{background:var(--occ);color:#fff}
 .mnum.occ .ic{width:18px;height:18px;stroke-width:3}
 .arow.occ{background:var(--soft);border-style:dashed}

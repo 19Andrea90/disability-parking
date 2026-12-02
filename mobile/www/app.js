@@ -162,7 +162,7 @@
   async function trovaVia(s) {
     if (s.indirizzo || nomeVero(s) || s._chiesto) return; s._chiesto = true;
     try {
-      const r = await fetch(`https://photon.komoot.io/reverse?lat=${s.lat}&lon=${s.lon}`); if (!r.ok) return;
+      const r = await fetch(`https://photon.komoot.io/reverse?lang=default&lat=${s.lat}&lon=${s.lon}`); if (!r.ok) return;
       const p = ((await r.json()).features[0] || {}).properties || {};
       const via = p.street ? p.street + (p.housenumber ? ' ' + p.housenumber : '') : (p.type === 'street' ? p.name : '');
       if (via) { s._via = via; vicini(); if (dest) arrivo(false); if (selId === s.id) $('#c-title').textContent = titolo(s); fgRinfresca(); }
@@ -368,17 +368,13 @@
   const VUOTO = { type: 'FeatureCollection', features: [] };
   // ---------- vista da lontano: quanti posti per regione, provincia, comune ----------
   let riepilogo = null, livello = '';
-  // con una destinazione aperta si nasconde solo il riquadro del comune della destinazione (finiva sopra i posti numerati); gli altri comuni restano
+  // Da lontano (sotto MIN_ZOOM_DATI) si vedono i riquadri dei comuni; i posti numerati di una destinazione si nascondono (classe
+  // "vista-lontana" sulla mappa), così il riquadro del comune resta sempre leggibile, con il nome, anche con un posto selezionato.
+  // Avvicinandosi tornano i numeri e i riquadri spariscono da soli (il livello 'zone' ha maxzoom MIN_ZOOM_DATI).
   function filtroZone() {
     try {
-      if (!map.getLayer('zone')) return;
-      let f = null;
-      if (dest && riepilogo && riepilogo.comuni) {
-        let best = null, bd = Infinity;
-        for (const v of riepilogo.comuni) { const dd = (v.lat - dest.lat) ** 2 + ((v.lon - dest.lon) * 0.7) ** 2; if (dd < bd) { bd = dd; best = v; } }
-        if (best && bd < 0.0025) f = ['!=', ['get', 'n'], best.n]; // entro ~5 km
-      }
-      map.setFilter('zone', f);
+      if (map.getLayer('zone')) map.setFilter('zone', null);
+      map.getContainer().classList.toggle('vista-lontana', map.getZoom() < CFG.MIN_ZOOM_DATI);
     } catch (e) {}
   }
   const LIVELLI = [['regioni', 7.2, 8.4], ['province', 9.6, 10.6], ['comuni', CFG.MIN_ZOOM_DATI, 14.2]]; // nome, fino a che zoom, zoom dopo il tocco (14,2: la vista è abbastanza stretta per i singoli posti)
@@ -549,6 +545,7 @@
   }
   let pronta = false, moveT;
   map.on('dragstart', () => { seguo = false; });
+  map.on('zoom', filtroZone);
   map.on('moveend', () => { clearTimeout(moveT); moveT = setTimeout(caricaVista, 300); if (aggiungo) qui(); });
 
   function disegna() {
@@ -1064,7 +1061,7 @@
   }
   async function geocodifica(q, c, signal) {
     try {
-      const r = await entro(`https://photon.komoot.io/api/?q=${encodeURIComponent(q)}&limit=8&lat=${c[1]}&lon=${c[0]}&zoom=12&location_bias_scale=0.4`, signal, 4000);
+      const r = await entro(`https://photon.komoot.io/api/?lang=default&q=${encodeURIComponent(q)}&limit=8&lat=${c[1]}&lon=${c[0]}&zoom=12&location_bias_scale=0.4`, signal, 4000);
       if (!r.ok) throw new Error('photon ' + r.status);
       const j = await r.json();
       return j.features.filter((f) => { const p = f.properties || {}; return !p.countrycode || p.countrycode === 'IT' || p.country === 'Italia'; }).slice(0, 6)
@@ -1220,7 +1217,7 @@
     try {
       const sg = new AbortController().signal;
       if (TT) { const r = await entro(`https://api.tomtom.com/search/2/reverseGeocode/${lat},${lon}.json?key=${TT}&language=it-IT&radius=60`, sg, 5000); const a = (((await r.json()).addresses || [])[0] || {}).address || {}; return [a.streetName, a.streetNumber].filter(Boolean).join(' '); }
-      const r = await entro(`https://photon.komoot.io/reverse?lat=${lat}&lon=${lon}`, sg, 5000); const q = ((await r.json()).features[0] || {}).properties || {};
+      const r = await entro(`https://photon.komoot.io/reverse?lang=default&lat=${lat}&lon=${lon}`, sg, 5000); const q = ((await r.json()).features[0] || {}).properties || {};
       return q.street ? [q.street, q.housenumber].filter(Boolean).join(' ') : (q.name || '');
     } catch (e) { return ''; }
   }
@@ -1649,7 +1646,7 @@
       try {
         let via = '', comune = '';
         if (TT) { const r = await fetch(`https://api.tomtom.com/search/2/reverseGeocode/${c.lat},${c.lng}.json?key=${TT}&language=it-IT&radius=60`, { signal: quiCtl.signal }); const a = (((await r.json()).addresses || [])[0] || {}).address || {}; via = [a.streetName, a.streetNumber].filter(Boolean).join(' '); comune = a.municipality || ''; }
-        else { const r = await fetch(`https://photon.komoot.io/reverse?lat=${c.lat}&lon=${c.lng}`, { signal: quiCtl.signal }); const q = ((await r.json()).features[0] || {}).properties || {}; via = q.street ? [q.street, q.housenumber].filter(Boolean).join(' ') : (q.name || ''); comune = q.city || ''; }
+        else { const r = await fetch(`https://photon.komoot.io/reverse?lang=default&lat=${c.lat}&lon=${c.lng}`, { signal: quiCtl.signal }); const q = ((await r.json()).features[0] || {}).properties || {}; via = q.street ? [q.street, q.housenumber].filter(Boolean).join(' ') : (q.name || ''); comune = q.city || ''; }
         nuovo.via = via; nuovo.comune = comune;
         if (aggiungo && !nuovo.doppio) $('#n-dove').textContent = via ? `Vicino a ${via}${comune ? ', ' + comune : ''}` : 'Posizione scelta sulla mappa';
       } catch (e) { if (e.name !== 'AbortError' && aggiungo && !nuovo.doppio) $('#n-dove').textContent = 'Posizione scelta sulla mappa'; }
