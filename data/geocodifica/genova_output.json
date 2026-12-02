@@ -1,0 +1,110 @@
+{
+ "1496": {
+  "lat": 44.4165088,
+  "lon": 8.9085294,
+  "tipo": "Street",
+  "score": 8.3387918472,
+  "comune": "Genova",
+  "via": "Via Digione",
+  "civico": null
+ },
+ "2383": {
+  "lat": 44.4120732,
+  "lon": 8.9397392,
+  "tipo": "Street",
+  "score": 8.3638086319,
+  "comune": "Genova",
+  "via": "Via Palestro",
+  "civico": null
+ },
+ "2391": {
+  "lat": 44.4219961,
+  "lon": 8.8763803,
+  "tipo": "Street",
+  "score": 8.3387918472,
+  "comune": "Genova",
+  "via": "Via Coronata",
+  "civico": null
+ },
+ "2809": {
+  "lat": 44.3838138,
+  "lon": 9.0403885,
+  "tipo": "Street",
+  "score": 10.5552930832,
+  "comune": "Genova",
+  "via": "Piazza Antonio Pittaluga",
+  "civico": null
+ },
+ "3013": {
+  "lat": 44.403518,
+  "lon": 8.9316749,
+  "tipo": "Street",
+  "score": 10.5869598389,
+  "comune": "Genova",
+  "via": "Mura della Marina",
+  "civico": null
+ },
+ "3608": {
+  "lat": 44.4039078,
+  "lon": 8.9297025,
+  "tipo": "Street",
+  "score": 10.5869598389,
+  "comune": "Genova",
+  "via": "Corso Maurizio Quadrio",
+  "civico": null
+ },
+ "3669": {
+  "lat": 44.4064287,
+  "lon": 8.9571464,
+  "tipo": "Point Address",
+  "score": 12.2851495743,
+  "comune": "Genova",
+  "via": "Piazza Giovanni Martinez",
+  "civico": "2"
+ },
+ "134": {
+  "lat": 44.4085015,
+  "lon": 8.9787212,
+  "tipo": "Point Address",
+  "score": 8.6536474228,
+  "comune": "Genova",
+  "via": "Via Borgoratti",
+  "civico": "24D"
+ },
+ "65": {
+  "lat": 44.3998794,
+  "lon": 8.9647092,
+  "tipo": "Point Address",
+  "score": 12.2921209335,
+  "comune": "Genova",
+  "via": "Via Monte Zovetto",
+  "civico": "7"
+ },
+ "1601": {
+  "lat": 44.3958034,
+  "lon": 8.9944727,
+  "tipo": "Point Address",
+  "score": 12.2921209335,
+  "comune": "Genova",
+  "via": "Via Angelo Carrara",
+  "civico": "250"
+ },
+ "2290": {
+  "lat": 44.4284355,
+  "lon": 8.7837815,
+  "tipo": "Street",
+  "score": 8.3387918472,
+  "comune": "Genova",
+  "via": "Via Albenga",
+  "civico": null
+ },
+ "3712": {
+  "lat": 44.4108696,
+  "lon": 8.898243,
+  "tipo": "Street",
+  "score": 10.5869598389,
+  "comune": "Genova",
+  "via": "Via Antonio Cantore",
+  "civico": null
+ }
+}
