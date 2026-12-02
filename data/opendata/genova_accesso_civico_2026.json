@@ -12611,80 +12611,151 @@
    "note": "Dato ufficiale (accesso civico, dicembre 2026): dataset georeferenziato del Comune",
    "stato": "ufficiale",
    "fonte": "opendata"
+  },
+  {
+   "osm_id": "opendata:genova:1496",
+   "lat": 44.4165088,
+   "lon": 8.9085294,
+   "tipo": "generico",
+   "posti": 1,
+   "indirizzo": "Via Digione",
+   "comune": "Genova",
+   "note": "Dato ufficiale (accesso civico, dicembre 2026): dataset del Comune senza coordinate · posizione approssimata sulla via: da verificare",
+   "stato": "proposto",
+   "fonte": "opendata"
+  },
+  {
+   "osm_id": "opendata:genova:2383",
+   "lat": 44.4120732,
+   "lon": 8.9397392,
+   "tipo": "generico",
+   "posti": 1,
+   "indirizzo": "Via Palestro",
+   "comune": "Genova",
+   "note": "Dato ufficiale (accesso civico, dicembre 2026): dataset del Comune senza coordinate · posizione approssimata sulla via: da verificare",
+   "stato": "proposto",
+   "fonte": "opendata"
+  },
+  {
+   "osm_id": "opendata:genova:2391",
+   "lat": 44.4219961,
+   "lon": 8.8763803,
+   "tipo": "generico",
+   "posti": 1,
+   "indirizzo": "Via Coronata",
+   "comune": "Genova",
+   "note": "Dato ufficiale (accesso civico, dicembre 2026): dataset del Comune senza coordinate · posizione approssimata sulla via: da verificare",
+   "stato": "proposto",
+   "fonte": "opendata"
+  },
+  {
+   "osm_id": "opendata:genova:2809",
+   "lat": 44.3838138,
+   "lon": 9.0403885,
+   "tipo": "generico",
+   "posti": 1,
+   "indirizzo": "Piazza Antonio Pittaluga",
+   "comune": "Genova",
+   "note": "Dato ufficiale (accesso civico, dicembre 2026): dataset del Comune senza coordinate · posizione approssimata sulla via: da verificare",
+   "stato": "proposto",
+   "fonte": "opendata"
+  },
+  {
+   "osm_id": "opendata:genova:3013",
+   "lat": 44.403518,
+   "lon": 8.9316749,
+   "tipo": "generico",
+   "posti": 1,
+   "indirizzo": "Mura della Marina",
+   "comune": "Genova",
+   "note": "Dato ufficiale (accesso civico, dicembre 2026): dataset del Comune senza coordinate · posizione approssimata sulla via: da verificare",
+   "stato": "proposto",
+   "fonte": "opendata"
+  },
+  {
+   "osm_id": "opendata:genova:3608",
+   "lat": 44.4039078,
+   "lon": 8.9297025,
+   "tipo": "generico",
+   "posti": 1,
+   "indirizzo": "Corso Maurizio Quadrio",
+   "comune": "Genova",
+   "note": "Dato ufficiale (accesso civico, dicembre 2026): dataset del Comune senza coordinate · posizione approssimata sulla via: da verificare",
+   "stato": "proposto",
+   "fonte": "opendata"
+  },
+  {
+   "osm_id": "opendata:genova:3669",
+   "lat": 44.4064287,
+   "lon": 8.9571464,
+   "tipo": "generico",
+   "posti": 1,
+   "indirizzo": "Piazza Giovanni Martinez 2",
+   "comune": "Genova",
+   "note": "Dato ufficiale (accesso civico, dicembre 2026): dataset del Comune senza coordinate · posizione dal numero civico (±20 m)",
+   "stato": "ufficiale",
+   "fonte": "opendata"
+  },
+  {
+   "osm_id": "opendata:genova:134",
+   "lat": 44.4085015,
+   "lon": 8.9787212,
+   "tipo": "generico",
+   "posti": 1,
+   "indirizzo": "Via Borgoratti 24D",
+   "comune": "Genova",
+   "note": "Dato ufficiale (accesso civico, dicembre 2026): dataset del Comune senza coordinate · posizione dal numero civico (±20 m)",
+   "stato": "ufficiale",
+   "fonte": "opendata"
+  },
+  {
+   "osm_id": "opendata:genova:65",
+   "lat": 44.3998794,
+   "lon": 8.9647092,
+   "tipo": "generico",
+   "posti": 1,
+   "indirizzo": "Via Monte Zovetto 7",
+   "comune": "Genova",
+   "note": "Dato ufficiale (accesso civico, dicembre 2026): dataset del Comune senza coordinate · posizione dal numero civico (±20 m)",
+   "stato": "ufficiale",
+   "fonte": "opendata"
+  },
+  {
+   "osm_id": "opendata:genova:1601",
+   "lat": 44.3958034,
+   "lon": 8.9944727,
+   "tipo": "generico",
+   "posti": 1,
+   "indirizzo": "Via Angelo Carrara 250",
+   "comune": "Genova",
+   "note": "Dato ufficiale (accesso civico, dicembre 2026): dataset del Comune senza coordinate · posizione dal numero civico (±20 m)",
+   "stato": "ufficiale",
+   "fonte": "opendata"
+  },
+  {
+   "osm_id": "opendata:genova:2290",
+   "lat": 44.4284355,
+   "lon": 8.7837815,
+   "tipo": "generico",
+   "posti": 1,
+   "indirizzo": "Via Albenga",
+   "comune": "Genova",
+   "note": "Dato ufficiale (accesso civico, dicembre 2026): dataset del Comune senza coordinate · posizione approssimata sulla via: da verificare",
+   "stato": "proposto",
+   "fonte": "opendata"
+  },
+  {
+   "osm_id": "opendata:genova:3712",
+   "lat": 44.4108696,
+   "lon": 8.898243,
+   "tipo": "generico",
+   "posti": 1,
+   "indirizzo": "Via Antonio Cantore",
+   "comune": "Genova",
+   "note": "Dato ufficiale (accesso civico, dicembre 2026): dataset del Comune senza coordinate · posizione approssimata sulla via: da verificare",
+   "stato": "proposto",
+   "fonte": "opendata"
   }
  ],
- "senza_posizione": [
-  {
-   "id": "1496",
-   "indirizzo": "Via Digione",
-   "civico": null,
-   "posti": 1
-  },
-  {
-   "id": "2383",
-   "indirizzo": "Via Palestro",
-   "civico": null,
-   "posti": 1
-  },
-  {
-   "id": "2391",
-   "indirizzo": "Via Coronata",
-   "civico": null,
-   "posti": 1
-  },
-  {
-   "id": "2809",
-   "indirizzo": "Piazza Antonio Pittaluga",
-   "civico": null,
-   "posti": 1
-  },
-  {
-   "id": "3013",
-   "indirizzo": "Mura della Marina",
-   "civico": null,
-   "posti": 1
-  },
-  {
-   "id": "3608",
-   "indirizzo": "Corso Maurizio Quadrio",
-   "civico": null,
-   "posti": 1
-  },
-  {
-   "id": "3669",
-   "indirizzo": "Piazza Giovanni Martinez 2",
-   "civico": "2",
-   "posti": 1
-  },
-  {
-   "id": "134",
-   "indirizzo": "Via Borgoratti 24D",
-   "civico": "24",
-   "posti": 1
-  },
-  {
-   "id": "65",
-   "indirizzo": "Via Monte Zovetto 7",
-   "civico": "7",
-   "posti": 1
-  },
-  {
-   "id": "1601",
-   "indirizzo": "Via Angelo Carrara 250",
-   "civico": "250",
-   "posti": 1
-  },
-  {
-   "id": "2290",
-   "indirizzo": "Via Albenga",
-   "civico": null,
-   "posti": 1
-  },
-  {
-   "id": "3712",
-   "indirizzo": "Via Antonio Cantore",
-   "civico": null,
-   "posti": 1
-  }
- ]
+ "senza_posizione": []
 }
