@@ -1,0 +1,242 @@
+R = """1|Piazzale Antonio Gramsci|Tra Viale Repubblica e Viale Montello
+9|Viale della Repubblica|Civici 2 - 2E - 2F/2H - 2H - 4 - 6 - 8 - 10/12 - 12
+3|Viale Isonzo|Difronte Campo da Calcio - Civico 14
+1|Piazzale Porta Cerese|Parcheggio
+7|Viale Risorgimento|Civici ant. 18 - 18/24 - 36 - 88/90 - 112 - 17B/19 - 21A/21B
+1|Via Jacopo Daino|Civico 2
+1|Via Andrea da Schivenoglia|Civico 2
+2|Via Cappadocia|Civico 2
+4|Via Cecil Greyson|Civici 16 - 20 + nuovo parcheggio
+1|Via Santa Marta|Civico 12
+1|Via Gombrich|Civico 2
+2|Piazza Porta Mulina|Parcheggio
+3|Via della Conciliazione|Civici 54 - 39 - 33B
+3|Via Montanara e Curtatone|Civici 24 - 97A - 61
+3|Via Enrico Dugoni|Civici 13 - 3
+2|Piazzale Antonio Gramsci|Parcheggio
+1|Via delle Rimembranze|Civico 2
+1|Via Fratelli Grioli|Civico 44/46
+2|Piazza Anconetta|Civico 3 - 16
+2|Via Gaetano Benzoni|Civici 32 - 42
+5|Corso Giuseppe Garibaldi|Civici 26 - 48 - 127/129 - lato giardini - 93
+2|Via Giovanni Acerbi|Civico 4/4A - 32
+5|Via Nazario Sauro|Civici 16A/18 - 41 - 39
+6|Via Giuseppina Rippa|Civici 1 - 5/7
+2|Via Vittorino da Feltre|Civici 1 - 63/63A
+3|Via Attilio Mori|Civici 36 - 42 - 16
+2|Via Chiassi|Piazza Bazzani - 80 - 82
+6|Piazzale Vittorio Nodari Pesenti|Parcheggio
+1|Via Porto|Civico 4
+1|Via Concezione|Civico 27
+1|Via Portazzolo|Civico 9
+5|Viale Mincio|Nessun civico
+1|Via Valsesia|Civico 33
+1|Via Mario Cardone|Civico 14
+6|Parcheggio Anconetta|Parcheggio
+1|Via Santa Caterina|Civico 8
+3|Via Gradaro|Civici 1 - 5B
+2|Via Santi Martiri|Civico 3
+1|Via San Giorgio|Civico 16
+2|Via Ivanohe Bonomi|Civici 2B - 6
+2|Via Mutilati e Caduti del Lavoro|Civico 1
+1|Piazza San Giovanni|Civico 7
+2|Piazza Carlo d'Arco|Civico 7/8
+1|Piazza Seminario|Parcheggio
+1|Via Accademia|Civico 48
+2|Via Pietro Fortunato Calvi|Civici 83 - 85 - 87A
+1|Via Corrado|Civico 48
+6|Corso Vittorio Emanuele II|Civici 28 - 37 - 39 - 57 - 69/71 - 90
+2|Via Chiassi|Civici 24 - 28 - 28A
+2|Via Carlo Poma|Civici 22 - 36
+3|Via Principe Amedeo|Civico 23
+4|Via Madonna dell'Orto|Civici 1 - 2
+3|Via Giuseppe Mazzini|Civici 3 - 15A
+1|Via Isabella d'Este|Civico 31
+3|Via Pietro Frattini|Civici 7 - 60
+3|Via Achille Guerrieri Gonzaga|Civico 10
+2|Via Lorenzo Gandolfo|Civici 11 - 13
+2|Piazza Sordello|Civico 16/17
+1|Via Angelo Scarsellini|Civico 4
+3|Via Pomponazzo|Civici 58/60 - 27 - 22
+2|Piazza Arturo Viterbi|Civico 1
+1|Via Solferino e San Martino|Civico 11A/13
+3|Viale Mincio|Nessun civico
+3|Via Giulio Romano|Civici 4/6 - 13 - 52/58
+9|Piazza Virgiliana|Civici 18 - 19 - 24B - 25 - 55/56
+1|Piazza dei Filippini|Parcheggio
+1|Piazza San Leonardo|Civico 10
+1|Piazza Canonica San Pietro|Civico 5
+1|Via Dario Tassoni|Civico 13
+1|Via Virgilio|Civico 4
+2|Via Finzi|Civici 5 - 7
+3|Via Cavour|Civici 13 - 35
+1|Piazza Arche|Civico 5
+2|Via Domenico Fernelli|Civici 14 - 20
+1|Via dell'Arco|Civico 6
+3|Via Ippolito Nievo|Civici 8 - 30
+1|Via Bartolomeo Grazioli|Civico 30A
+1|Via Roberto Ardigò|Civici 16 e 18
+1|Piazza Gasometro|Civico 1
+2|Piazza Giovanni Bertazzolo|Civici 8 - 10
+2|Via Giovanni Bertani|Civici 10 - 12
+2|Via Filippo Corridoni|Civici 1 - 17
+1|Via Pastro|Civico 6
+1|Via Guglielmo Oberdan|Civico 23
+1|Via Gilberto Govi|Civico 21
+1|Via Arrivabene|Civico 25C
+1|Via Bruno Buozzi|Civico 3
+1|Piazza Virgiliana|Parcheggio
+1|Via Massari|Civico 9
+1|Vicolo Sottoriva|Civico 9
+1|Via San Egidio|Civico 8
+1|Via Fratelli Bandiera|Civico 38
+2|Via Alberto Mario|Civico 7/9
+1|Piazza 80° Fanteria|Civico 1
+1|Via Aldo Moro|Civico 5/7
+4|Via Tito Speri|Civici 25 - 27 - 33 - 33C
+1|Via Giosuè Carducci|Civico 16/16A
+1|Via Bernardo de Canal|Civico 9
+1|Via Pero|Civico 8/10
+1|Via Bellalancia|Civico 1
+1|Via Achille Sacchi|Civico 8
+12|Viale Fiume|Civici 5 - 2B/2C - 8A - 11 - 49 - 18 - 59 - 25
+1|Viale Leonardo da Vinci|Civico 7
+2|Via Alessandro Manzoni|Civici 11 - 13
+5|Viale Vittorio Alfieri|Civici 3 - 18
+1|Largo Francesco Petrarca|Civico 2
+1|Viale Ugo Foscolo|Civico 2
+2|Piazzale Michelangelo|Civico 18 - 1
+2|Viale Galileo Galilei|Civico 2
+2|Viale Hermada|Civici 1A - 4
+1|Viale Carso|Civico 6
+3|Viale Sabotino|Civici 4 - 8 - 12
+5|Piazza de Gasperi|Civici 3 - 6A/8 - 11/13
+1|Viale Ortigara|Civico 1
+1|Viale Don Luigi Sturzo|Civico 4/6
+5|Viale Gorizia|Civici 12/14A - 17 - 17A - 21
+2|Piazzale Antonio Gramsci|Civico 2 - 14
+5|Viale Oslavia|Civici 1B - 2 - 3 - 3A - 10
+2|Viale Divisione Acqui|Civici 7 - 10
+1|Viale Montenero|Civico 14
+2|Viale Parilla|Civici 3 - 4
+5|Viale Gobio|Civico 3 - 8 - 17
+1|Piazza d'Acquisto|Civico 10
+6|Viale Brigata Mantova|Civici 1 - 4 - 10 - 17
+4|Viale Luigi Vaschi|Civico 1 - 12 - 12A
+3|Viale Partigiani|Civici 1 - 25 - 39
+3|Via Fratelli Rosselli|Civici 5 - 6/8
+3|Viale Erasmo Boschetti|Civico 1
+5|Via Generale Tellera|Civici 6 - 8 - 10A - 12 - 14
+1|Viale Montello|Civico 17
+1|Via Stefano Bettinelli|Civico 4A/6
+1|Piazzale Don Leoni|Civico 13B
+4|Via Tione|Civico 3
+2|Viale Monte Grappa|Civici 11 - 24
+2|Piazza Cesare Mozzarelli|Civici 6/7 - 9/10
+5|Viale Salvador Allende|Civici 2/4 - 6/8 - 23/25 - 31/33
+7|Via Leopoldo Camillo Volta|Civici 1 - 5 - 7 - 9A - 10B - 12 - 17
+5|Via Ludovico Grossi|Civici 2/4 - 3/3A - 5 - 46 - parcheggio
+1|Via Giuseppe Scalarini|Civico 6
+5|Strada Diga Masetti|Civico 24 - 1F - 1G - 5
+5|Via Mozart|Civici 2 - 12 - 25 - 27 - 29
+5|Via Ludovico Ariosto|Civici 22 - 49/53 - 2B - 63
+4|Via Gianbattista Visi|Civici 5 - 46 - 59
+5|Piazzale Montelungo|Parcheggio
+1|Piazzale Vittorio Veneto|Civico 3
+1|Via Bartolomeo Platina|Civico 1
+9|Via Antonio Altobelli|Civici 3 - 5 - 11 - 13 - parcheggio
+7|Via Pietro Nenni|Civici 2 - 8 - 12
+3|Via Ilaria Alpi|Civici 1 - 5
+1|Via Don Maurizio Maraglio|Civico 4
+1|Via Achille Loria|Civico 2
+1|Via Charleville|Civico 1
+3|Via Nevers|Civico 2A - 5B - 5D
+45|Strada Lago Paiolo|Ospedale Nuovo
+4|Viale Pompilio|Civici 21 - 33 - 37A - 38
+4|Via Aliano Bracci|Civici 13 - 15 - 31 - 33
+1|Via Ernesto Soncini|Civico 1
+1|Piazza Puskin|Parcheggio
+5|Viale Europa|Civici 29/31 - 43
+1|Via Azuchi|Parcheggio
+1|Via Bolzano|Civico 22
+6|Viale Lombardia|Civici 11/13/15 - 12
+1|Viale Marche|Civico 19
+1|Viale Lazio|Civico 9
+5|Via Juvara|Civici 16/20 - 46A - 52
+7|Viale Veneto|Civici 1B/1C - 13B - 17B - 23A/25A
+4|Viale Valle d'Aosta|Civici 1 - 4 - 14
+2|Piazza Porta Giulia|Civico 1
+1|Piazza Felice Giuseppe Tolazzi|Civico 1
+1|Via Pietro Zanardi|Civico 16
+1|Strada Cimitero Frassino|Parcheggio
+1|Via del Vivaio|Civico 4
+4|Via Maria Goia|Civici 11 - 25 - Parcheggio
+1|Via Riccardo Lombardi|Civico 7
+3|Via Piero Calamandrei|Civici 2 - 7
+3|Via Nilde Jotti|Civico 23 - Parcheggi
+6|Via Sandro Pertini|Civici 1 - 3 - 4 - 10
+2|Via Giuseppe Taliercio|Civico 3
+2|Viale 7 Dicembre|Civico 3
+2|Viale Monsignor Luigi Martini|Tra il civico 11 e 15
+2|Via Rinaldo Mantovano|Civico 4B - 10/10A
+1|Via Pasquale Miglioretti|Civico 29A
+2|Via Imre Nagy|Civico 7
+7|Piazzale Martin Luther King|Civico 3
+11|Piazzetta Gaetano Filangeri|Parcheggio
+6|Piazzale Alberto Levoni|Civici 7/8 - 9
+8|Piazzale Sandro Bottoli|Civici 2/3 - 6
+2|Via Renzo Zanellini|Civico 1
+12|Via Pietro Verri|Civici 5 - 35
+2|Via Salvatore Cognetti de Martiis|Parcheggio
+16|Piazzale Ada Negri|Parcheggio
+2|Via Cesare Pavese|Tra il civico 31 e 41
+4|Piazzale Giuseppe Piubello|Parcheggio
+6|Via Giorgio Gaber|Parcheggio
+3|Via Fabrizio de Andrè|Parcheggio
+4|Via Rino Gaetano|Civici 18/20 - 26 - 21
+1|Strada Spolverina|Civico 1
+1|Via Carlo Alberto dalla Chiesa|Parcheggio
+1|Via Don Giuseppe Puglisi|Parcheggio
+1|Via San Padre Pio|Civico 14
+4|Via Paolo Borsellino|Civici 1 - 5B - 12 - 17A
+2|Via Giovanni Falcone|Civici 16 - 22
+2|Strada Circonvallazione Sud|Civico 78A
+1|Via Franco Cesana|Civico 2
+4|Via Cremona|Cimitero
+1|Viale Learco Guerra|Civico 3A
+2|Viale Piave|Civico 10 - 22B
+1|Via Piero Gobetti|Civico 6
+2|Via Gaetano Salvemini|Civici 6 - 6A
+2|Via Giovanni Giolitti|Civico 2
+1|Via Maria Montessori|Civico 18A
+2|Largo Primo Maggio|fronte civico 11
+1|Via Caduti di Via Fani|Civico 4
+1|Via Paolo Bentivoglio|Civico 10
+3|Via Carlo Goldoni|Civici 4 - 8 - 10
+1|Via San Michele|Civico 1C
+3|Via degli Spalti|Civici 7 - 13A - 50
+2|Viale Asiago|Civici 2A - 10
+2|Viale Podgora|Civici 2A - 16
+1|Viale Pasubio|Civico 29
+2|Viale Toscana|Civico 6B
+1|Via Cesare Boldrini|Civico 25
+2|Strada Gambarara|Civici 21A - 57A
+2|Via Giorgio Susani|Civici 3 - 21
+1|Via Medaglie d'Oro|Civico 8
+4|Piazzale Ragazzi del '99|Area Parcheggio
+2|Via Pietro Torelli|Civici 8 - 14
+2|Viale Belgioioso|Civici 6 - 10
+2|Via Luigi Tenco|Civico 2
+1|Via Po|Civico 7
+1|Via Cadore|Civico 23
+2|Strada Formigosa|Civici 27B - 37
+2|Piazza Armando Diaz|Civici 2A - 34B
+3|Via Primaticcio|Area Parcheggio
+1|Via Campi|Civico 6
+1|Via Amendola|Civico 13
+1|Viale Piemonte|Civico 21
+1|Piazza Cavallotti|Civico 9
+1|Via delle Fornaci|Civico 11
+2|Via Umberto Terracini|Civico 1
+2|Via Bartolomeo Stefani|Civici 1 - 8
+1|Via Federigo Amadei|Civico 10A"""
