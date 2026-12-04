@@ -1,0 +1,164 @@
+{
+ "0": {
+  "lat": 46.1622814,
+  "lon": 13.2122377,
+  "tipo": "Street",
+  "score": 9.7698020935,
+  "comune": "Tricesimo",
+  "via": "Piazza Giuseppe Ellero",
+  "civico": null
+ },
+ "1": {
+  "lat": 46.1622814,
+  "lon": 13.2122377,
+  "tipo": "Street",
+  "score": 9.7698020935,
+  "comune": "Tricesimo",
+  "via": "Piazza Giuseppe Ellero",
+  "civico": null
+ },
+ "2": {
+  "lat": 46.1622814,
+  "lon": 13.2122377,
+  "tipo": "Street",
+  "score": 9.7698020935,
+  "comune": "Tricesimo",
+  "via": "Piazza Giuseppe Ellero",
+  "civico": null
+ },
+ "3": {
+  "lat": 46.1612314,
+  "lon": 13.2122917,
+  "tipo": "Street",
+  "score": 9.7698020935,
+  "comune": "Tricesimo",
+  "via": "Piazza Giuseppe Garibaldi",
+  "civico": null
+ },
+ "4": {
+  "lat": 46.1605457,
+  "lon": 13.2137878,
+  "tipo": "Street",
+  "score": 12.441693306,
+  "comune": "Tricesimo",
+  "via": "Via Armando Diaz",
+  "civico": null
+ },
+ "5": {
+  "lat": 46.1596686,
+  "lon": 13.215136,
+  "tipo": "Street",
+  "score": 10.22519207,
+  "comune": "Tricesimo",
+  "via": "Via Carnelutti",
+  "civico": null
+ },
+ "6": {
+  "lat": 46.1593472,
+  "lon": 13.2127256,
+  "tipo": "Street",
+  "score": 9.7698020935,
+  "comune": "Tricesimo",
+  "via": "Piazza Giuseppe Verdi",
+  "civico": null
+ },
+ "7": {
+  "lat": 46.1642051,
+  "lon": 13.211323,
+  "tipo": "Street",
+  "score": 12.441693306,
+  "comune": "Tricesimo",
+  "via": "Via dei Caduti",
+  "civico": null
+ },
+ "8": {
+  "lat": 46.1610657,
+  "lon": 13.2052771,
+  "tipo": "Street",
+  "score": 12.441693306,
+  "comune": "Tricesimo",
+  "via": "Via San Francesco",
+  "civico": null
+ },
+ "9": {
+  "lat": 46.158345,
+  "lon": 13.2125888,
+  "tipo": "Street",
+  "score": 9.5162506104,
+  "comune": "Tricesimo",
+  "via": "Via Monsignor Pittini",
+  "civico": null
+ },
+ "10": {
+  "lat": 46.158345,
+  "lon": 13.2125888,
+  "tipo": "Street",
+  "score": 9.5162506104,
+  "comune": "Tricesimo",
+  "via": "Via Monsignor Pittini",
+  "civico": null
+ },
+ "11": {
+  "lat": 46.1603171,
+  "lon": 13.2154733,
+  "tipo": "Street",
+  "score": 10.22519207,
+  "comune": "Tricesimo",
+  "via": "Piazza Libertà",
+  "civico": null
+ },
+ "12": {
+  "lat": 46.1642047,
+  "lon": 13.2155972,
+  "tipo": "Street",
+  "score": 7.2157878876,
+  "comune": "Tricesimo",
+  "via": "Via della Pompa",
+  "civico": null
+ },
+ "13": {
+  "lat": 46.158585,
+  "lon": 13.224236,
+  "tipo": "Street",
+  "score": 12.441693306,
+  "comune": "Tricesimo",
+  "via": "Via dei Carpini",
+  "civico": null
+ },
+ "14": {
+  "lat": 46.1609955,
+  "lon": 13.2192529,
+  "tipo": "Street",
+  "score": 12.441693306,
+  "comune": "Tricesimo",
+  "via": "Via Europa Unita",
+  "civico": null
+ },
+ "15": {
+  "lat": 46.1601325,
+  "lon": 13.2181307,
+  "tipo": "Street",
+  "score": 12.3764762878,
+  "comune": "Tricesimo",
+  "via": "Piazzale San Giovanni Bosco",
+  "civico": null
+ },
+ "16": {
+  "lat": 41.936871,
+  "lon": 13.6868961,
+  "tipo": "Street",
+  "score": 4.5216622353,
+  "comune": "Lecce nei Marsi",
+  "via": "Via Scuola Media",
+  "civico": null
+ },
+ "17": {
+  "lat": 46.1613869,
+  "lon": 13.2230943,
+  "tipo": "Street",
+  "score": 10.22519207,
+  "comune": "Tricesimo",
+  "via": "Piazza Adorgnano",
+  "civico": null
+ }
+}
