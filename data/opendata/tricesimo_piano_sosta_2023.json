@@ -1,0 +1,174 @@
+{
+ "record": [
+  {
+   "osm_id": "opendata:tricesimo:0",
+   "lat": 46.1622814,
+   "lon": 13.2122377,
+   "tipo": "generico",
+   "posti": 2,
+   "indirizzo": "Piazza Giuseppe Ellero (parcheggio)",
+   "comune": "Tricesimo",
+   "note": "Dato ufficiale (Piano della sosta del Comune, 2023) · posizione approssimata sul luogo indicato: da verificare",
+   "stato": "proposto",
+   "fonte": "opendata"
+  },
+  {
+   "osm_id": "opendata:tricesimo:3",
+   "lat": 46.1612314,
+   "lon": 13.2122917,
+   "tipo": "generico",
+   "posti": 2,
+   "indirizzo": "Piazza Giuseppe Garibaldi",
+   "comune": "Tricesimo",
+   "note": "Dato ufficiale (Piano della sosta del Comune, 2023) · posizione approssimata sul luogo indicato: da verificare",
+   "stato": "proposto",
+   "fonte": "opendata"
+  },
+  {
+   "osm_id": "opendata:tricesimo:4",
+   "lat": 46.1605457,
+   "lon": 13.2137878,
+   "tipo": "generico",
+   "posti": 1,
+   "indirizzo": "Via Armando Diaz (parcheggio)",
+   "comune": "Tricesimo",
+   "note": "Dato ufficiale (Piano della sosta del Comune, 2023) · posizione approssimata sul luogo indicato: da verificare",
+   "stato": "proposto",
+   "fonte": "opendata"
+  },
+  {
+   "osm_id": "opendata:tricesimo:5",
+   "lat": 46.1596686,
+   "lon": 13.215136,
+   "tipo": "generico",
+   "posti": 1,
+   "indirizzo": "Via Carnelutti",
+   "comune": "Tricesimo",
+   "note": "Dato ufficiale (Piano della sosta del Comune, 2023) · posizione approssimata sul luogo indicato: da verificare",
+   "stato": "proposto",
+   "fonte": "opendata"
+  },
+  {
+   "osm_id": "opendata:tricesimo:6",
+   "lat": 46.1593472,
+   "lon": 13.2127256,
+   "tipo": "generico",
+   "posti": 1,
+   "indirizzo": "Piazza Giuseppe Verdi",
+   "comune": "Tricesimo",
+   "note": "Dato ufficiale (Piano della sosta del Comune, 2023) · posizione approssimata sul luogo indicato: da verificare",
+   "stato": "proposto",
+   "fonte": "opendata"
+  },
+  {
+   "osm_id": "opendata:tricesimo:7",
+   "lat": 46.1642051,
+   "lon": 13.211323,
+   "tipo": "generico",
+   "posti": 2,
+   "indirizzo": "Via dei Caduti (parcheggio del cimitero)",
+   "comune": "Tricesimo",
+   "note": "Dato ufficiale (Piano della sosta del Comune, 2023) · posizione approssimata sul luogo indicato: da verificare",
+   "stato": "proposto",
+   "fonte": "opendata"
+  },
+  {
+   "osm_id": "opendata:tricesimo:8",
+   "lat": 46.1610657,
+   "lon": 13.2052771,
+   "tipo": "generico",
+   "posti": 1,
+   "indirizzo": "Via San Francesco",
+   "comune": "Tricesimo",
+   "note": "Dato ufficiale (Piano della sosta del Comune, 2023) · posizione approssimata sul luogo indicato: da verificare",
+   "stato": "proposto",
+   "fonte": "opendata"
+  },
+  {
+   "osm_id": "opendata:tricesimo:9",
+   "lat": 46.158345,
+   "lon": 13.2125888,
+   "tipo": "generico",
+   "posti": 2,
+   "indirizzo": "Via Monsignor Pittini (parco Falcone e Borsellino)",
+   "comune": "Tricesimo",
+   "note": "Dato ufficiale (Piano della sosta del Comune, 2023) · posizione approssimata sul luogo indicato: da verificare",
+   "stato": "proposto",
+   "fonte": "opendata"
+  },
+  {
+   "osm_id": "opendata:tricesimo:11",
+   "lat": 46.1603171,
+   "lon": 13.2154733,
+   "tipo": "generico",
+   "posti": 1,
+   "indirizzo": "Piazza Libertà",
+   "comune": "Tricesimo",
+   "note": "Dato ufficiale (Piano della sosta del Comune, 2023) · posizione approssimata sul luogo indicato: da verificare",
+   "stato": "proposto",
+   "fonte": "opendata"
+  },
+  {
+   "osm_id": "opendata:tricesimo:13",
+   "lat": 46.158585,
+   "lon": 13.224236,
+   "tipo": "generico",
+   "posti": 2,
+   "indirizzo": "Via dei Carpini",
+   "comune": "Tricesimo",
+   "note": "Dato ufficiale (Piano della sosta del Comune, 2023) · posizione approssimata sul luogo indicato: da verificare",
+   "stato": "proposto",
+   "fonte": "opendata"
+  },
+  {
+   "osm_id": "opendata:tricesimo:14",
+   "lat": 46.1609955,
+   "lon": 13.2192529,
+   "tipo": "generico",
+   "posti": 1,
+   "indirizzo": "Via Europa Unita",
+   "comune": "Tricesimo",
+   "note": "Dato ufficiale (Piano della sosta del Comune, 2023) · posizione approssimata sul luogo indicato: da verificare",
+   "stato": "proposto",
+   "fonte": "opendata"
+  },
+  {
+   "osm_id": "opendata:tricesimo:15",
+   "lat": 46.1601325,
+   "lon": 13.2181307,
+   "tipo": "generico",
+   "posti": 1,
+   "indirizzo": "Piazzale San Giovanni Bosco",
+   "comune": "Tricesimo",
+   "note": "Dato ufficiale (Piano della sosta del Comune, 2023) · posizione approssimata sul luogo indicato: da verificare",
+   "stato": "proposto",
+   "fonte": "opendata"
+  },
+  {
+   "osm_id": "opendata:tricesimo:17",
+   "lat": 46.1613869,
+   "lon": 13.2230943,
+   "tipo": "generico",
+   "posti": 2,
+   "indirizzo": "Piazza Adorgnano",
+   "comune": "Tricesimo",
+   "note": "Dato ufficiale (Piano della sosta del Comune, 2023) · posizione approssimata sul luogo indicato: da verificare",
+   "stato": "proposto",
+   "fonte": "opendata"
+  }
+ ],
+ "senza_posizione": [
+  {
+   "indirizzo": "Parcheggio interrato di Piazza Ellero, livelli -1 e -2",
+   "posti": 2
+  },
+  {
+   "indirizzo": "Slargo scuola infanzia",
+   "posti": 1
+  },
+  {
+   "indirizzo": "Area palestra e tensostruttura Scuola Media",
+   "posti": 2
+  }
+ ]
+}
