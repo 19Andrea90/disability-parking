@@ -923,6 +923,7 @@
       </div>
       <label class="field">Indirizzo<input type="text" id="e-ind" value="${esc(s.indirizzo)}"></label>
       <label class="field">Orari<input type="text" id="e-orari" value="${esc(s.orari)}"></label>
+      <label class="field">Dove si trova <small>(mostrato a tutti nella scheda, es. "Parcheggio del Municipio, accesso da Via Roma")</small><input id="e-dove" maxlength="160" value="${esc(s.dove)}"></label>
       <label class="field">Note<textarea id="e-note" rows="2">${esc(s.note)}</textarea></label>
       <div class="field two">
         <label>Segnale verticale<select id="e-seg"><option value=""${s.segnale_verticale == null ? ' selected' : ''}>Non so</option><option value="true"${s.segnale_verticale === true ? ' selected' : ''}>Sì</option><option value="false"${s.segnale_verticale === false ? ' selected' : ''}>No</option></select></label>
@@ -964,7 +965,7 @@
   function formValues() {
     const seg = $('#e-seg').value;
     return { tipo: $('#e-tipo').value, posti: +$('#e-posti').value || 1, nome: $('#e-nome').value.trim() || null, comune: $('#e-comune').value.trim() || null, indirizzo: $('#e-ind').value.trim() || null,
-      orari: $('#e-orari').value.trim() || null, note: $('#e-note').value.trim() || null, segnale_verticale: seg === '' ? null : seg === 'true', coperto: $('#e-cop').value === 'true' };
+      orari: $('#e-orari').value.trim() || null, dove: $('#e-dove').value.trim() || null, note: $('#e-note').value.trim() || null, segnale_verticale: seg === '' ? null : seg === 'true', coperto: $('#e-cop').value === 'true' };
   }
   async function save(extra) {
     const patch = Object.assign(formValues(), extra); $('#e-msg').textContent = 'Salvo…';

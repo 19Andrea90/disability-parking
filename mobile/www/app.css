@@ -107,6 +107,11 @@ body>.maplibregl-ctrl-bottom-right{position:fixed;z-index:12}
 .badges{display:flex;flex-wrap:wrap;gap:8px}
 .badges .badge{min-height:32px;padding:0 12px;font-size:0.875rem}
 #c-note{margin:0;font-size:0.9375rem}
+#c-dove{display:flex;gap:10px;align-items:flex-start;background:var(--soft);border-radius:16px;padding:12px 14px;color:var(--blu-t);font-weight:600}
+#c-dove[hidden]{display:none}
+#c-dove .ic{flex:none;margin-top:2px}
+#c-dove .eyebrow{margin:0 0 2px}
+#c-dove-t{color:var(--ink)}
 .three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
 .sec{min-height:64px;border:1px solid var(--bordo);border-radius:16px;background:var(--panel);font-size:0.875rem;font-weight:700;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px}
 .sec[aria-pressed="true"]{background:var(--giallo);border-color:var(--ink);color:var(--giallo-ink)}

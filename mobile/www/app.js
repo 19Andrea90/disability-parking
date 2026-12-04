@@ -729,6 +729,14 @@
   }
 
   // ---------- scheda del posto ----------
+  // Note tecniche d'importazione e di revisione (fonte, ordinanze, precisione della posizione, esiti automatici): restano
+  // nel database e nel pannello admin, ma nella scheda si mostrano solo le parti utili a chi cerca il posto.
+  const NOTA_TECNICA = /^(dato (ufficiale|del comune)|posizione (dal|interpolata|approssimata|del cartello)|rilievo |confermato in automatico|annullato:|rimosso:|accorpato in|ordinanz|ord\. ?n|l'elenco delle ordinanze|elenco (per via|aggiornato|\d)|censimento|controllat|approvato senza|nessuna$|nd$|q\d+\b|circoscrizione|centro$|periferia$|civico lungo la via|\d+_\d+$)/i;
+  function notaPubblica(n) {
+    return (n || '').replace(/Dato (ufficiale|del Comune)[^;·()]*\([^)]*\)[^;·]*/gi, '').replace(/\s*\((censimento|elenco)[^)]*\)/gi, '')
+      .split(/\s*[;·]\s*/).map((x) => x.trim().replace(/\.$/, '')).filter((x) => x && !NOTA_TECNICA.test(x))
+      .map((x) => x.charAt(0).toUpperCase() + x.slice(1)).join(' · ');
+  }
   function apriScheda(id) {
     const s = stalli.get(id); if (!s) return;
     const eraAperta = !!selId, prima = selId; selId = id; disegna(); trovaVia(s); if (prima !== id) traccia('scheda', { comune: s.comune || null });
@@ -740,9 +748,9 @@
     // posti degli elenchi comunali con il solo indirizzo: pin messo sulla via (o presso un punto noto) finché non viene riposizionato
     const indicativa = /posizione approssimata/i.test(s.note || '');
     if (indicativa) $('#c-badges').insertAdjacentHTML('beforeend', '<span class="badge">Posizione indicativa</span>');
-    let nota = (s.note || '').replace(/;?\s*Dato ufficiale[^;]*\(open data[^)]*\)/i, '').replace(/^Accorpato in [^.]*\.\s*/i, '')
-      .replace(/\s*[;·]?\s*posizione approssimata[^;·]*/i, '').replace(/\s*[;·]?\s*elenco per via\s*/i, '').replace(/[\s;·]+$/, '').trim();
-    if (indicativa) nota = (nota ? nota + '. ' : '') + 'Posizione indicativa: il Comune indica la via, il punto esatto non è ancora stato verificato.';
+    let nota = notaPubblica(s.note);
+    if (indicativa) nota = (nota ? nota + '. ' : '') + (/sul luogo indicato/i.test(s.note || '') ? 'Il Comune indica il luogo' : 'Il Comune indica la via') + ': il punto esatto non è ancora stato verificato.';
+    const dove = (s.dove || '').trim(); $('#c-dove').hidden = !dove; $('#c-dove-t').textContent = dove;
     $('#c-note').hidden = !nota; $('#c-note').textContent = nota ? nota.charAt(0).toUpperCase() + nota.slice(1) : '';
     $('#c-ind').hidden = !indicativa;
     $('#c-save').setAttribute('aria-pressed', salvati.has(id)); $('#c-save').querySelector('span').textContent = salvati.has(id) ? 'Salvato' : 'Salva';
