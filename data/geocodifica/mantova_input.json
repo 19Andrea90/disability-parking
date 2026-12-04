@@ -1,0 +1,1710 @@
+[
+ {
+  "id": "0_0",
+  "q": "Piazzale Antonio Gramsci, 46100 Mantova MN"
+ },
+ {
+  "id": "1_0",
+  "q": "Viale della Repubblica 2, 46100 Mantova MN"
+ },
+ {
+  "id": "1_1",
+  "q": "Viale della Repubblica 2E, 46100 Mantova MN"
+ },
+ {
+  "id": "1_2",
+  "q": "Viale della Repubblica 2F, 46100 Mantova MN"
+ },
+ {
+  "id": "1_3",
+  "q": "Viale della Repubblica 2H, 46100 Mantova MN"
+ },
+ {
+  "id": "1_4",
+  "q": "Viale della Repubblica 4, 46100 Mantova MN"
+ },
+ {
+  "id": "1_5",
+  "q": "Viale della Repubblica 6, 46100 Mantova MN"
+ },
+ {
+  "id": "1_6",
+  "q": "Viale della Repubblica 8, 46100 Mantova MN"
+ },
+ {
+  "id": "1_7",
+  "q": "Viale della Repubblica 10, 46100 Mantova MN"
+ },
+ {
+  "id": "1_8",
+  "q": "Viale della Repubblica 12, 46100 Mantova MN"
+ },
+ {
+  "id": "2_0",
+  "q": "Viale Isonzo 14, 46100 Mantova MN"
+ },
+ {
+  "id": "3_0",
+  "q": "Piazzale Porta Cerese, 46100 Mantova MN"
+ },
+ {
+  "id": "4_0",
+  "q": "Viale Risorgimento 18, 46100 Mantova MN"
+ },
+ {
+  "id": "4_1",
+  "q": "Viale Risorgimento 36, 46100 Mantova MN"
+ },
+ {
+  "id": "4_2",
+  "q": "Viale Risorgimento 88, 46100 Mantova MN"
+ },
+ {
+  "id": "4_3",
+  "q": "Viale Risorgimento 112, 46100 Mantova MN"
+ },
+ {
+  "id": "4_4",
+  "q": "Viale Risorgimento 17B, 46100 Mantova MN"
+ },
+ {
+  "id": "4_5",
+  "q": "Viale Risorgimento 21A, 46100 Mantova MN"
+ },
+ {
+  "id": "5_0",
+  "q": "Via Jacopo Daino 2, 46100 Mantova MN"
+ },
+ {
+  "id": "6_0",
+  "q": "Via Andrea da Schivenoglia 2, 46100 Mantova MN"
+ },
+ {
+  "id": "7_0",
+  "q": "Via Cappadocia 2, 46100 Mantova MN"
+ },
+ {
+  "id": "8_0",
+  "q": "Via Cecil Greyson 16, 46100 Mantova MN"
+ },
+ {
+  "id": "8_1",
+  "q": "Via Cecil Greyson 20, 46100 Mantova MN"
+ },
+ {
+  "id": "9_0",
+  "q": "Via Santa Marta 12, 46100 Mantova MN"
+ },
+ {
+  "id": "10_0",
+  "q": "Via Gombrich 2, 46100 Mantova MN"
+ },
+ {
+  "id": "11_0",
+  "q": "Piazza Porta Mulina, 46100 Mantova MN"
+ },
+ {
+  "id": "12_0",
+  "q": "Via della Conciliazione 54, 46100 Mantova MN"
+ },
+ {
+  "id": "12_1",
+  "q": "Via della Conciliazione 39, 46100 Mantova MN"
+ },
+ {
+  "id": "12_2",
+  "q": "Via della Conciliazione 33B, 46100 Mantova MN"
+ },
+ {
+  "id": "13_0",
+  "q": "Via Montanara e Curtatone 24, 46100 Mantova MN"
+ },
+ {
+  "id": "13_1",
+  "q": "Via Montanara e Curtatone 97A, 46100 Mantova MN"
+ },
+ {
+  "id": "13_2",
+  "q": "Via Montanara e Curtatone 61, 46100 Mantova MN"
+ },
+ {
+  "id": "14_0",
+  "q": "Via Enrico Dugoni 13, 46100 Mantova MN"
+ },
+ {
+  "id": "14_1",
+  "q": "Via Enrico Dugoni 3, 46100 Mantova MN"
+ },
+ {
+  "id": "15_0",
+  "q": "Piazzale Antonio Gramsci, 46100 Mantova MN"
+ },
+ {
+  "id": "16_0",
+  "q": "Via delle Rimembranze 2, 46100 Mantova MN"
+ },
+ {
+  "id": "17_0",
+  "q": "Via Fratelli Grioli 44, 46100 Mantova MN"
+ },
+ {
+  "id": "18_0",
+  "q": "Piazza Anconetta 3, 46100 Mantova MN"
+ },
+ {
+  "id": "18_1",
+  "q": "Piazza Anconetta 16, 46100 Mantova MN"
+ },
+ {
+  "id": "19_0",
+  "q": "Via Gaetano Benzoni 32, 46100 Mantova MN"
+ },
+ {
+  "id": "19_1",
+  "q": "Via Gaetano Benzoni 42, 46100 Mantova MN"
+ },
+ {
+  "id": "20_0",
+  "q": "Corso Giuseppe Garibaldi 26, 46100 Mantova MN"
+ },
+ {
+  "id": "20_1",
+  "q": "Corso Giuseppe Garibaldi 48, 46100 Mantova MN"
+ },
+ {
+  "id": "20_2",
+  "q": "Corso Giuseppe Garibaldi 127, 46100 Mantova MN"
+ },
+ {
+  "id": "20_3",
+  "q": "Corso Giuseppe Garibaldi 93, 46100 Mantova MN"
+ },
+ {
+  "id": "21_0",
+  "q": "Via Giovanni Acerbi 4, 46100 Mantova MN"
+ },
+ {
+  "id": "21_1",
+  "q": "Via Giovanni Acerbi 32, 46100 Mantova MN"
+ },
+ {
+  "id": "22_0",
+  "q": "Via Nazario Sauro 16A, 46100 Mantova MN"
+ },
+ {
+  "id": "22_1",
+  "q": "Via Nazario Sauro 41, 46100 Mantova MN"
+ },
+ {
+  "id": "22_2",
+  "q": "Via Nazario Sauro 39, 46100 Mantova MN"
+ },
+ {
+  "id": "23_0",
+  "q": "Via Giuseppina Rippa 1, 46100 Mantova MN"
+ },
+ {
+  "id": "23_1",
+  "q": "Via Giuseppina Rippa 5, 46100 Mantova MN"
+ },
+ {
+  "id": "24_0",
+  "q": "Via Vittorino da Feltre 1, 46100 Mantova MN"
+ },
+ {
+  "id": "24_1",
+  "q": "Via Vittorino da Feltre 63, 46100 Mantova MN"
+ },
+ {
+  "id": "25_0",
+  "q": "Via Attilio Mori 36, 46100 Mantova MN"
+ },
+ {
+  "id": "25_1",
+  "q": "Via Attilio Mori 42, 46100 Mantova MN"
+ },
+ {
+  "id": "25_2",
+  "q": "Via Attilio Mori 16, 46100 Mantova MN"
+ },
+ {
+  "id": "26_0",
+  "q": "Via Chiassi 80, 46100 Mantova MN"
+ },
+ {
+  "id": "26_1",
+  "q": "Via Chiassi 82, 46100 Mantova MN"
+ },
+ {
+  "id": "27_0",
+  "q": "Piazzale Vittorio Nodari Pesenti, 46100 Mantova MN"
+ },
+ {
+  "id": "28_0",
+  "q": "Via Porto 4, 46100 Mantova MN"
+ },
+ {
+  "id": "29_0",
+  "q": "Via Concezione 27, 46100 Mantova MN"
+ },
+ {
+  "id": "30_0",
+  "q": "Via Portazzolo 9, 46100 Mantova MN"
+ },
+ {
+  "id": "31_0",
+  "q": "Viale Mincio, 46100 Mantova MN"
+ },
+ {
+  "id": "32_0",
+  "q": "Via Valsesia 33, 46100 Mantova MN"
+ },
+ {
+  "id": "33_0",
+  "q": "Via Mario Cardone 14, 46100 Mantova MN"
+ },
+ {
+  "id": "34_0",
+  "q": "Parcheggio Anconetta, 46100 Mantova MN"
+ },
+ {
+  "id": "35_0",
+  "q": "Via Santa Caterina 8, 46100 Mantova MN"
+ },
+ {
+  "id": "36_0",
+  "q": "Via Gradaro 1, 46100 Mantova MN"
+ },
+ {
+  "id": "36_1",
+  "q": "Via Gradaro 5B, 46100 Mantova MN"
+ },
+ {
+  "id": "37_0",
+  "q": "Via Santi Martiri 3, 46100 Mantova MN"
+ },
+ {
+  "id": "38_0",
+  "q": "Via San Giorgio 16, 46100 Mantova MN"
+ },
+ {
+  "id": "39_0",
+  "q": "Via Ivanohe Bonomi 2B, 46100 Mantova MN"
+ },
+ {
+  "id": "39_1",
+  "q": "Via Ivanohe Bonomi 6, 46100 Mantova MN"
+ },
+ {
+  "id": "40_0",
+  "q": "Via Mutilati e Caduti del Lavoro 1, 46100 Mantova MN"
+ },
+ {
+  "id": "41_0",
+  "q": "Piazza San Giovanni 7, 46100 Mantova MN"
+ },
+ {
+  "id": "42_0",
+  "q": "Piazza Carlo d'Arco 7, 46100 Mantova MN"
+ },
+ {
+  "id": "43_0",
+  "q": "Piazza Seminario, 46100 Mantova MN"
+ },
+ {
+  "id": "44_0",
+  "q": "Via Accademia 48, 46100 Mantova MN"
+ },
+ {
+  "id": "45_0",
+  "q": "Via Pietro Fortunato Calvi 83, 46100 Mantova MN"
+ },
+ {
+  "id": "45_1",
+  "q": "Via Pietro Fortunato Calvi 85, 46100 Mantova MN"
+ },
+ {
+  "id": "45_2",
+  "q": "Via Pietro Fortunato Calvi 87A, 46100 Mantova MN"
+ },
+ {
+  "id": "46_0",
+  "q": "Via Corrado 48, 46100 Mantova MN"
+ },
+ {
+  "id": "47_0",
+  "q": "Corso Vittorio Emanuele II 28, 46100 Mantova MN"
+ },
+ {
+  "id": "47_1",
+  "q": "Corso Vittorio Emanuele II 37, 46100 Mantova MN"
+ },
+ {
+  "id": "47_2",
+  "q": "Corso Vittorio Emanuele II 39, 46100 Mantova MN"
+ },
+ {
+  "id": "47_3",
+  "q": "Corso Vittorio Emanuele II 57, 46100 Mantova MN"
+ },
+ {
+  "id": "47_4",
+  "q": "Corso Vittorio Emanuele II 69, 46100 Mantova MN"
+ },
+ {
+  "id": "47_5",
+  "q": "Corso Vittorio Emanuele II 90, 46100 Mantova MN"
+ },
+ {
+  "id": "48_0",
+  "q": "Via Chiassi 24, 46100 Mantova MN"
+ },
+ {
+  "id": "48_1",
+  "q": "Via Chiassi 28, 46100 Mantova MN"
+ },
+ {
+  "id": "48_2",
+  "q": "Via Chiassi 28A, 46100 Mantova MN"
+ },
+ {
+  "id": "49_0",
+  "q": "Via Carlo Poma 22, 46100 Mantova MN"
+ },
+ {
+  "id": "49_1",
+  "q": "Via Carlo Poma 36, 46100 Mantova MN"
+ },
+ {
+  "id": "50_0",
+  "q": "Via Principe Amedeo 23, 46100 Mantova MN"
+ },
+ {
+  "id": "51_0",
+  "q": "Via Madonna dell'Orto 1, 46100 Mantova MN"
+ },
+ {
+  "id": "51_1",
+  "q": "Via Madonna dell'Orto 2, 46100 Mantova MN"
+ },
+ {
+  "id": "52_0",
+  "q": "Via Giuseppe Mazzini 3, 46100 Mantova MN"
+ },
+ {
+  "id": "52_1",
+  "q": "Via Giuseppe Mazzini 15A, 46100 Mantova MN"
+ },
+ {
+  "id": "53_0",
+  "q": "Via Isabella d'Este 31, 46100 Mantova MN"
+ },
+ {
+  "id": "54_0",
+  "q": "Via Pietro Frattini 7, 46100 Mantova MN"
+ },
+ {
+  "id": "54_1",
+  "q": "Via Pietro Frattini 60, 46100 Mantova MN"
+ },
+ {
+  "id": "55_0",
+  "q": "Via Achille Guerrieri Gonzaga 10, 46100 Mantova MN"
+ },
+ {
+  "id": "56_0",
+  "q": "Via Lorenzo Gandolfo 11, 46100 Mantova MN"
+ },
+ {
+  "id": "56_1",
+  "q": "Via Lorenzo Gandolfo 13, 46100 Mantova MN"
+ },
+ {
+  "id": "57_0",
+  "q": "Piazza Sordello 16, 46100 Mantova MN"
+ },
+ {
+  "id": "58_0",
+  "q": "Via Angelo Scarsellini 4, 46100 Mantova MN"
+ },
+ {
+  "id": "59_0",
+  "q": "Via Pomponazzo 58, 46100 Mantova MN"
+ },
+ {
+  "id": "59_1",
+  "q": "Via Pomponazzo 27, 46100 Mantova MN"
+ },
+ {
+  "id": "59_2",
+  "q": "Via Pomponazzo 22, 46100 Mantova MN"
+ },
+ {
+  "id": "60_0",
+  "q": "Piazza Arturo Viterbi 1, 46100 Mantova MN"
+ },
+ {
+  "id": "61_0",
+  "q": "Via Solferino e San Martino 11A, 46100 Mantova MN"
+ },
+ {
+  "id": "62_0",
+  "q": "Viale Mincio, 46100 Mantova MN"
+ },
+ {
+  "id": "63_0",
+  "q": "Via Giulio Romano 4, 46100 Mantova MN"
+ },
+ {
+  "id": "63_1",
+  "q": "Via Giulio Romano 13, 46100 Mantova MN"
+ },
+ {
+  "id": "63_2",
+  "q": "Via Giulio Romano 52, 46100 Mantova MN"
+ },
+ {
+  "id": "64_0",
+  "q": "Piazza Virgiliana 18, 46100 Mantova MN"
+ },
+ {
+  "id": "64_1",
+  "q": "Piazza Virgiliana 19, 46100 Mantova MN"
+ },
+ {
+  "id": "64_2",
+  "q": "Piazza Virgiliana 24B, 46100 Mantova MN"
+ },
+ {
+  "id": "64_3",
+  "q": "Piazza Virgiliana 25, 46100 Mantova MN"
+ },
+ {
+  "id": "64_4",
+  "q": "Piazza Virgiliana 55, 46100 Mantova MN"
+ },
+ {
+  "id": "65_0",
+  "q": "Piazza dei Filippini, 46100 Mantova MN"
+ },
+ {
+  "id": "66_0",
+  "q": "Piazza San Leonardo 10, 46100 Mantova MN"
+ },
+ {
+  "id": "67_0",
+  "q": "Piazza Canonica San Pietro 5, 46100 Mantova MN"
+ },
+ {
+  "id": "68_0",
+  "q": "Via Dario Tassoni 13, 46100 Mantova MN"
+ },
+ {
+  "id": "69_0",
+  "q": "Via Virgilio 4, 46100 Mantova MN"
+ },
+ {
+  "id": "70_0",
+  "q": "Via Finzi 5, 46100 Mantova MN"
+ },
+ {
+  "id": "70_1",
+  "q": "Via Finzi 7, 46100 Mantova MN"
+ },
+ {
+  "id": "71_0",
+  "q": "Via Cavour 13, 46100 Mantova MN"
+ },
+ {
+  "id": "71_1",
+  "q": "Via Cavour 35, 46100 Mantova MN"
+ },
+ {
+  "id": "72_0",
+  "q": "Piazza Arche 5, 46100 Mantova MN"
+ },
+ {
+  "id": "73_0",
+  "q": "Via Domenico Fernelli 14, 46100 Mantova MN"
+ },
+ {
+  "id": "73_1",
+  "q": "Via Domenico Fernelli 20, 46100 Mantova MN"
+ },
+ {
+  "id": "74_0",
+  "q": "Via dell'Arco 6, 46100 Mantova MN"
+ },
+ {
+  "id": "75_0",
+  "q": "Via Ippolito Nievo 8, 46100 Mantova MN"
+ },
+ {
+  "id": "75_1",
+  "q": "Via Ippolito Nievo 30, 46100 Mantova MN"
+ },
+ {
+  "id": "76_0",
+  "q": "Via Bartolomeo Grazioli 30A, 46100 Mantova MN"
+ },
+ {
+  "id": "77_0",
+  "q": "Via Roberto Ardigò 16, 46100 Mantova MN"
+ },
+ {
+  "id": "77_1",
+  "q": "Via Roberto Ardigò 18, 46100 Mantova MN"
+ },
+ {
+  "id": "78_0",
+  "q": "Piazza Gasometro 1, 46100 Mantova MN"
+ },
+ {
+  "id": "79_0",
+  "q": "Piazza Giovanni Bertazzolo 8, 46100 Mantova MN"
+ },
+ {
+  "id": "79_1",
+  "q": "Piazza Giovanni Bertazzolo 10, 46100 Mantova MN"
+ },
+ {
+  "id": "80_0",
+  "q": "Via Giovanni Bertani 10, 46100 Mantova MN"
+ },
+ {
+  "id": "80_1",
+  "q": "Via Giovanni Bertani 12, 46100 Mantova MN"
+ },
+ {
+  "id": "81_0",
+  "q": "Via Filippo Corridoni 1, 46100 Mantova MN"
+ },
+ {
+  "id": "81_1",
+  "q": "Via Filippo Corridoni 17, 46100 Mantova MN"
+ },
+ {
+  "id": "82_0",
+  "q": "Via Pastro 6, 46100 Mantova MN"
+ },
+ {
+  "id": "83_0",
+  "q": "Via Guglielmo Oberdan 23, 46100 Mantova MN"
+ },
+ {
+  "id": "84_0",
+  "q": "Via Gilberto Govi 21, 46100 Mantova MN"
+ },
+ {
+  "id": "85_0",
+  "q": "Via Arrivabene 25C, 46100 Mantova MN"
+ },
+ {
+  "id": "86_0",
+  "q": "Via Bruno Buozzi 3, 46100 Mantova MN"
+ },
+ {
+  "id": "87_0",
+  "q": "Piazza Virgiliana, 46100 Mantova MN"
+ },
+ {
+  "id": "88_0",
+  "q": "Via Massari 9, 46100 Mantova MN"
+ },
+ {
+  "id": "89_0",
+  "q": "Vicolo Sottoriva 9, 46100 Mantova MN"
+ },
+ {
+  "id": "90_0",
+  "q": "Via San Egidio 8, 46100 Mantova MN"
+ },
+ {
+  "id": "91_0",
+  "q": "Via Fratelli Bandiera 38, 46100 Mantova MN"
+ },
+ {
+  "id": "92_0",
+  "q": "Via Alberto Mario 7, 46100 Mantova MN"
+ },
+ {
+  "id": "93_0",
+  "q": "Piazza 80° Fanteria 1, 46100 Mantova MN"
+ },
+ {
+  "id": "94_0",
+  "q": "Via Aldo Moro 5, 46100 Mantova MN"
+ },
+ {
+  "id": "95_0",
+  "q": "Via Tito Speri 25, 46100 Mantova MN"
+ },
+ {
+  "id": "95_1",
+  "q": "Via Tito Speri 27, 46100 Mantova MN"
+ },
+ {
+  "id": "95_2",
+  "q": "Via Tito Speri 33, 46100 Mantova MN"
+ },
+ {
+  "id": "95_3",
+  "q": "Via Tito Speri 33C, 46100 Mantova MN"
+ },
+ {
+  "id": "96_0",
+  "q": "Via Giosuè Carducci 16, 46100 Mantova MN"
+ },
+ {
+  "id": "97_0",
+  "q": "Via Bernardo de Canal 9, 46100 Mantova MN"
+ },
+ {
+  "id": "98_0",
+  "q": "Via Pero 8, 46100 Mantova MN"
+ },
+ {
+  "id": "99_0",
+  "q": "Via Bellalancia 1, 46100 Mantova MN"
+ },
+ {
+  "id": "100_0",
+  "q": "Via Achille Sacchi 8, 46100 Mantova MN"
+ },
+ {
+  "id": "101_0",
+  "q": "Viale Fiume 5, 46100 Mantova MN"
+ },
+ {
+  "id": "101_1",
+  "q": "Viale Fiume 2B, 46100 Mantova MN"
+ },
+ {
+  "id": "101_2",
+  "q": "Viale Fiume 8A, 46100 Mantova MN"
+ },
+ {
+  "id": "101_3",
+  "q": "Viale Fiume 11, 46100 Mantova MN"
+ },
+ {
+  "id": "101_4",
+  "q": "Viale Fiume 49, 46100 Mantova MN"
+ },
+ {
+  "id": "101_5",
+  "q": "Viale Fiume 18, 46100 Mantova MN"
+ },
+ {
+  "id": "101_6",
+  "q": "Viale Fiume 59, 46100 Mantova MN"
+ },
+ {
+  "id": "101_7",
+  "q": "Viale Fiume 25, 46100 Mantova MN"
+ },
+ {
+  "id": "102_0",
+  "q": "Viale Leonardo da Vinci 7, 46100 Mantova MN"
+ },
+ {
+  "id": "103_0",
+  "q": "Via Alessandro Manzoni 11, 46100 Mantova MN"
+ },
+ {
+  "id": "103_1",
+  "q": "Via Alessandro Manzoni 13, 46100 Mantova MN"
+ },
+ {
+  "id": "104_0",
+  "q": "Viale Vittorio Alfieri 3, 46100 Mantova MN"
+ },
+ {
+  "id": "104_1",
+  "q": "Viale Vittorio Alfieri 18, 46100 Mantova MN"
+ },
+ {
+  "id": "105_0",
+  "q": "Largo Francesco Petrarca 2, 46100 Mantova MN"
+ },
+ {
+  "id": "106_0",
+  "q": "Viale Ugo Foscolo 2, 46100 Mantova MN"
+ },
+ {
+  "id": "107_0",
+  "q": "Piazzale Michelangelo 18, 46100 Mantova MN"
+ },
+ {
+  "id": "107_1",
+  "q": "Piazzale Michelangelo 1, 46100 Mantova MN"
+ },
+ {
+  "id": "108_0",
+  "q": "Viale Galileo Galilei 2, 46100 Mantova MN"
+ },
+ {
+  "id": "109_0",
+  "q": "Viale Hermada 1A, 46100 Mantova MN"
+ },
+ {
+  "id": "109_1",
+  "q": "Viale Hermada 4, 46100 Mantova MN"
+ },
+ {
+  "id": "110_0",
+  "q": "Viale Carso 6, 46100 Mantova MN"
+ },
+ {
+  "id": "111_0",
+  "q": "Viale Sabotino 4, 46100 Mantova MN"
+ },
+ {
+  "id": "111_1",
+  "q": "Viale Sabotino 8, 46100 Mantova MN"
+ },
+ {
+  "id": "111_2",
+  "q": "Viale Sabotino 12, 46100 Mantova MN"
+ },
+ {
+  "id": "112_0",
+  "q": "Piazza de Gasperi 3, 46100 Mantova MN"
+ },
+ {
+  "id": "112_1",
+  "q": "Piazza de Gasperi 6A, 46100 Mantova MN"
+ },
+ {
+  "id": "112_2",
+  "q": "Piazza de Gasperi 11, 46100 Mantova MN"
+ },
+ {
+  "id": "113_0",
+  "q": "Viale Ortigara 1, 46100 Mantova MN"
+ },
+ {
+  "id": "114_0",
+  "q": "Viale Don Luigi Sturzo 4, 46100 Mantova MN"
+ },
+ {
+  "id": "115_0",
+  "q": "Viale Gorizia 12, 46100 Mantova MN"
+ },
+ {
+  "id": "115_1",
+  "q": "Viale Gorizia 17, 46100 Mantova MN"
+ },
+ {
+  "id": "115_2",
+  "q": "Viale Gorizia 17A, 46100 Mantova MN"
+ },
+ {
+  "id": "115_3",
+  "q": "Viale Gorizia 21, 46100 Mantova MN"
+ },
+ {
+  "id": "116_0",
+  "q": "Piazzale Antonio Gramsci 2, 46100 Mantova MN"
+ },
+ {
+  "id": "116_1",
+  "q": "Piazzale Antonio Gramsci 14, 46100 Mantova MN"
+ },
+ {
+  "id": "117_0",
+  "q": "Viale Oslavia 1B, 46100 Mantova MN"
+ },
+ {
+  "id": "117_1",
+  "q": "Viale Oslavia 2, 46100 Mantova MN"
+ },
+ {
+  "id": "117_2",
+  "q": "Viale Oslavia 3, 46100 Mantova MN"
+ },
+ {
+  "id": "117_3",
+  "q": "Viale Oslavia 3A, 46100 Mantova MN"
+ },
+ {
+  "id": "117_4",
+  "q": "Viale Oslavia 10, 46100 Mantova MN"
+ },
+ {
+  "id": "118_0",
+  "q": "Viale Divisione Acqui 7, 46100 Mantova MN"
+ },
+ {
+  "id": "118_1",
+  "q": "Viale Divisione Acqui 10, 46100 Mantova MN"
+ },
+ {
+  "id": "119_0",
+  "q": "Viale Montenero 14, 46100 Mantova MN"
+ },
+ {
+  "id": "120_0",
+  "q": "Viale Parilla 3, 46100 Mantova MN"
+ },
+ {
+  "id": "120_1",
+  "q": "Viale Parilla 4, 46100 Mantova MN"
+ },
+ {
+  "id": "121_0",
+  "q": "Viale Gobio 3, 46100 Mantova MN"
+ },
+ {
+  "id": "121_1",
+  "q": "Viale Gobio 8, 46100 Mantova MN"
+ },
+ {
+  "id": "121_2",
+  "q": "Viale Gobio 17, 46100 Mantova MN"
+ },
+ {
+  "id": "122_0",
+  "q": "Piazza d'Acquisto 10, 46100 Mantova MN"
+ },
+ {
+  "id": "123_0",
+  "q": "Viale Brigata Mantova 1, 46100 Mantova MN"
+ },
+ {
+  "id": "123_1",
+  "q": "Viale Brigata Mantova 4, 46100 Mantova MN"
+ },
+ {
+  "id": "123_2",
+  "q": "Viale Brigata Mantova 10, 46100 Mantova MN"
+ },
+ {
+  "id": "123_3",
+  "q": "Viale Brigata Mantova 17, 46100 Mantova MN"
+ },
+ {
+  "id": "124_0",
+  "q": "Viale Luigi Vaschi 1, 46100 Mantova MN"
+ },
+ {
+  "id": "124_1",
+  "q": "Viale Luigi Vaschi 12, 46100 Mantova MN"
+ },
+ {
+  "id": "124_2",
+  "q": "Viale Luigi Vaschi 12A, 46100 Mantova MN"
+ },
+ {
+  "id": "125_0",
+  "q": "Viale Partigiani 1, 46100 Mantova MN"
+ },
+ {
+  "id": "125_1",
+  "q": "Viale Partigiani 25, 46100 Mantova MN"
+ },
+ {
+  "id": "125_2",
+  "q": "Viale Partigiani 39, 46100 Mantova MN"
+ },
+ {
+  "id": "126_0",
+  "q": "Via Fratelli Rosselli 5, 46100 Mantova MN"
+ },
+ {
+  "id": "126_1",
+  "q": "Via Fratelli Rosselli 6, 46100 Mantova MN"
+ },
+ {
+  "id": "127_0",
+  "q": "Viale Erasmo Boschetti 1, 46100 Mantova MN"
+ },
+ {
+  "id": "128_0",
+  "q": "Via Generale Tellera 6, 46100 Mantova MN"
+ },
+ {
+  "id": "128_1",
+  "q": "Via Generale Tellera 8, 46100 Mantova MN"
+ },
+ {
+  "id": "128_2",
+  "q": "Via Generale Tellera 10A, 46100 Mantova MN"
+ },
+ {
+  "id": "128_3",
+  "q": "Via Generale Tellera 12, 46100 Mantova MN"
+ },
+ {
+  "id": "128_4",
+  "q": "Via Generale Tellera 14, 46100 Mantova MN"
+ },
+ {
+  "id": "129_0",
+  "q": "Viale Montello 17, 46100 Mantova MN"
+ },
+ {
+  "id": "130_0",
+  "q": "Via Stefano Bettinelli 4A, 46100 Mantova MN"
+ },
+ {
+  "id": "131_0",
+  "q": "Piazzale Don Leoni 13B, 46100 Mantova MN"
+ },
+ {
+  "id": "132_0",
+  "q": "Via Tione 3, 46100 Mantova MN"
+ },
+ {
+  "id": "133_0",
+  "q": "Viale Monte Grappa 11, 46100 Mantova MN"
+ },
+ {
+  "id": "133_1",
+  "q": "Viale Monte Grappa 24, 46100 Mantova MN"
+ },
+ {
+  "id": "134_0",
+  "q": "Piazza Cesare Mozzarelli 6, 46100 Mantova MN"
+ },
+ {
+  "id": "134_1",
+  "q": "Piazza Cesare Mozzarelli 9, 46100 Mantova MN"
+ },
+ {
+  "id": "135_0",
+  "q": "Viale Salvador Allende 2, 46100 Mantova MN"
+ },
+ {
+  "id": "135_1",
+  "q": "Viale Salvador Allende 6, 46100 Mantova MN"
+ },
+ {
+  "id": "135_2",
+  "q": "Viale Salvador Allende 23, 46100 Mantova MN"
+ },
+ {
+  "id": "135_3",
+  "q": "Viale Salvador Allende 31, 46100 Mantova MN"
+ },
+ {
+  "id": "136_0",
+  "q": "Via Leopoldo Camillo Volta 1, 46100 Mantova MN"
+ },
+ {
+  "id": "136_1",
+  "q": "Via Leopoldo Camillo Volta 5, 46100 Mantova MN"
+ },
+ {
+  "id": "136_2",
+  "q": "Via Leopoldo Camillo Volta 7, 46100 Mantova MN"
+ },
+ {
+  "id": "136_3",
+  "q": "Via Leopoldo Camillo Volta 9A, 46100 Mantova MN"
+ },
+ {
+  "id": "136_4",
+  "q": "Via Leopoldo Camillo Volta 10B, 46100 Mantova MN"
+ },
+ {
+  "id": "136_5",
+  "q": "Via Leopoldo Camillo Volta 12, 46100 Mantova MN"
+ },
+ {
+  "id": "136_6",
+  "q": "Via Leopoldo Camillo Volta 17, 46100 Mantova MN"
+ },
+ {
+  "id": "137_0",
+  "q": "Via Ludovico Grossi 2, 46100 Mantova MN"
+ },
+ {
+  "id": "137_1",
+  "q": "Via Ludovico Grossi 3, 46100 Mantova MN"
+ },
+ {
+  "id": "137_2",
+  "q": "Via Ludovico Grossi 5, 46100 Mantova MN"
+ },
+ {
+  "id": "137_3",
+  "q": "Via Ludovico Grossi 46, 46100 Mantova MN"
+ },
+ {
+  "id": "138_0",
+  "q": "Via Giuseppe Scalarini 6, 46100 Mantova MN"
+ },
+ {
+  "id": "139_0",
+  "q": "Strada Diga Masetti 24, 46100 Mantova MN"
+ },
+ {
+  "id": "139_1",
+  "q": "Strada Diga Masetti 1F, 46100 Mantova MN"
+ },
+ {
+  "id": "139_2",
+  "q": "Strada Diga Masetti 1G, 46100 Mantova MN"
+ },
+ {
+  "id": "139_3",
+  "q": "Strada Diga Masetti 5, 46100 Mantova MN"
+ },
+ {
+  "id": "140_0",
+  "q": "Via Mozart 2, 46100 Mantova MN"
+ },
+ {
+  "id": "140_1",
+  "q": "Via Mozart 12, 46100 Mantova MN"
+ },
+ {
+  "id": "140_2",
+  "q": "Via Mozart 25, 46100 Mantova MN"
+ },
+ {
+  "id": "140_3",
+  "q": "Via Mozart 27, 46100 Mantova MN"
+ },
+ {
+  "id": "140_4",
+  "q": "Via Mozart 29, 46100 Mantova MN"
+ },
+ {
+  "id": "141_0",
+  "q": "Via Ludovico Ariosto 22, 46100 Mantova MN"
+ },
+ {
+  "id": "141_1",
+  "q": "Via Ludovico Ariosto 49, 46100 Mantova MN"
+ },
+ {
+  "id": "141_2",
+  "q": "Via Ludovico Ariosto 2B, 46100 Mantova MN"
+ },
+ {
+  "id": "141_3",
+  "q": "Via Ludovico Ariosto 63, 46100 Mantova MN"
+ },
+ {
+  "id": "142_0",
+  "q": "Via Gianbattista Visi 5, 46100 Mantova MN"
+ },
+ {
+  "id": "142_1",
+  "q": "Via Gianbattista Visi 46, 46100 Mantova MN"
+ },
+ {
+  "id": "142_2",
+  "q": "Via Gianbattista Visi 59, 46100 Mantova MN"
+ },
+ {
+  "id": "143_0",
+  "q": "Piazzale Montelungo, 46100 Mantova MN"
+ },
+ {
+  "id": "144_0",
+  "q": "Piazzale Vittorio Veneto 3, 46100 Mantova MN"
+ },
+ {
+  "id": "145_0",
+  "q": "Via Bartolomeo Platina 1, 46100 Mantova MN"
+ },
+ {
+  "id": "146_0",
+  "q": "Via Antonio Altobelli 3, 46100 Mantova MN"
+ },
+ {
+  "id": "146_1",
+  "q": "Via Antonio Altobelli 5, 46100 Mantova MN"
+ },
+ {
+  "id": "146_2",
+  "q": "Via Antonio Altobelli 11, 46100 Mantova MN"
+ },
+ {
+  "id": "146_3",
+  "q": "Via Antonio Altobelli 13, 46100 Mantova MN"
+ },
+ {
+  "id": "147_0",
+  "q": "Via Pietro Nenni 2, 46100 Mantova MN"
+ },
+ {
+  "id": "147_1",
+  "q": "Via Pietro Nenni 8, 46100 Mantova MN"
+ },
+ {
+  "id": "147_2",
+  "q": "Via Pietro Nenni 12, 46100 Mantova MN"
+ },
+ {
+  "id": "148_0",
+  "q": "Via Ilaria Alpi 1, 46100 Mantova MN"
+ },
+ {
+  "id": "148_1",
+  "q": "Via Ilaria Alpi 5, 46100 Mantova MN"
+ },
+ {
+  "id": "149_0",
+  "q": "Via Don Maurizio Maraglio 4, 46100 Mantova MN"
+ },
+ {
+  "id": "150_0",
+  "q": "Via Achille Loria 2, 46100 Mantova MN"
+ },
+ {
+  "id": "151_0",
+  "q": "Via Charleville 1, 46100 Mantova MN"
+ },
+ {
+  "id": "152_0",
+  "q": "Via Nevers 2A, 46100 Mantova MN"
+ },
+ {
+  "id": "152_1",
+  "q": "Via Nevers 5B, 46100 Mantova MN"
+ },
+ {
+  "id": "152_2",
+  "q": "Via Nevers 5D, 46100 Mantova MN"
+ },
+ {
+  "id": "153_0",
+  "q": "Ospedale Carlo Poma, Strada Lago Paiolo 10, 46100 Mantova MN"
+ },
+ {
+  "id": "154_0",
+  "q": "Viale Pompilio 21, 46100 Mantova MN"
+ },
+ {
+  "id": "154_1",
+  "q": "Viale Pompilio 33, 46100 Mantova MN"
+ },
+ {
+  "id": "154_2",
+  "q": "Viale Pompilio 37A, 46100 Mantova MN"
+ },
+ {
+  "id": "154_3",
+  "q": "Viale Pompilio 38, 46100 Mantova MN"
+ },
+ {
+  "id": "155_0",
+  "q": "Via Aliano Bracci 13, 46100 Mantova MN"
+ },
+ {
+  "id": "155_1",
+  "q": "Via Aliano Bracci 15, 46100 Mantova MN"
+ },
+ {
+  "id": "155_2",
+  "q": "Via Aliano Bracci 31, 46100 Mantova MN"
+ },
+ {
+  "id": "155_3",
+  "q": "Via Aliano Bracci 33, 46100 Mantova MN"
+ },
+ {
+  "id": "156_0",
+  "q": "Via Ernesto Soncini 1, 46100 Mantova MN"
+ },
+ {
+  "id": "157_0",
+  "q": "Piazza Puskin, 46100 Mantova MN"
+ },
+ {
+  "id": "158_0",
+  "q": "Viale Europa 29, 46100 Mantova MN"
+ },
+ {
+  "id": "158_1",
+  "q": "Viale Europa 43, 46100 Mantova MN"
+ },
+ {
+  "id": "159_0",
+  "q": "Via Azuchi, 46100 Mantova MN"
+ },
+ {
+  "id": "160_0",
+  "q": "Via Bolzano 22, 46100 Mantova MN"
+ },
+ {
+  "id": "161_0",
+  "q": "Viale Lombardia 11, 46100 Mantova MN"
+ },
+ {
+  "id": "161_1",
+  "q": "Viale Lombardia 12, 46100 Mantova MN"
+ },
+ {
+  "id": "162_0",
+  "q": "Viale Marche 19, 46100 Mantova MN"
+ },
+ {
+  "id": "163_0",
+  "q": "Viale Lazio 9, 46100 Mantova MN"
+ },
+ {
+  "id": "164_0",
+  "q": "Via Juvara 16, 46100 Mantova MN"
+ },
+ {
+  "id": "164_1",
+  "q": "Via Juvara 46A, 46100 Mantova MN"
+ },
+ {
+  "id": "164_2",
+  "q": "Via Juvara 52, 46100 Mantova MN"
+ },
+ {
+  "id": "165_0",
+  "q": "Viale Veneto 1B, 46100 Mantova MN"
+ },
+ {
+  "id": "165_1",
+  "q": "Viale Veneto 13B, 46100 Mantova MN"
+ },
+ {
+  "id": "165_2",
+  "q": "Viale Veneto 17B, 46100 Mantova MN"
+ },
+ {
+  "id": "165_3",
+  "q": "Viale Veneto 23A, 46100 Mantova MN"
+ },
+ {
+  "id": "166_0",
+  "q": "Viale Valle d'Aosta 1, 46100 Mantova MN"
+ },
+ {
+  "id": "166_1",
+  "q": "Viale Valle d'Aosta 4, 46100 Mantova MN"
+ },
+ {
+  "id": "166_2",
+  "q": "Viale Valle d'Aosta 14, 46100 Mantova MN"
+ },
+ {
+  "id": "167_0",
+  "q": "Piazza Porta Giulia 1, 46100 Mantova MN"
+ },
+ {
+  "id": "168_0",
+  "q": "Piazza Felice Giuseppe Tolazzi 1, 46100 Mantova MN"
+ },
+ {
+  "id": "169_0",
+  "q": "Via Pietro Zanardi 16, 46100 Mantova MN"
+ },
+ {
+  "id": "170_0",
+  "q": "Strada Cimitero Frassino, 46100 Mantova MN"
+ },
+ {
+  "id": "171_0",
+  "q": "Via del Vivaio 4, 46100 Mantova MN"
+ },
+ {
+  "id": "172_0",
+  "q": "Via Maria Goia 11, 46100 Mantova MN"
+ },
+ {
+  "id": "172_1",
+  "q": "Via Maria Goia 25, 46100 Mantova MN"
+ },
+ {
+  "id": "173_0",
+  "q": "Via Riccardo Lombardi 7, 46100 Mantova MN"
+ },
+ {
+  "id": "174_0",
+  "q": "Via Piero Calamandrei 2, 46100 Mantova MN"
+ },
+ {
+  "id": "174_1",
+  "q": "Via Piero Calamandrei 7, 46100 Mantova MN"
+ },
+ {
+  "id": "175_0",
+  "q": "Via Nilde Jotti 23, 46100 Mantova MN"
+ },
+ {
+  "id": "176_0",
+  "q": "Via Sandro Pertini 1, 46100 Mantova MN"
+ },
+ {
+  "id": "176_1",
+  "q": "Via Sandro Pertini 3, 46100 Mantova MN"
+ },
+ {
+  "id": "176_2",
+  "q": "Via Sandro Pertini 4, 46100 Mantova MN"
+ },
+ {
+  "id": "176_3",
+  "q": "Via Sandro Pertini 10, 46100 Mantova MN"
+ },
+ {
+  "id": "177_0",
+  "q": "Via Giuseppe Taliercio 3, 46100 Mantova MN"
+ },
+ {
+  "id": "178_0",
+  "q": "Viale 7 Dicembre 3, 46100 Mantova MN"
+ },
+ {
+  "id": "179_0",
+  "q": "Viale Monsignor Luigi Martini 11, 46100 Mantova MN"
+ },
+ {
+  "id": "180_0",
+  "q": "Via Rinaldo Mantovano 4B, 46100 Mantova MN"
+ },
+ {
+  "id": "180_1",
+  "q": "Via Rinaldo Mantovano 10, 46100 Mantova MN"
+ },
+ {
+  "id": "181_0",
+  "q": "Via Pasquale Miglioretti 29A, 46100 Mantova MN"
+ },
+ {
+  "id": "182_0",
+  "q": "Via Imre Nagy 7, 46100 Mantova MN"
+ },
+ {
+  "id": "183_0",
+  "q": "Piazzale Martin Luther King 3, 46100 Mantova MN"
+ },
+ {
+  "id": "184_0",
+  "q": "Piazzetta Gaetano Filangeri, 46100 Mantova MN"
+ },
+ {
+  "id": "185_0",
+  "q": "Piazzale Alberto Levoni 7, 46100 Mantova MN"
+ },
+ {
+  "id": "185_1",
+  "q": "Piazzale Alberto Levoni 9, 46100 Mantova MN"
+ },
+ {
+  "id": "186_0",
+  "q": "Piazzale Sandro Bottoli 2, 46100 Mantova MN"
+ },
+ {
+  "id": "186_1",
+  "q": "Piazzale Sandro Bottoli 6, 46100 Mantova MN"
+ },
+ {
+  "id": "187_0",
+  "q": "Via Renzo Zanellini 1, 46100 Mantova MN"
+ },
+ {
+  "id": "188_0",
+  "q": "Via Pietro Verri 5, 46100 Mantova MN"
+ },
+ {
+  "id": "188_1",
+  "q": "Via Pietro Verri 35, 46100 Mantova MN"
+ },
+ {
+  "id": "189_0",
+  "q": "Via Salvatore Cognetti de Martiis, 46100 Mantova MN"
+ },
+ {
+  "id": "190_0",
+  "q": "Piazzale Ada Negri, 46100 Mantova MN"
+ },
+ {
+  "id": "191_0",
+  "q": "Via Cesare Pavese 31, 46100 Mantova MN"
+ },
+ {
+  "id": "192_0",
+  "q": "Piazzale Giuseppe Piubello, 46100 Mantova MN"
+ },
+ {
+  "id": "193_0",
+  "q": "Via Giorgio Gaber, 46100 Mantova MN"
+ },
+ {
+  "id": "194_0",
+  "q": "Via Fabrizio de Andrè, 46100 Mantova MN"
+ },
+ {
+  "id": "195_0",
+  "q": "Via Rino Gaetano 18, 46100 Mantova MN"
+ },
+ {
+  "id": "195_1",
+  "q": "Via Rino Gaetano 26, 46100 Mantova MN"
+ },
+ {
+  "id": "195_2",
+  "q": "Via Rino Gaetano 21, 46100 Mantova MN"
+ },
+ {
+  "id": "196_0",
+  "q": "Strada Spolverina 1, 46100 Mantova MN"
+ },
+ {
+  "id": "197_0",
+  "q": "Via Carlo Alberto dalla Chiesa, 46100 Mantova MN"
+ },
+ {
+  "id": "198_0",
+  "q": "Via Don Giuseppe Puglisi, 46100 Mantova MN"
+ },
+ {
+  "id": "199_0",
+  "q": "Via San Padre Pio 14, 46100 Mantova MN"
+ },
+ {
+  "id": "200_0",
+  "q": "Via Paolo Borsellino 1, 46100 Mantova MN"
+ },
+ {
+  "id": "200_1",
+  "q": "Via Paolo Borsellino 5B, 46100 Mantova MN"
+ },
+ {
+  "id": "200_2",
+  "q": "Via Paolo Borsellino 12, 46100 Mantova MN"
+ },
+ {
+  "id": "200_3",
+  "q": "Via Paolo Borsellino 17A, 46100 Mantova MN"
+ },
+ {
+  "id": "201_0",
+  "q": "Via Giovanni Falcone 16, 46100 Mantova MN"
+ },
+ {
+  "id": "201_1",
+  "q": "Via Giovanni Falcone 22, 46100 Mantova MN"
+ },
+ {
+  "id": "202_0",
+  "q": "Strada Circonvallazione Sud 78A, 46100 Mantova MN"
+ },
+ {
+  "id": "203_0",
+  "q": "Via Franco Cesana 2, 46100 Mantova MN"
+ },
+ {
+  "id": "204_0",
+  "q": "Cimitero, Via Cremona, 46100 Mantova MN"
+ },
+ {
+  "id": "205_0",
+  "q": "Viale Learco Guerra 3A, 46100 Mantova MN"
+ },
+ {
+  "id": "206_0",
+  "q": "Viale Piave 10, 46100 Mantova MN"
+ },
+ {
+  "id": "206_1",
+  "q": "Viale Piave 22B, 46100 Mantova MN"
+ },
+ {
+  "id": "207_0",
+  "q": "Via Piero Gobetti 6, 46100 Mantova MN"
+ },
+ {
+  "id": "208_0",
+  "q": "Via Gaetano Salvemini 6, 46100 Mantova MN"
+ },
+ {
+  "id": "208_1",
+  "q": "Via Gaetano Salvemini 6A, 46100 Mantova MN"
+ },
+ {
+  "id": "209_0",
+  "q": "Via Giovanni Giolitti 2, 46100 Mantova MN"
+ },
+ {
+  "id": "210_0",
+  "q": "Via Maria Montessori 18A, 46100 Mantova MN"
+ },
+ {
+  "id": "211_0",
+  "q": "Largo Primo Maggio 11, 46100 Mantova MN"
+ },
+ {
+  "id": "212_0",
+  "q": "Via Caduti di Via Fani 4, 46100 Mantova MN"
+ },
+ {
+  "id": "213_0",
+  "q": "Via Paolo Bentivoglio 10, 46100 Mantova MN"
+ },
+ {
+  "id": "214_0",
+  "q": "Via Carlo Goldoni 4, 46100 Mantova MN"
+ },
+ {
+  "id": "214_1",
+  "q": "Via Carlo Goldoni 8, 46100 Mantova MN"
+ },
+ {
+  "id": "214_2",
+  "q": "Via Carlo Goldoni 10, 46100 Mantova MN"
+ },
+ {
+  "id": "215_0",
+  "q": "Via San Michele 1C, 46100 Mantova MN"
+ },
+ {
+  "id": "216_0",
+  "q": "Via degli Spalti 7, 46100 Mantova MN"
+ },
+ {
+  "id": "216_1",
+  "q": "Via degli Spalti 13A, 46100 Mantova MN"
+ },
+ {
+  "id": "216_2",
+  "q": "Via degli Spalti 50, 46100 Mantova MN"
+ },
+ {
+  "id": "217_0",
+  "q": "Viale Asiago 2A, 46100 Mantova MN"
+ },
+ {
+  "id": "217_1",
+  "q": "Viale Asiago 10, 46100 Mantova MN"
+ },
+ {
+  "id": "218_0",
+  "q": "Viale Podgora 2A, 46100 Mantova MN"
+ },
+ {
+  "id": "218_1",
+  "q": "Viale Podgora 16, 46100 Mantova MN"
+ },
+ {
+  "id": "219_0",
+  "q": "Viale Pasubio 29, 46100 Mantova MN"
+ },
+ {
+  "id": "220_0",
+  "q": "Viale Toscana 6B, 46100 Mantova MN"
+ },
+ {
+  "id": "221_0",
+  "q": "Via Cesare Boldrini 25, 46100 Mantova MN"
+ },
+ {
+  "id": "222_0",
+  "q": "Strada Gambarara 21A, 46100 Mantova MN"
+ },
+ {
+  "id": "222_1",
+  "q": "Strada Gambarara 57A, 46100 Mantova MN"
+ },
+ {
+  "id": "223_0",
+  "q": "Via Giorgio Susani 3, 46100 Mantova MN"
+ },
+ {
+  "id": "223_1",
+  "q": "Via Giorgio Susani 21, 46100 Mantova MN"
+ },
+ {
+  "id": "224_0",
+  "q": "Via Medaglie d'Oro 8, 46100 Mantova MN"
+ },
+ {
+  "id": "225_0",
+  "q": "Piazzale Ragazzi del '99, 46100 Mantova MN"
+ },
+ {
+  "id": "226_0",
+  "q": "Via Pietro Torelli 8, 46100 Mantova MN"
+ },
+ {
+  "id": "226_1",
+  "q": "Via Pietro Torelli 14, 46100 Mantova MN"
+ },
+ {
+  "id": "227_0",
+  "q": "Viale Belgioioso 6, 46100 Mantova MN"
+ },
+ {
+  "id": "227_1",
+  "q": "Viale Belgioioso 10, 46100 Mantova MN"
+ },
+ {
+  "id": "228_0",
+  "q": "Via Luigi Tenco 2, 46100 Mantova MN"
+ },
+ {
+  "id": "229_0",
+  "q": "Via Po 7, 46100 Mantova MN"
+ },
+ {
+  "id": "230_0",
+  "q": "Via Cadore 23, 46100 Mantova MN"
+ },
+ {
+  "id": "231_0",
+  "q": "Strada Formigosa 27B, 46100 Mantova MN"
+ },
+ {
+  "id": "231_1",
+  "q": "Strada Formigosa 37, 46100 Mantova MN"
+ },
+ {
+  "id": "232_0",
+  "q": "Piazza Armando Diaz 2A, 46100 Mantova MN"
+ },
+ {
+  "id": "232_1",
+  "q": "Piazza Armando Diaz 34B, 46100 Mantova MN"
+ },
+ {
+  "id": "233_0",
+  "q": "Via Primaticcio, 46100 Mantova MN"
+ },
+ {
+  "id": "234_0",
+  "q": "Via Campi 6, 46100 Mantova MN"
+ },
+ {
+  "id": "235_0",
+  "q": "Via Amendola 13, 46100 Mantova MN"
+ },
+ {
+  "id": "236_0",
+  "q": "Viale Piemonte 21, 46100 Mantova MN"
+ },
+ {
+  "id": "237_0",
+  "q": "Piazza Cavallotti 9, 46100 Mantova MN"
+ },
+ {
+  "id": "238_0",
+  "q": "Via delle Fornaci 11, 46100 Mantova MN"
+ },
+ {
+  "id": "239_0",
+  "q": "Via Umberto Terracini 1, 46100 Mantova MN"
+ },
+ {
+  "id": "240_0",
+  "q": "Via Bartolomeo Stefani 1, 46100 Mantova MN"
+ },
+ {
+  "id": "240_1",
+  "q": "Via Bartolomeo Stefani 8, 46100 Mantova MN"
+ },
+ {
+  "id": "241_0",
+  "q": "Via Federigo Amadei 10A, 46100 Mantova MN"
+ }
+]
