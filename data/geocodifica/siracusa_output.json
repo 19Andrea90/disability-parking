@@ -1,0 +1,821 @@
+{
+ "2274": {
+  "lat": 37.075413,
+  "lon": 15.288026,
+  "tipo": null,
+  "score": null,
+  "comune": "Siracusa",
+  "via": "Viale Teocrito",
+  "civico": "61"
+ },
+ "3378": {
+  "lat": 37.102161,
+  "lon": 15.270024,
+  "tipo": null,
+  "score": null,
+  "comune": "Siracusa",
+  "via": "Via Melilli",
+  "civico": "5"
+ },
+ "3465": {
+  "lat": 37.070522,
+  "lon": 15.286164,
+  "tipo": null,
+  "score": null,
+  "comune": "Siracusa",
+  "via": "Via Re Ierone Secondo",
+  "civico": "59"
+ },
+ "4083": {
+  "lat": 37.065384,
+  "lon": 15.283874,
+  "tipo": null,
+  "score": null,
+  "comune": "Siracusa",
+  "via": "Via del Porto Grande",
+  "civico": "56"
+ },
+ "99219": {
+  "lat": 37.065945,
+  "lon": 15.288474,
+  "tipo": null,
+  "score": null,
+  "comune": "Siracusa",
+  "via": "Viale Montedoro",
+  "civico": "21"
+ },
+ "3272": {
+  "lat": 37.065445,
+  "lon": 15.285922,
+  "tipo": null,
+  "score": null,
+  "comune": "Siracusa",
+  "via": "Via Giovan Battista Perasso",
+  "civico": "19"
+ },
+ "2160": {
+  "lat": 37.065434,
+  "lon": 15.285244,
+  "tipo": null,
+  "score": null,
+  "comune": "Siracusa",
+  "via": "Via Somalia",
+  "civico": "13"
+ },
+ "1121": {
+  "lat": 37.076214,
+  "lon": 15.283944,
+  "tipo": null,
+  "score": null,
+  "comune": "Siracusa",
+  "via": "Via San Sebastiano",
+  "civico": "29"
+ },
+ "2149": {
+  "lat": 37.070904,
+  "lon": 15.287475,
+  "tipo": null,
+  "score": null,
+  "comune": "Siracusa",
+  "via": "Viale Luigi Cadorna",
+  "civico": "40A"
+ },
+ "97190_1": {
+  "lat": 37.065842,
+  "lon": 15.292631,
+  "tipo": null,
+  "score": null,
+  "comune": "Siracusa",
+  "via": "Riva Nazario Sauro",
+  "civico": "1"
+ },
+ "97190_2": {
+  "lat": 37.065872,
+  "lon": 15.2925,
+  "tipo": null,
+  "score": null,
+  "comune": "Siracusa",
+  "via": "Riva Nazario Sauro",
+  "civico": "2"
+ },
+ "1216": {
+  "lat": 37.062809,
+  "lon": 15.291515,
+  "tipo": null,
+  "score": null,
+  "comune": "Siracusa",
+  "via": "Via Duca degli Abruzzi",
+  "civico": "3"
+ },
+ "2334_1": {
+  "lat": 37.061378,
+  "lon": 15.295027,
+  "tipo": null,
+  "score": null,
+  "comune": "Siracusa",
+  "via": "Via dei Santi Coronati",
+  "civico": "19"
+ },
+ "1133": {
+  "lat": 37.085537,
+  "lon": 15.29735,
+  "tipo": null,
+  "score": null,
+  "comune": "Siracusa",
+  "via": "Viale Algeri",
+  "civico": "27"
+ },
+ "2187": {
+  "lat": 37.0853,
+  "lon": 15.28721,
+  "tipo": null,
+  "score": null,
+  "comune": "Siracusa",
+  "via": "Viale Polibio",
+  "civico": "55"
+ },
+ "2064": {
+  "lat": 37.093597,
+  "lon": 15.277255,
+  "tipo": null,
+  "score": null,
+  "comune": "Siracusa",
+  "via": "Via Principato di Monaco",
+  "civico": "32"
+ },
+ "3192": {
+  "lat": 37.094284,
+  "lon": 15.276126,
+  "tipo": null,
+  "score": null,
+  "comune": "Siracusa",
+  "via": "Via Adrano",
+  "civico": "15"
+ },
+ "3342": {
+  "lat": 37.065941,
+  "lon": 15.289244,
+  "tipo": null,
+  "score": null,
+  "comune": "Siracusa",
+  "via": "Via Senatore Gaetano Moscuzza",
+  "civico": "1B"
+ },
+ "2051": {
+  "lat": 37.071121,
+  "lon": 15.285884,
+  "tipo": null,
+  "score": null,
+  "comune": "Siracusa",
+  "via": "Via Re Ierone Secondo",
+  "civico": "79"
+ },
+ "3033": {
+  "lat": 37.071243,
+  "lon": 15.284094,
+  "tipo": null,
+  "score": null,
+  "comune": "Siracusa",
+  "via": "Via Archia",
+  "civico": "46"
+ },
+ "2339": {
+  "lat": 37.072781,
+  "lon": 15.281247,
+  "tipo": null,
+  "score": null,
+  "comune": "Siracusa",
+  "via": "Via Tevere",
+  "civico": "72"
+ },
+ "3074": {
+  "lat": 37.068611,
+  "lon": 15.283932,
+  "tipo": null,
+  "score": null,
+  "comune": "Siracusa",
+  "via": "Via Reno",
+  "civico": "2"
+ },
+ "3214": {
+  "lat": 37.077282,
+  "lon": 15.28369,
+  "tipo": null,
+  "score": null,
+  "comune": "Siracusa",
+  "via": "Via San Sebastiano",
+  "civico": "53"
+ },
+ "3271": {
+  "lat": 37.081894,
+  "lon": 15.275638,
+  "tipo": null,
+  "score": null,
+  "comune": "Siracusa",
+  "via": "Via Necropoli Grotticelle",
+  "civico": "31"
+ },
+ "4092": {
+  "lat": 37.093681,
+  "lon": 15.2085,
+  "tipo": null,
+  "score": null,
+  "comune": "Siracusa",
+  "via": "Piazza Eurialo",
+  "civico": "16"
+ },
+ "4174": {
+  "lat": 37.073139,
+  "lon": 15.289514,
+  "tipo": null,
+  "score": null,
+  "comune": "Siracusa",
+  "via": "Via Piave",
+  "civico": "121"
+ },
+ "4208": {
+  "lat": 37.070869,
+  "lon": 15.283961,
+  "tipo": null,
+  "score": null,
+  "comune": "Siracusa",
+  "via": "Via Eumelo",
+  "civico": "75"
+ },
+ "4261": {
+  "lat": 37.085659,
+  "lon": 15.290191,
+  "tipo": null,
+  "score": null,
+  "comune": "Siracusa",
+  "via": "Via Pitia",
+  "civico": "42"
+ },
+ "4409": {
+  "lat": 37.064369,
+  "lon": 15.295624,
+  "tipo": null,
+  "score": null,
+  "comune": "Siracusa",
+  "via": "Largo Forte San Giovannello",
+  "civico": "5"
+ },
+ "4411": {
+  "lat": 37.070274,
+  "lon": 15.281249,
+  "tipo": null,
+  "score": null,
+  "comune": "Siracusa",
+  "via": "Via Sele",
+  "civico": "6"
+ },
+ "4473": {
+  "lat": 37.073303,
+  "lon": 15.281907,
+  "tipo": null,
+  "score": null,
+  "comune": "Siracusa",
+  "via": "Corso Gelone",
+  "civico": "103"
+ },
+ "4472": {
+  "lat": 37.082989,
+  "lon": 15.278065,
+  "tipo": null,
+  "score": null,
+  "comune": "Siracusa",
+  "via": "Viale Teracati",
+  "civico": "81"
+ },
+ "4500": {
+  "lat": 37.090366,
+  "lon": 15.293719,
+  "tipo": null,
+  "score": null,
+  "comune": "Siracusa",
+  "via": "Via Luigi De Caprio",
+  "civico": "40"
+ },
+ "5184": {
+  "lat": 37.067036,
+  "lon": 15.285961,
+  "tipo": null,
+  "score": null,
+  "comune": "Siracusa",
+  "via": "Foro Siracusano",
+  "civico": "27"
+ },
+ "5265": {
+  "lat": 37.068096,
+  "lon": 15.281646,
+  "tipo": null,
+  "score": null,
+  "comune": "Siracusa",
+  "via": "Via Francesco Crispi",
+  "civico": "71"
+ },
+ "5281_1": {
+  "lat": 37.092724,
+  "lon": 15.208333,
+  "tipo": null,
+  "score": null,
+  "comune": "Siracusa",
+  "via": "Piazza Paolo Bonanno",
+  "civico": "3"
+ },
+ "5281_2": {
+  "lat": 37.093227,
+  "lon": 15.207351,
+  "tipo": null,
+  "score": null,
+  "comune": "Siracusa",
+  "via": "Via Leone",
+  "civico": "2"
+ },
+ "5468": {
+  "lat": 37.069504,
+  "lon": 15.282028,
+  "tipo": null,
+  "score": null,
+  "comune": "Siracusa",
+  "via": "Via Brenta",
+  "civico": "67"
+ },
+ "6131": {
+  "lat": 37.082344,
+  "lon": 15.285555,
+  "tipo": null,
+  "score": null,
+  "comune": "Siracusa",
+  "via": "Via Regia Corte",
+  "civico": "53"
+ },
+ "6304": {
+  "lat": 36.965179,
+  "lon": 15.212804,
+  "tipo": null,
+  "score": null,
+  "comune": "Siracusa",
+  "via": "Viale dei Lidi",
+  "civico": "414"
+ },
+ "6435": {
+  "lat": 37.085556,
+  "lon": 15.285146,
+  "tipo": null,
+  "score": null,
+  "comune": "Siracusa",
+  "via": "Via Rosario Gagliardi",
+  "civico": "6"
+ },
+ "8329": {
+  "lat": 37.085686,
+  "lon": 15.286363,
+  "tipo": null,
+  "score": null,
+  "comune": "Siracusa",
+  "via": "Via Raffaello",
+  "civico": "24"
+ },
+ "7040": {
+  "lat": 37.065643,
+  "lon": 15.287663,
+  "tipo": null,
+  "score": null,
+  "comune": "Siracusa",
+  "via": "Corso Umberto I",
+  "civico": "55"
+ },
+ "7391": {
+  "lat": 37.070232,
+  "lon": 15.282368,
+  "tipo": null,
+  "score": null,
+  "comune": "Siracusa",
+  "via": "Largo 2 Giugno",
+  "civico": "1"
+ },
+ "1083": {
+  "lat": 37.065666,
+  "lon": 15.285537,
+  "tipo": null,
+  "score": null,
+  "comune": "Siracusa",
+  "via": "Via Malta",
+  "civico": "108"
+ },
+ "7504": {
+  "lat": 37.066326,
+  "lon": 15.287257,
+  "tipo": null,
+  "score": null,
+  "comune": "Siracusa",
+  "via": "Viale Montedoro",
+  "civico": "67"
+ },
+ "8119": {
+  "lat": 37.090248,
+  "lon": 15.286204,
+  "tipo": null,
+  "score": null,
+  "comune": "Siracusa",
+  "via": "Via Alessandro Specchi",
+  "civico": "82"
+ },
+ "8179": {
+  "lat": 37.088604,
+  "lon": 15.257973,
+  "tipo": null,
+  "score": null,
+  "comune": "Siracusa",
+  "via": "Via Gregorio Asbesta",
+  "civico": null
+ },
+ "8212": {
+  "lat": 37.075539,
+  "lon": 15.291248,
+  "tipo": null,
+  "score": null,
+  "comune": "Siracusa",
+  "via": "Viale Teocrito",
+  "civico": "26"
+ },
+ "8285": {
+  "lat": 37.071579,
+  "lon": 15.289506,
+  "tipo": null,
+  "score": null,
+  "comune": "Siracusa",
+  "via": "Via Caltanissetta",
+  "civico": "47"
+ },
+ "8350": {
+  "lat": 37.061405,
+  "lon": 15.293856,
+  "tipo": null,
+  "score": null,
+  "comune": "Siracusa",
+  "via": "Piazza Archimede",
+  "civico": "8"
+ },
+ "8369": {
+  "lat": 37.084103,
+  "lon": 15.280101,
+  "tipo": null,
+  "score": null,
+  "comune": "Siracusa",
+  "via": "Viale Santa Panagia",
+  "civico": "16"
+ },
+ "8416": {
+  "lat": 37.086483,
+  "lon": 15.286619,
+  "tipo": null,
+  "score": null,
+  "comune": "Siracusa",
+  "via": "Viale Zecchino",
+  "civico": "126B"
+ },
+ "9001": {
+  "lat": 37.083508,
+  "lon": 15.291181,
+  "tipo": null,
+  "score": null,
+  "comune": "Siracusa",
+  "via": "Via Avvocato Senatore Eduardo Di Giovanni",
+  "civico": "27A"
+ },
+ "9053": {
+  "lat": 37.090622,
+  "lon": 15.277296,
+  "tipo": null,
+  "score": null,
+  "comune": "Siracusa",
+  "via": "Viale Santa Panagia",
+  "civico": "162"
+ },
+ "9067": {
+  "lat": 37.08757,
+  "lon": 15.284569,
+  "tipo": null,
+  "score": null,
+  "comune": "Siracusa",
+  "via": "Via Luigi Vanvitelli",
+  "civico": "58"
+ },
+ "9117": {
+  "lat": 37.072594,
+  "lon": 15.282261,
+  "tipo": null,
+  "score": null,
+  "comune": "Siracusa",
+  "via": "Corso Gelone",
+  "civico": "93"
+ },
+ "9496": {
+  "lat": 37.079407,
+  "lon": 15.283243,
+  "tipo": null,
+  "score": null,
+  "comune": "Siracusa",
+  "via": "Via Sebastiano Olivieri",
+  "civico": "52"
+ },
+ "10571": {
+  "lat": 37.080872,
+  "lon": 15.275983,
+  "tipo": null,
+  "score": null,
+  "comune": "Siracusa",
+  "via": "Via Carlo Forlanini",
+  "civico": "1"
+ },
+ "12161": {
+  "lat": 37.06638,
+  "lon": 15.288963,
+  "tipo": null,
+  "score": null,
+  "comune": "Siracusa",
+  "via": "Via del Castello Marieth",
+  "civico": "3"
+ },
+ "12472": {
+  "lat": 37.072788,
+  "lon": 15.292007,
+  "tipo": null,
+  "score": null,
+  "comune": "Siracusa",
+  "via": "Via Giovanni Vermexio",
+  "civico": "1"
+ },
+ "12654": {
+  "lat": 37.085037,
+  "lon": 15.253072,
+  "tipo": null,
+  "score": null,
+  "comune": "Siracusa",
+  "via": "Piazza San Francesco d'Assisi",
+  "civico": "7"
+ },
+ "23422": {
+  "lat": 37.075603,
+  "lon": 15.279887,
+  "tipo": null,
+  "score": null,
+  "comune": "Siracusa",
+  "via": "Viale Augusto",
+  "civico": null
+ },
+ "13432": {
+  "lat": 37.062263,
+  "lon": 15.295117,
+  "tipo": null,
+  "score": null,
+  "comune": "Siracusa",
+  "via": "Via dei Santi Coronati",
+  "civico": "56"
+ },
+ "14652": {
+  "lat": 37.067486,
+  "lon": 15.287482,
+  "tipo": null,
+  "score": null,
+  "comune": "Siracusa",
+  "via": "Via Dante Alighieri",
+  "civico": "45"
+ },
+ "14653": {
+  "lat": 37.093052,
+  "lon": 15.210292,
+  "tipo": null,
+  "score": null,
+  "comune": "Siracusa",
+  "via": "Via Pio Decimo",
+  "civico": "5"
+ },
+ "15638": {
+  "lat": 37.097946,
+  "lon": 15.273731,
+  "tipo": null,
+  "score": null,
+  "comune": "Siracusa",
+  "via": "Via Ramacca",
+  "civico": "8"
+ },
+ "17071": {
+  "lat": 37.076939,
+  "lon": 15.290481,
+  "tipo": null,
+  "score": null,
+  "comune": "Siracusa",
+  "via": "Via Padova",
+  "civico": "43"
+ },
+ "17746": {
+  "lat": 37.091255,
+  "lon": 15.277701,
+  "tipo": null,
+  "score": null,
+  "comune": "Siracusa",
+  "via": "Via Unione Sovietica",
+  "civico": "2"
+ },
+ "17776": {
+  "lat": 37.086227,
+  "lon": 15.288951,
+  "tipo": null,
+  "score": null,
+  "comune": "Siracusa",
+  "via": "Via Tisia",
+  "civico": "124A"
+ },
+ "1283": {
+  "lat": 37.062923,
+  "lon": 15.294779,
+  "tipo": null,
+  "score": null,
+  "comune": "Siracusa",
+  "via": "Piazzetta del Carmine",
+  "civico": "24"
+ },
+ "18172": {
+  "lat": 37.057777,
+  "lon": 15.296076,
+  "tipo": null,
+  "score": null,
+  "comune": "Siracusa",
+  "via": "Lungomare di Ortigia",
+  "civico": "26"
+ },
+ "18447": {
+  "lat": 37.089149,
+  "lon": 15.2847,
+  "tipo": null,
+  "score": null,
+  "comune": "Siracusa",
+  "via": "Via Sofio Ferrero",
+  "civico": "13"
+ },
+ "18454": {
+  "lat": 36.965797,
+  "lon": 15.209749,
+  "tipo": null,
+  "score": null,
+  "comune": "Siracusa",
+  "via": "Via Galatea",
+  "civico": "4"
+ },
+ "18675": {
+  "lat": 37.08968,
+  "lon": 15.293931,
+  "tipo": null,
+  "score": null,
+  "comune": "Siracusa",
+  "via": "Via Grotta Santa",
+  "civico": "271"
+ },
+ "19023": {
+  "lat": 37.078934,
+  "lon": 15.278732,
+  "tipo": null,
+  "score": null,
+  "comune": "Siracusa",
+  "via": "Via Zappalà",
+  "civico": "12"
+ },
+ "19327": {
+  "lat": 37.081688,
+  "lon": 15.292601,
+  "tipo": null,
+  "score": null,
+  "comune": "Siracusa",
+  "via": "Via Paolo Caldarella",
+  "civico": null
+ },
+ "19361": {
+  "lat": 37.085751,
+  "lon": 15.297431,
+  "tipo": null,
+  "score": null,
+  "comune": "Siracusa",
+  "via": "Viale Algeri",
+  "civico": "28"
+ },
+ "19504": {
+  "lat": 37.080257,
+  "lon": 15.291577,
+  "tipo": null,
+  "score": null,
+  "comune": "Siracusa",
+  "via": "Via Concetto Lo Bello",
+  "civico": "1"
+ },
+ "19532": {
+  "lat": 37.068336,
+  "lon": 15.28873,
+  "tipo": null,
+  "score": null,
+  "comune": "Siracusa",
+  "via": "Via dell'Arsenale",
+  "civico": "34"
+ },
+ "19557": {
+  "lat": 37.068714,
+  "lon": 15.28587,
+  "tipo": null,
+  "score": null,
+  "comune": "Siracusa",
+  "via": "Via Epicarmo",
+  "civico": "14"
+ },
+ "20120": {
+  "lat": 37.075695,
+  "lon": 15.291914,
+  "tipo": null,
+  "score": null,
+  "comune": "Siracusa",
+  "via": "Viale Teocrito",
+  "civico": "6"
+ },
+ "20199": {
+  "lat": 37.086273,
+  "lon": 15.285772,
+  "tipo": null,
+  "score": null,
+  "comune": "Siracusa",
+  "via": "Viale Zecchino",
+  "civico": "129"
+ },
+ "20305": {
+  "lat": 37.092564,
+  "lon": 15.285918,
+  "tipo": null,
+  "score": null,
+  "comune": "Siracusa",
+  "via": "Via Alessandro Specchi",
+  "civico": "102"
+ },
+ "20382": {
+  "lat": 37.070175,
+  "lon": 15.283159,
+  "tipo": null,
+  "score": null,
+  "comune": "Siracusa",
+  "via": "Via Ticino",
+  "civico": "16"
+ },
+ "21015_1": {
+  "lat": 37.070095,
+  "lon": 15.280046,
+  "tipo": null,
+  "score": null,
+  "comune": "Siracusa",
+  "via": "Via Brenta",
+  "civico": "72"
+ },
+ "21015_2": {
+  "lat": 37.070034,
+  "lon": 15.280169,
+  "tipo": null,
+  "score": null,
+  "comune": "Siracusa",
+  "via": "Via Brenta",
+  "civico": "70"
+ },
+ "21253": {
+  "lat": 37.074482,
+  "lon": 15.275354,
+  "tipo": null,
+  "score": null,
+  "comune": "Siracusa",
+  "via": "Viale Giuseppe Agnello",
+  "civico": "10"
+ },
+ "22168": {
+  "lat": 37.065079,
+  "lon": 15.29038,
+  "tipo": null,
+  "score": null,
+  "comune": "Siracusa",
+  "via": "Riva Forte Gallo",
+  "civico": "3"
+ },
+ "23747": {
+  "lat": 37.077816,
+  "lon": 15.290651,
+  "tipo": null,
+  "score": null,
+  "comune": "Siracusa",
+  "via": "Via La Spezia",
+  "civico": "17"
+ },
+ "23870": {
+  "lat": 37.065514,
+  "lon": 15.29402,
+  "tipo": null,
+  "score": null,
+  "comune": "Siracusa",
+  "via": "Via Vittorio Veneto",
+  "civico": null
+ }
+}
