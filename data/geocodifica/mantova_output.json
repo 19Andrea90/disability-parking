@@ -1,0 +1,3845 @@
+{
+ "0_0": {
+  "lat": 45.1516124,
+  "lon": 10.7821225,
+  "tipo": "Street",
+  "score": 12.6512937546,
+  "comune": "Mantova",
+  "via": "Piazzale Antonio Gramsci",
+  "civico": null
+ },
+ "1_0": {
+  "lat": 45.1499688,
+  "lon": 10.786577,
+  "tipo": "Point Address",
+  "score": 14.3641214371,
+  "comune": "Mantova",
+  "via": "Viale della Repubblica",
+  "civico": "2"
+ },
+ "1_1": {
+  "lat": 45.1500561,
+  "lon": 10.7862275,
+  "tipo": "Point Address",
+  "score": 12.9167690277,
+  "comune": "Mantova",
+  "via": "Viale della Repubblica",
+  "civico": "2E"
+ },
+ "1_2": {
+  "lat": 45.1500742,
+  "lon": 10.786173,
+  "tipo": "Point Address",
+  "score": 12.9167690277,
+  "comune": "Mantova",
+  "via": "Viale della Repubblica",
+  "civico": "2F"
+ },
+ "1_3": {
+  "lat": 45.1501983,
+  "lon": 10.7857237,
+  "tipo": "Point Address",
+  "score": 12.9167690277,
+  "comune": "Mantova",
+  "via": "Viale della Repubblica",
+  "civico": "2H"
+ },
+ "1_4": {
+  "lat": 45.1504587,
+  "lon": 10.784855,
+  "tipo": "Point Address",
+  "score": 14.3641214371,
+  "comune": "Mantova",
+  "via": "Viale della Repubblica",
+  "civico": "4"
+ },
+ "1_5": {
+  "lat": 45.1505609,
+  "lon": 10.7845048,
+  "tipo": "Point Address",
+  "score": 14.3641214371,
+  "comune": "Mantova",
+  "via": "Viale della Repubblica",
+  "civico": "6"
+ },
+ "1_6": {
+  "lat": 45.1506668,
+  "lon": 10.78409,
+  "tipo": "Point Address",
+  "score": 14.3641214371,
+  "comune": "Mantova",
+  "via": "Viale della Repubblica",
+  "civico": "8"
+ },
+ "1_7": {
+  "lat": 45.1507934,
+  "lon": 10.7836901,
+  "tipo": "Point Address",
+  "score": 14.3641214371,
+  "comune": "Mantova",
+  "via": "Viale della Repubblica",
+  "civico": "10"
+ },
+ "1_8": {
+  "lat": 45.1508922,
+  "lon": 10.7833248,
+  "tipo": "Point Address",
+  "score": 14.3641214371,
+  "comune": "Mantova",
+  "via": "Viale della Repubblica",
+  "civico": "12"
+ },
+ "2_0": {
+  "lat": 45.1492181,
+  "lon": 10.7876846,
+  "tipo": "Point Address",
+  "score": 12.1801099777,
+  "comune": "Mantova",
+  "via": "Viale Isonzo",
+  "civico": "14"
+ },
+ "3_0": {
+  "lat": 45.1463231,
+  "lon": 10.7955663,
+  "tipo": "Street",
+  "score": 12.3825235367,
+  "comune": "Mantova",
+  "via": "Piazzale di Porta Cerese",
+  "civico": null
+ },
+ "4_0": {
+  "lat": 45.1483607,
+  "lon": 10.7928081,
+  "tipo": "Point Address",
+  "score": 12.1801099777,
+  "comune": "Mantova",
+  "via": "Viale Risorgimento",
+  "civico": "18"
+ },
+ "4_1": {
+  "lat": 45.1488148,
+  "lon": 10.7905982,
+  "tipo": "Point Address",
+  "score": 12.1801099777,
+  "comune": "Mantova",
+  "via": "Viale Risorgimento",
+  "civico": "36"
+ },
+ "4_2": {
+  "lat": 45.1495218,
+  "lon": 10.7881222,
+  "tipo": "Point Address",
+  "score": 12.1801099777,
+  "comune": "Mantova",
+  "via": "Viale Risorgimento",
+  "civico": "88"
+ },
+ "4_3": {
+  "lat": 45.1497935,
+  "lon": 10.7871404,
+  "tipo": "Point Address",
+  "score": 12.1801099777,
+  "comune": "Mantova",
+  "via": "Viale Risorgimento",
+  "civico": "112"
+ },
+ "4_4": {
+  "lat": 45.1481913,
+  "lon": 10.7944389,
+  "tipo": "Point Address",
+  "score": 10.7256479263,
+  "comune": "Mantova",
+  "via": "Viale Risorgimento",
+  "civico": "17B"
+ },
+ "4_5": {
+  "lat": 45.1483121,
+  "lon": 10.7940846,
+  "tipo": "Point Address",
+  "score": 10.7256479263,
+  "comune": "Mantova",
+  "via": "Viale Risorgimento",
+  "civico": "21A"
+ },
+ "5_0": {
+  "lat": 45.1513759,
+  "lon": 10.7987668,
+  "tipo": "Point Address",
+  "score": 14.3641214371,
+  "comune": "Mantova",
+  "via": "Via Jacopo Daino",
+  "civico": "2"
+ },
+ "6_0": {
+  "lat": 45.151187,
+  "lon": 10.7994142,
+  "tipo": "Point Address",
+  "score": 16.5061340332,
+  "comune": "Mantova",
+  "via": "Via Andrea da Schivenoglia",
+  "civico": "2"
+ },
+ "7_0": {
+  "lat": 45.150649,
+  "lon": 10.7990928,
+  "tipo": "Point Address",
+  "score": 12.1801099777,
+  "comune": "Mantova",
+  "via": "Via Cappadocia",
+  "civico": "2"
+ },
+ "8_0": {
+  "lat": 45.1497499,
+  "lon": 10.7984187,
+  "tipo": "Street",
+  "score": 12.1694202423,
+  "comune": "Mantova",
+  "via": "Via Cecil Grayson",
+  "civico": null
+ },
+ "8_1": {
+  "lat": 45.149088,
+  "lon": 10.7982202,
+  "tipo": "Point Address",
+  "score": 13.8877658844,
+  "comune": "Mantova",
+  "via": "Via Cecil Grayson",
+  "civico": "20"
+ },
+ "9_0": {
+  "lat": 45.1502582,
+  "lon": 10.8001565,
+  "tipo": "Point Address",
+  "score": 14.3641214371,
+  "comune": "Mantova",
+  "via": "Via Santa Marta",
+  "civico": "12"
+ },
+ "10_0": {
+  "lat": 45.151796,
+  "lon": 10.7997302,
+  "tipo": "Street",
+  "score": 9.7258501053,
+  "comune": "Mantova",
+  "via": "Via Ernst Gombrich",
+  "civico": null
+ },
+ "11_0": {
+  "lat": 45.1644393,
+  "lon": 10.7887518,
+  "tipo": "Street",
+  "score": 10.4347925186,
+  "comune": "Mantova",
+  "via": "Porta Mulina",
+  "civico": null
+ },
+ "12_0": {
+  "lat": 45.155344,
+  "lon": 10.783701,
+  "tipo": "Point Address",
+  "score": 14.3641214371,
+  "comune": "Mantova",
+  "via": "Via della Conciliazione",
+  "civico": "54"
+ },
+ "12_1": {
+  "lat": 45.1540242,
+  "lon": 10.784327,
+  "tipo": "Point Address",
+  "score": 14.3641214371,
+  "comune": "Mantova",
+  "via": "Via della Conciliazione",
+  "civico": "39"
+ },
+ "12_2": {
+  "lat": 45.1542977,
+  "lon": 10.7840827,
+  "tipo": "Point Address",
+  "score": 12.9167690277,
+  "comune": "Mantova",
+  "via": "Via della Conciliazione",
+  "civico": "33B"
+ },
+ "13_0": {
+  "lat": 45.1561618,
+  "lon": 10.7842453,
+  "tipo": "Point Address",
+  "score": 16.5061340332,
+  "comune": "Mantova",
+  "via": "Via Montanara e Curtatone",
+  "civico": "24"
+ },
+ "13_1": {
+  "lat": 45.1541969,
+  "lon": 10.7850132,
+  "tipo": "Point Address",
+  "score": 15.0657529831,
+  "comune": "Mantova",
+  "via": "Via Montanara e Curtatone",
+  "civico": "97A"
+ },
+ "13_2": {
+  "lat": 45.1553772,
+  "lon": 10.7842215,
+  "tipo": "Point Address",
+  "score": 16.5061340332,
+  "comune": "Mantova",
+  "via": "Via Montanara e Curtatone",
+  "civico": "61"
+ },
+ "14_0": {
+  "lat": 45.1532027,
+  "lon": 10.7844335,
+  "tipo": "Point Address",
+  "score": 14.3641214371,
+  "comune": "Mantova",
+  "via": "Via Enrico Dugoni",
+  "civico": "13"
+ },
+ "14_1": {
+  "lat": 45.1528959,
+  "lon": 10.7839923,
+  "tipo": "Point Address",
+  "score": 14.3641214371,
+  "comune": "Mantova",
+  "via": "Via Enrico Dugoni",
+  "civico": "3"
+ },
+ "15_0": {
+  "lat": 45.1516124,
+  "lon": 10.7821225,
+  "tipo": "Street",
+  "score": 12.6512937546,
+  "comune": "Mantova",
+  "via": "Piazzale Antonio Gramsci",
+  "civico": null
+ },
+ "16_0": {
+  "lat": 45.1510282,
+  "lon": 10.7873764,
+  "tipo": "Point Address",
+  "score": 14.3641214371,
+  "comune": "Mantova",
+  "via": "Viale delle Rimembranze",
+  "civico": "2"
+ },
+ "17_0": {
+  "lat": 45.1527082,
+  "lon": 10.7861205,
+  "tipo": "Point Address",
+  "score": 14.3641214371,
+  "comune": "Mantova",
+  "via": "Via Fratelli Grioli",
+  "civico": "44"
+ },
+ "18_0": {
+  "lat": 45.1537607,
+  "lon": 10.7979954,
+  "tipo": "Point Address",
+  "score": 12.1730003357,
+  "comune": "Mantova",
+  "via": "Piazza Anconetta",
+  "civico": "3"
+ },
+ "18_1": {
+  "lat": 45.1534439,
+  "lon": 10.7976874,
+  "tipo": "Point Address",
+  "score": 12.1730003357,
+  "comune": "Mantova",
+  "via": "Piazza Anconetta",
+  "civico": "16"
+ },
+ "19_0": {
+  "lat": 45.1517111,
+  "lon": 10.7968004,
+  "tipo": "Point Address",
+  "score": 14.3641214371,
+  "comune": "Mantova",
+  "via": "Via Gaetano Benzoni",
+  "civico": "32"
+ },
+ "19_1": {
+  "lat": 45.1511595,
+  "lon": 10.7971015,
+  "tipo": "Point Address",
+  "score": 14.3641214371,
+  "comune": "Mantova",
+  "via": "Via Gaetano Benzoni",
+  "civico": "42"
+ },
+ "20_0": {
+  "lat": 45.1520194,
+  "lon": 10.7962192,
+  "tipo": "Point Address",
+  "score": 14.3571500778,
+  "comune": "Mantova",
+  "via": "Corso Giuseppe Garibaldi",
+  "civico": "26"
+ },
+ "20_1": {
+  "lat": 45.1510089,
+  "lon": 10.7961322,
+  "tipo": "Point Address",
+  "score": 14.3571500778,
+  "comune": "Mantova",
+  "via": "Corso Giuseppe Garibaldi",
+  "civico": "48"
+ },
+ "20_2": {
+  "lat": 45.1498719,
+  "lon": 10.7956682,
+  "tipo": "Point Address",
+  "score": 14.3571500778,
+  "comune": "Mantova",
+  "via": "Corso Giuseppe Garibaldi",
+  "civico": "127"
+ },
+ "20_3": {
+  "lat": 45.1504046,
+  "lon": 10.7958083,
+  "tipo": "Point Address",
+  "score": 14.3571500778,
+  "comune": "Mantova",
+  "via": "Corso Giuseppe Garibaldi",
+  "civico": "93"
+ },
+ "21_0": {
+  "lat": 45.1525053,
+  "lon": 10.7891778,
+  "tipo": "Point Address",
+  "score": 14.3641214371,
+  "comune": "Mantova",
+  "via": "Via Giovanni Acerbi",
+  "civico": "4"
+ },
+ "21_1": {
+  "lat": 45.1518788,
+  "lon": 10.7887189,
+  "tipo": "Point Address",
+  "score": 14.3641214371,
+  "comune": "Mantova",
+  "via": "Via Giovanni Acerbi",
+  "civico": "32"
+ },
+ "22_0": {
+  "lat": 45.1505603,
+  "lon": 10.7893088,
+  "tipo": "Point Address",
+  "score": 12.7965116501,
+  "comune": "Mantova",
+  "via": "Via Nazario Sauro",
+  "civico": "16"
+ },
+ "22_1": {
+  "lat": 45.15051,
+  "lon": 10.7889282,
+  "tipo": "Point Address",
+  "score": 14.3641214371,
+  "comune": "Mantova",
+  "via": "Via Nazario Sauro",
+  "civico": "41"
+ },
+ "22_2": {
+  "lat": 45.1506351,
+  "lon": 10.7890535,
+  "tipo": "Point Address",
+  "score": 14.3641214371,
+  "comune": "Mantova",
+  "via": "Via Nazario Sauro",
+  "civico": "39"
+ },
+ "23_0": {
+  "lat": 45.1517652,
+  "lon": 10.7910852,
+  "tipo": "Point Address",
+  "score": 14.3641214371,
+  "comune": "Mantova",
+  "via": "Via Giuseppina Rippa",
+  "civico": "1"
+ },
+ "23_1": {
+  "lat": 45.1506109,
+  "lon": 10.7902745,
+  "tipo": "Point Address",
+  "score": 14.3641214371,
+  "comune": "Mantova",
+  "via": "Via Giuseppina Rippa",
+  "civico": "5"
+ },
+ "24_0": {
+  "lat": 45.1517733,
+  "lon": 10.7924556,
+  "tipo": "Point Address",
+  "score": 16.5061340332,
+  "comune": "Mantova",
+  "via": "Via Vittorino da Feltre",
+  "civico": "1"
+ },
+ "24_1": {
+  "lat": 45.1499924,
+  "lon": 10.7911521,
+  "tipo": "Point Address",
+  "score": 16.5061340332,
+  "comune": "Mantova",
+  "via": "Via Vittorino da Feltre",
+  "civico": "63"
+ },
+ "25_0": {
+  "lat": 45.1492533,
+  "lon": 10.7941311,
+  "tipo": "Point Address",
+  "score": 14.3641214371,
+  "comune": "Mantova",
+  "via": "Via Attilio Mori",
+  "civico": "36"
+ },
+ "25_1": {
+  "lat": 45.1488886,
+  "lon": 10.7939687,
+  "tipo": "Point Address",
+  "score": 14.3641214371,
+  "comune": "Mantova",
+  "via": "Via Attilio Mori",
+  "civico": "42"
+ },
+ "25_2": {
+  "lat": 45.1502156,
+  "lon": 10.7945762,
+  "tipo": "Point Address",
+  "score": 14.3641214371,
+  "comune": "Mantova",
+  "via": "Via Attilio Mori",
+  "civico": "16"
+ },
+ "26_0": {
+  "lat": 45.1540719,
+  "lon": 10.7859889,
+  "tipo": "Point Address",
+  "score": 11.4721765518,
+  "comune": "Mantova",
+  "via": "Via Giovanni Chiassi",
+  "civico": "80"
+ },
+ "26_1": {
+  "lat": 45.1540469,
+  "lon": 10.7859302,
+  "tipo": "Point Address",
+  "score": 11.4721765518,
+  "comune": "Mantova",
+  "via": "Via Giovanni Chiassi",
+  "civico": "82"
+ },
+ "27_0": {
+  "lat": 45.1637688,
+  "lon": 10.7899473,
+  "tipo": "Street",
+  "score": 12.3825235367,
+  "comune": "Mantova",
+  "via": "Piazzale Vindizio Nodari Pesenti",
+  "civico": null
+ },
+ "28_0": {
+  "lat": 45.162088,
+  "lon": 10.7893186,
+  "tipo": "Point Address",
+  "score": 12.1801099777,
+  "comune": "Mantova",
+  "via": "Via Porto",
+  "civico": "4"
+ },
+ "29_0": {
+  "lat": 45.1629965,
+  "lon": 10.7908306,
+  "tipo": "Point Address",
+  "score": 12.1801099777,
+  "comune": "Mantova",
+  "via": "Via Concezione",
+  "civico": "27"
+ },
+ "30_0": {
+  "lat": 45.1615169,
+  "lon": 10.7886448,
+  "tipo": "Point Address",
+  "score": 12.1801099777,
+  "comune": "Mantova",
+  "via": "Via Portazzolo",
+  "civico": "9"
+ },
+ "31_0": {
+  "lat": 45.1640294,
+  "lon": 10.7955443,
+  "tipo": "Street",
+  "score": 10.4347925186,
+  "comune": "Mantova",
+  "via": "Viale Mincio",
+  "civico": null
+ },
+ "32_0": {
+  "lat": 45.1501802,
+  "lon": 10.7929768,
+  "tipo": "Point Address",
+  "score": 12.1801099777,
+  "comune": "Mantova",
+  "via": "Via Valsesia",
+  "civico": "33"
+ },
+ "33_0": {
+  "lat": 45.154184,
+  "lon": 10.7976846,
+  "tipo": "Point Address",
+  "score": 14.3641214371,
+  "comune": "Mantova",
+  "via": "Via Mario Cardone",
+  "civico": "14"
+ },
+ "34_0": {
+  "lat": 45.1529613,
+  "lon": 10.7976377,
+  "tipo": "Street",
+  "score": 7.9442505836,
+  "comune": "Mantova",
+  "via": "Piazza Anconetta",
+  "civico": null
+ },
+ "35_0": {
+  "lat": 45.1490069,
+  "lon": 10.7968879,
+  "tipo": "Point Address",
+  "score": 12.1222066879,
+  "comune": "Mantova",
+  "via": "Vicolo Santa Caterina",
+  "civico": "8"
+ },
+ "36_0": {
+  "lat": 45.1488159,
+  "lon": 10.7983664,
+  "tipo": "Cross Street",
+  "score": 10.2894382477,
+  "comune": "Mantova",
+  "via": "Via Don Primo Mazzolari & Via Gradaro",
+  "civico": null
+ },
+ "36_1": {
+  "lat": 45.1487647,
+  "lon": 10.7972407,
+  "tipo": "Point Address",
+  "score": 10.7256479263,
+  "comune": "Mantova",
+  "via": "Via Gradaro",
+  "civico": "5B"
+ },
+ "37_0": {
+  "lat": 45.1507328,
+  "lon": 10.7889749,
+  "tipo": "Point Address",
+  "score": 14.3641214371,
+  "comune": "Mantova",
+  "via": "Via Santi Martiri",
+  "civico": "3"
+ },
+ "38_0": {
+  "lat": 45.1614146,
+  "lon": 10.7992084,
+  "tipo": "Point Address",
+  "score": 14.3641214371,
+  "comune": "Mantova",
+  "via": "Via San Giorgio",
+  "civico": "16"
+ },
+ "39_0": {
+  "lat": 45.1577035,
+  "lon": 10.7858869,
+  "tipo": "Point Address",
+  "score": 11.7345619202,
+  "comune": "Mantova",
+  "via": "Via Ivanoe Bonomi",
+  "civico": "2B"
+ },
+ "39_1": {
+  "lat": 45.1582278,
+  "lon": 10.7855556,
+  "tipo": "Point Address",
+  "score": 13.1819152832,
+  "comune": "Mantova",
+  "via": "Via Ivanoe Bonomi",
+  "civico": "6"
+ },
+ "40_0": {
+  "lat": 45.156749,
+  "lon": 10.7823389,
+  "tipo": "Point Address",
+  "score": 20.6689167023,
+  "comune": "Mantova",
+  "via": "Via Mutilati e Caduti del Lavoro",
+  "civico": "1"
+ },
+ "41_0": {
+  "lat": 45.1607548,
+  "lon": 10.7903406,
+  "tipo": "Point Address",
+  "score": 14.3571500778,
+  "comune": "Mantova",
+  "via": "Piazza San Giovanni",
+  "civico": "7"
+ },
+ "42_0": {
+  "lat": 45.1606614,
+  "lon": 10.7898412,
+  "tipo": "Point Address",
+  "score": 16.4992961884,
+  "comune": "Mantova",
+  "via": "Piazza Carlo d'Arco",
+  "civico": "7"
+ },
+ "43_0": {
+  "lat": 45.1608416,
+  "lon": 10.7965501,
+  "tipo": "Street",
+  "score": 10.4347925186,
+  "comune": "Mantova",
+  "via": "Piazza Seminario",
+  "civico": null
+ },
+ "44_0": {
+  "lat": 45.1584208,
+  "lon": 10.7976417,
+  "tipo": "Point Address",
+  "score": 11.4721765518,
+  "comune": "Mantova",
+  "via": "Via dell'Accademia",
+  "civico": "48"
+ },
+ "45_0": {
+  "lat": 45.1564106,
+  "lon": 10.7951587,
+  "tipo": "Point Address",
+  "score": 16.5061340332,
+  "comune": "Mantova",
+  "via": "Via Pietro Fortunato Calvi",
+  "civico": "83"
+ },
+ "45_1": {
+  "lat": 45.1563588,
+  "lon": 10.7952896,
+  "tipo": "Point Address",
+  "score": 16.5061340332,
+  "comune": "Mantova",
+  "via": "Via Pietro Fortunato Calvi",
+  "civico": "85"
+ },
+ "45_2": {
+  "lat": 45.1563578,
+  "lon": 10.7953373,
+  "tipo": "Point Address",
+  "score": 14.9454956055,
+  "comune": "Mantova",
+  "via": "Via Pietro Fortunato Calvi",
+  "civico": "87"
+ },
+ "46_0": {
+  "lat": 45.1583647,
+  "lon": 10.788403,
+  "tipo": "Point Address",
+  "score": 12.1801099777,
+  "comune": "Mantova",
+  "via": "Via Corrado",
+  "civico": "48"
+ },
+ "47_0": {
+  "lat": 45.1574751,
+  "lon": 10.7884701,
+  "tipo": "Point Address",
+  "score": 12.9208316803,
+  "comune": "Mantova",
+  "via": "Corso Vittorio Emanuele",
+  "civico": "28"
+ },
+ "47_1": {
+  "lat": 45.1576391,
+  "lon": 10.7868513,
+  "tipo": "Point Address",
+  "score": 12.9208316803,
+  "comune": "Mantova",
+  "via": "Corso Vittorio Emanuele",
+  "civico": "37"
+ },
+ "47_2": {
+  "lat": 45.1576392,
+  "lon": 10.7867995,
+  "tipo": "Point Address",
+  "score": 12.9208316803,
+  "comune": "Mantova",
+  "via": "Corso Vittorio Emanuele",
+  "civico": "39"
+ },
+ "47_3": {
+  "lat": 45.1575651,
+  "lon": 10.785088,
+  "tipo": "Point Address",
+  "score": 12.9208316803,
+  "comune": "Mantova",
+  "via": "Corso Vittorio Emanuele",
+  "civico": "57"
+ },
+ "47_4": {
+  "lat": 45.157505,
+  "lon": 10.7840603,
+  "tipo": "Point Address",
+  "score": 12.9208316803,
+  "comune": "Mantova",
+  "via": "Corso Vittorio Emanuele",
+  "civico": "69"
+ },
+ "47_5": {
+  "lat": 45.1573578,
+  "lon": 10.7854698,
+  "tipo": "Point Address",
+  "score": 12.9208316803,
+  "comune": "Mantova",
+  "via": "Corso Vittorio Emanuele",
+  "civico": "90"
+ },
+ "48_0": {
+  "lat": 45.1556219,
+  "lon": 10.7889284,
+  "tipo": "Point Address",
+  "score": 11.4721765518,
+  "comune": "Mantova",
+  "via": "Via Giovanni Chiassi",
+  "civico": "24"
+ },
+ "48_1": {
+  "lat": 45.1554324,
+  "lon": 10.7886581,
+  "tipo": "Point Address",
+  "score": 11.4721765518,
+  "comune": "Mantova",
+  "via": "Via Giovanni Chiassi",
+  "civico": "28"
+ },
+ "48_2": {
+  "lat": 45.1553981,
+  "lon": 10.7885966,
+  "tipo": "Point Address",
+  "score": 10.0248241425,
+  "comune": "Mantova",
+  "via": "Via Giovanni Chiassi",
+  "civico": "28A"
+ },
+ "49_0": {
+  "lat": 45.1537132,
+  "lon": 10.7883072,
+  "tipo": "Point Address",
+  "score": 14.3641214371,
+  "comune": "Mantova",
+  "via": "Via Carlo Poma",
+  "civico": "22"
+ },
+ "49_1": {
+  "lat": 45.1534164,
+  "lon": 10.789322,
+  "tipo": "Point Address",
+  "score": 14.3641214371,
+  "comune": "Mantova",
+  "via": "Via Carlo Poma",
+  "civico": "36"
+ },
+ "50_0": {
+  "lat": 45.1552373,
+  "lon": 10.7906098,
+  "tipo": "Point Address",
+  "score": 14.3641214371,
+  "comune": "Mantova",
+  "via": "Via Principe Amedeo",
+  "civico": "23"
+ },
+ "51_0": {
+  "lat": 45.1545508,
+  "lon": 10.7905183,
+  "tipo": "Point Address",
+  "score": 16.5061340332,
+  "comune": "Mantova",
+  "via": "Via Madonna dell'Orto",
+  "civico": "1"
+ },
+ "51_1": {
+  "lat": 45.1547582,
+  "lon": 10.7906997,
+  "tipo": "Point Address",
+  "score": 16.5061340332,
+  "comune": "Mantova",
+  "via": "Via Madonna dell'Orto",
+  "civico": "2"
+ },
+ "52_0": {
+  "lat": 45.1553187,
+  "lon": 10.7921085,
+  "tipo": "Point Address",
+  "score": 14.3641214371,
+  "comune": "Mantova",
+  "via": "Via Giuseppe Mazzini",
+  "civico": "3"
+ },
+ "52_1": {
+  "lat": 45.1538826,
+  "lon": 10.7911933,
+  "tipo": "Point Address",
+  "score": 12.9167690277,
+  "comune": "Mantova",
+  "via": "Via Giuseppe Mazzini",
+  "civico": "15A"
+ },
+ "53_0": {
+  "lat": 45.1530447,
+  "lon": 10.7921431,
+  "tipo": "Point Address",
+  "score": 16.5061340332,
+  "comune": "Mantova",
+  "via": "Via Isabella d'Este",
+  "civico": "31"
+ },
+ "54_0": {
+  "lat": 45.1534717,
+  "lon": 10.7939652,
+  "tipo": "Point Address",
+  "score": 14.3641214371,
+  "comune": "Mantova",
+  "via": "Via Pietro Frattini",
+  "civico": "7"
+ },
+ "54_1": {
+  "lat": 45.1523219,
+  "lon": 10.7953527,
+  "tipo": "Point Address",
+  "score": 14.3641214371,
+  "comune": "Mantova",
+  "via": "Via Pietro Frattini",
+  "civico": "60"
+ },
+ "55_0": {
+  "lat": 45.1521145,
+  "lon": 10.7930426,
+  "tipo": "Point Address",
+  "score": 13.840426445,
+  "comune": "Mantova",
+  "via": "Via Anselmo Guerrieri Gonzaga",
+  "civico": "10"
+ },
+ "56_0": {
+  "lat": 45.1526431,
+  "lon": 10.7956423,
+  "tipo": "Point Address",
+  "score": 14.3641214371,
+  "comune": "Mantova",
+  "via": "Via Lorenzo Gandolfo",
+  "civico": "11"
+ },
+ "56_1": {
+  "lat": 45.1519285,
+  "lon": 10.7951218,
+  "tipo": "Point Address",
+  "score": 14.3641214371,
+  "comune": "Mantova",
+  "via": "Via Lorenzo Gandolfo",
+  "civico": "13"
+ },
+ "57_0": {
+  "lat": 45.1606393,
+  "lon": 10.7972492,
+  "tipo": "Point Address",
+  "score": 12.1730003357,
+  "comune": "Mantova",
+  "via": "Piazza Sordello",
+  "civico": "16"
+ },
+ "58_0": {
+  "lat": 45.1599844,
+  "lon": 10.7885202,
+  "tipo": "Street",
+  "score": 12.6512937546,
+  "comune": "Mantova",
+  "via": "Via Angelo Scarsellini",
+  "civico": null
+ },
+ "59_0": {
+  "lat": 45.1572362,
+  "lon": 10.797432,
+  "tipo": "Point Address",
+  "score": 12.1801099777,
+  "comune": "Mantova",
+  "via": "Via Pomponazzo",
+  "civico": "58"
+ },
+ "59_1": {
+  "lat": 45.1568741,
+  "lon": 10.7973248,
+  "tipo": "Point Address",
+  "score": 12.1801099777,
+  "comune": "Mantova",
+  "via": "Via Pomponazzo",
+  "civico": "27"
+ },
+ "59_2": {
+  "lat": 45.155484,
+  "lon": 10.7965558,
+  "tipo": "Address Range",
+  "score": 12.0390281677,
+  "comune": "Mantova",
+  "via": "Via Pomponazzo",
+  "civico": "22"
+ },
+ "60_0": {
+  "lat": 45.1573712,
+  "lon": 10.7979984,
+  "tipo": "Point Address",
+  "score": 11.7158527374,
+  "comune": "Mantova",
+  "via": "Piazza Adolfo Viterbi",
+  "civico": "1"
+ },
+ "61_0": {
+  "lat": 45.1592917,
+  "lon": 10.7869121,
+  "tipo": "Point Address",
+  "score": 17.1738052368,
+  "comune": "Mantova",
+  "via": "Via Solferino e San Martino",
+  "civico": "11A"
+ },
+ "62_0": {
+  "lat": 45.1640294,
+  "lon": 10.7955443,
+  "tipo": "Street",
+  "score": 10.4347925186,
+  "comune": "Mantova",
+  "via": "Viale Mincio",
+  "civico": null
+ },
+ "63_0": {
+  "lat": 45.1531284,
+  "lon": 10.7899201,
+  "tipo": "Point Address",
+  "score": 14.3641214371,
+  "comune": "Mantova",
+  "via": "Via Giulio Romano",
+  "civico": "4"
+ },
+ "63_1": {
+  "lat": 45.1524462,
+  "lon": 10.7910328,
+  "tipo": "Point Address",
+  "score": 14.3641214371,
+  "comune": "Mantova",
+  "via": "Via Giulio Romano",
+  "civico": "13"
+ },
+ "63_2": {
+  "lat": 45.1515731,
+  "lon": 10.7936047,
+  "tipo": "Point Address",
+  "score": 14.3641214371,
+  "comune": "Mantova",
+  "via": "Via Giulio Romano",
+  "civico": "52"
+ },
+ "64_0": {
+  "lat": 45.1631357,
+  "lon": 10.7937153,
+  "tipo": "Point Address",
+  "score": 12.1730003357,
+  "comune": "Mantova",
+  "via": "Piazza Virgiliana",
+  "civico": "18"
+ },
+ "64_1": {
+  "lat": 45.1631715,
+  "lon": 10.7937588,
+  "tipo": "Point Address",
+  "score": 12.1730003357,
+  "comune": "Mantova",
+  "via": "Piazza Virgiliana",
+  "civico": "19"
+ },
+ "64_2": {
+  "lat": 45.1636465,
+  "lon": 10.7941811,
+  "tipo": "Point Address",
+  "score": 10.7256479263,
+  "comune": "Mantova",
+  "via": "Piazza Virgiliana",
+  "civico": "24B"
+ },
+ "64_3": {
+  "lat": 45.164086,
+  "lon": 10.794566,
+  "tipo": "Point Address",
+  "score": 13.4161996841,
+  "comune": "Mantova",
+  "via": "Piazza Virgiliana",
+  "civico": "25"
+ },
+ "64_4": {
+  "lat": 45.161224,
+  "lon": 10.794249,
+  "tipo": "Point Address",
+  "score": 12.1730003357,
+  "comune": "Mantova",
+  "via": "Piazza Virgiliana",
+  "civico": "55"
+ },
+ "65_0": {
+  "lat": 45.1607808,
+  "lon": 10.7923968,
+  "tipo": "Street",
+  "score": 12.6512937546,
+  "comune": "Mantova",
+  "via": "Piazza dei Filippini",
+  "civico": null
+ },
+ "66_0": {
+  "lat": 45.1645503,
+  "lon": 10.7925778,
+  "tipo": "Street",
+  "score": 12.6512937546,
+  "comune": "Mantova",
+  "via": "Piazza San Leonardo",
+  "civico": null
+ },
+ "67_0": {
+  "lat": 45.1610284,
+  "lon": 10.7979076,
+  "tipo": "Point Address",
+  "score": 16.4992961884,
+  "comune": "Mantova",
+  "via": "Piazza Canonica San Pietro",
+  "civico": "5"
+ },
+ "68_0": {
+  "lat": 45.1620132,
+  "lon": 10.7921823,
+  "tipo": "Point Address",
+  "score": 14.3641214371,
+  "comune": "Mantova",
+  "via": "Via Dario Tassoni",
+  "civico": "13"
+ },
+ "69_0": {
+  "lat": 45.1612229,
+  "lon": 10.7925685,
+  "tipo": "Point Address",
+  "score": 12.1801099777,
+  "comune": "Mantova",
+  "via": "Via Virgilio",
+  "civico": "4"
+ },
+ "70_0": {
+  "lat": 45.1613122,
+  "lon": 10.7909694,
+  "tipo": "Point Address",
+  "score": 11.4721765518,
+  "comune": "Mantova",
+  "via": "Via Giuseppe Finzi",
+  "civico": "5"
+ },
+ "70_1": {
+  "lat": 45.1613552,
+  "lon": 10.7908014,
+  "tipo": "Point Address",
+  "score": 11.4721765518,
+  "comune": "Mantova",
+  "via": "Via Giuseppe Finzi",
+  "civico": "7"
+ },
+ "71_0": {
+  "lat": 45.1606845,
+  "lon": 10.7930905,
+  "tipo": "Point Address",
+  "score": 11.3930397034,
+  "comune": "Mantova",
+  "via": "Via Camillo Benso Conte di Cavour",
+  "civico": "13"
+ },
+ "71_1": {
+  "lat": 45.1601489,
+  "lon": 10.7944928,
+  "tipo": "Point Address",
+  "score": 11.3930397034,
+  "comune": "Mantova",
+  "via": "Via Camillo Benso Conte di Cavour",
+  "civico": "35"
+ },
+ "72_0": {
+  "lat": 45.158063,
+  "lon": 10.7987953,
+  "tipo": "Point Address",
+  "score": 12.1730003357,
+  "comune": "Mantova",
+  "via": "Piazza Arche",
+  "civico": "5"
+ },
+ "73_0": {
+  "lat": 45.1597781,
+  "lon": 10.7922124,
+  "tipo": "Point Address",
+  "score": 14.3641214371,
+  "comune": "Mantova",
+  "via": "Via Domenico Fernelli",
+  "civico": "14"
+ },
+ "73_1": {
+  "lat": 45.1598307,
+  "lon": 10.792092,
+  "tipo": "Point Address",
+  "score": 14.3641214371,
+  "comune": "Mantova",
+  "via": "Via Domenico Fernelli",
+  "civico": "20"
+ },
+ "74_0": {
+  "lat": 45.160058,
+  "lon": 10.790325,
+  "tipo": "Point Address",
+  "score": 14.3641214371,
+  "comune": "Mantova",
+  "via": "Via dell'Arco",
+  "civico": "6"
+ },
+ "75_0": {
+  "lat": 45.1589137,
+  "lon": 10.7923984,
+  "tipo": "Point Address",
+  "score": 14.3641214371,
+  "comune": "Mantova",
+  "via": "Via Ippolito Nievo",
+  "civico": "8"
+ },
+ "75_1": {
+  "lat": 45.1583269,
+  "lon": 10.7910381,
+  "tipo": "Point Address",
+  "score": 14.3641214371,
+  "comune": "Mantova",
+  "via": "Via Ippolito Nievo",
+  "civico": "30"
+ },
+ "76_0": {
+  "lat": 45.1569752,
+  "lon": 10.7915965,
+  "tipo": "Point Address",
+  "score": 12.4000453949,
+  "comune": "Mantova",
+  "via": "Via Don Bartolomeo Grazioli",
+  "civico": "30A"
+ },
+ "77_0": {
+  "lat": 45.1585934,
+  "lon": 10.7961601,
+  "tipo": "Point Address",
+  "score": 14.3641214371,
+  "comune": "Mantova",
+  "via": "Via Roberto Ardigò",
+  "civico": "16"
+ },
+ "77_1": {
+  "lat": 45.1585767,
+  "lon": 10.7962186,
+  "tipo": "Point Address",
+  "score": 14.0288801193,
+  "comune": "Mantova",
+  "via": "Largo San Luigi Gonzaga",
+  "civico": "18"
+ },
+ "78_0": {
+  "lat": 45.1552177,
+  "lon": 10.7982322,
+  "tipo": "Point Address",
+  "score": 12.1730003357,
+  "comune": "Mantova",
+  "via": "Piazza Gasometro",
+  "civico": "1"
+ },
+ "79_0": {
+  "lat": 45.1576321,
+  "lon": 10.795823,
+  "tipo": "Point Address",
+  "score": 11.7158527374,
+  "comune": "Mantova",
+  "via": "Piazza Gabriele Bertazzolo",
+  "civico": "8"
+ },
+ "79_1": {
+  "lat": 45.15951,
+  "lon": 10.7986553,
+  "tipo": "Street",
+  "score": 10.3904619217,
+  "comune": "Mantova",
+  "via": "Piazza Giovanni Paccagnini",
+  "civico": null
+ },
+ "80_0": {
+  "lat": 45.1577142,
+  "lon": 10.7949669,
+  "tipo": "Point Address",
+  "score": 11.4721765518,
+  "comune": "Mantova",
+  "via": "Via Giuseppe Bertani",
+  "civico": "10"
+ },
+ "80_1": {
+  "lat": 45.157695,
+  "lon": 10.7949938,
+  "tipo": "Point Address",
+  "score": 11.4721765518,
+  "comune": "Mantova",
+  "via": "Via Giuseppe Bertani",
+  "civico": "12"
+ },
+ "81_0": {
+  "lat": 45.1567018,
+  "lon": 10.7922009,
+  "tipo": "Point Address",
+  "score": 14.3641214371,
+  "comune": "Mantova",
+  "via": "Via Filippo Corridoni",
+  "civico": "1"
+ },
+ "81_1": {
+  "lat": 45.1565911,
+  "lon": 10.7930034,
+  "tipo": "Point Address",
+  "score": 14.3641214371,
+  "comune": "Mantova",
+  "via": "Via Filippo Corridoni",
+  "civico": "17"
+ },
+ "82_0": {
+  "lat": 45.1595806,
+  "lon": 10.7933277,
+  "tipo": "Point Address",
+  "score": 11.4721765518,
+  "comune": "Mantova",
+  "via": "Via Luigi Pastro",
+  "civico": "6"
+ },
+ "83_0": {
+  "lat": 45.158345,
+  "lon": 10.7914746,
+  "tipo": "Point Address",
+  "score": 14.3641214371,
+  "comune": "Mantova",
+  "via": "Via Guglielmo Oberdan",
+  "civico": "23"
+ },
+ "84_0": {
+  "lat": 45.1546755,
+  "lon": 10.7958282,
+  "tipo": "Point Address",
+  "score": 14.3641214371,
+  "comune": "Mantova",
+  "via": "Via Gilberto Govi",
+  "civico": "21"
+ },
+ "85_0": {
+  "lat": 45.1590808,
+  "lon": 10.7907007,
+  "tipo": "Point Address",
+  "score": 9.9045667648,
+  "comune": "Mantova",
+  "via": "Via Giovanni Arrivabene",
+  "civico": "25"
+ },
+ "86_0": {
+  "lat": 45.1570386,
+  "lon": 10.7930349,
+  "tipo": "Point Address",
+  "score": 14.3641214371,
+  "comune": "Mantova",
+  "via": "Via Bruno Buozzi",
+  "civico": "3"
+ },
+ "87_0": {
+  "lat": 45.1624257,
+  "lon": 10.7956541,
+  "tipo": "Street",
+  "score": 10.4347925186,
+  "comune": "Mantova",
+  "via": "Piazza Virgiliana",
+  "civico": null
+ },
+ "88_0": {
+  "lat": 45.155208,
+  "lon": 10.7943485,
+  "tipo": "Point Address",
+  "score": 12.1801099777,
+  "comune": "Mantova",
+  "via": "Via Massari",
+  "civico": "9"
+ },
+ "89_0": {
+  "lat": 45.1555978,
+  "lon": 10.7939262,
+  "tipo": "Point Address",
+  "score": 12.1730003357,
+  "comune": "Mantova",
+  "via": "Vicolo Sottoriva",
+  "civico": "9"
+ },
+ "90_0": {
+  "lat": 45.1537224,
+  "lon": 10.7952234,
+  "tipo": "Point Address",
+  "score": 11.4721765518,
+  "comune": "Mantova",
+  "via": "Via Sant'Egidio",
+  "civico": "8"
+ },
+ "91_0": {
+  "lat": 45.1594279,
+  "lon": 10.7884754,
+  "tipo": "Point Address",
+  "score": 14.3641214371,
+  "comune": "Mantova",
+  "via": "Via Fratelli Bandiera",
+  "civico": "38"
+ },
+ "92_0": {
+  "lat": 45.1568612,
+  "lon": 10.788852,
+  "tipo": "Point Address",
+  "score": 14.3641214371,
+  "comune": "Mantova",
+  "via": "Via Alberto Mario",
+  "civico": "7"
+ },
+ "93_0": {
+  "lat": 45.1568862,
+  "lon": 10.7898566,
+  "tipo": "Point Address",
+  "score": 11.7158527374,
+  "comune": "Mantova",
+  "via": "Piazza Ottantesimo Fanteria",
+  "civico": "1"
+ },
+ "94_0": {
+  "lat": 45.1561291,
+  "lon": 10.7898997,
+  "tipo": "Point Address",
+  "score": 14.3641214371,
+  "comune": "Mantova",
+  "via": "Via Aldo Moro",
+  "civico": "5"
+ },
+ "95_0": {
+  "lat": 45.1563188,
+  "lon": 10.7861388,
+  "tipo": "Point Address",
+  "score": 15.6073207855,
+  "comune": "Mantova",
+  "via": "Via Tito Speri",
+  "civico": "25"
+ },
+ "95_1": {
+  "lat": 45.1561789,
+  "lon": 10.7863147,
+  "tipo": "Point Address",
+  "score": 14.3641214371,
+  "comune": "Mantova",
+  "via": "Via Tito Speri",
+  "civico": "27"
+ },
+ "95_2": {
+  "lat": 45.1559134,
+  "lon": 10.7867148,
+  "tipo": "Point Address",
+  "score": 14.3641214371,
+  "comune": "Mantova",
+  "via": "Via Tito Speri",
+  "civico": "33"
+ },
+ "95_3": {
+  "lat": 45.1559134,
+  "lon": 10.7867148,
+  "tipo": "Point Address",
+  "score": 12.7965116501,
+  "comune": "Mantova",
+  "via": "Via Tito Speri",
+  "civico": "33"
+ },
+ "96_0": {
+  "lat": 45.1563238,
+  "lon": 10.7850253,
+  "tipo": "Point Address",
+  "score": 14.3641214371,
+  "comune": "Mantova",
+  "via": "Via Giosuè Carducci",
+  "civico": "16"
+ },
+ "97_0": {
+  "lat": 45.1552791,
+  "lon": 10.7861798,
+  "tipo": "Point Address",
+  "score": 13.5238628387,
+  "comune": "Mantova",
+  "via": "Via Canal Bernardo",
+  "civico": "9"
+ },
+ "98_0": {
+  "lat": 45.1546028,
+  "lon": 10.7856891,
+  "tipo": "Point Address",
+  "score": 12.1801099777,
+  "comune": "Mantova",
+  "via": "Via Pero",
+  "civico": "8"
+ },
+ "99_0": {
+  "lat": 45.1565561,
+  "lon": 10.790182,
+  "tipo": "Point Address",
+  "score": 12.1801099777,
+  "comune": "Mantova",
+  "via": "Via Bellalancia",
+  "civico": "1"
+ },
+ "100_0": {
+  "lat": 45.1547064,
+  "lon": 10.7883588,
+  "tipo": "Point Address",
+  "score": 14.3641214371,
+  "comune": "Mantova",
+  "via": "Via Achille Sacchi",
+  "civico": "8"
+ },
+ "101_0": {
+  "lat": 45.1551724,
+  "lon": 10.7800547,
+  "tipo": "Point Address",
+  "score": 12.1801099777,
+  "comune": "Mantova",
+  "via": "Viale Fiume",
+  "civico": "5"
+ },
+ "101_1": {
+  "lat": 45.1540477,
+  "lon": 10.7782732,
+  "tipo": "Point Address",
+  "score": 10.7256479263,
+  "comune": "Mantova",
+  "via": "Viale Fiume",
+  "civico": "2B"
+ },
+ "101_2": {
+  "lat": 45.1527893,
+  "lon": 10.7757776,
+  "tipo": "Point Address",
+  "score": 10.7256479263,
+  "comune": "Mantova",
+  "via": "Viale Fiume",
+  "civico": "8A"
+ },
+ "101_3": {
+  "lat": 45.1547235,
+  "lon": 10.7788223,
+  "tipo": "Point Address",
+  "score": 12.1801099777,
+  "comune": "Mantova",
+  "via": "Viale Fiume",
+  "civico": "11"
+ },
+ "101_4": {
+  "lat": 45.1529255,
+  "lon": 10.775459,
+  "tipo": "Point Address",
+  "score": 12.1801099777,
+  "comune": "Mantova",
+  "via": "Viale Fiume",
+  "civico": "49"
+ },
+ "101_5": {
+  "lat": 45.1496073,
+  "lon": 10.7752251,
+  "tipo": "Point Address",
+  "score": 12.1801099777,
+  "comune": "Mantova",
+  "via": "Viale Fiume",
+  "civico": "18"
+ },
+ "101_6": {
+  "lat": 45.1499499,
+  "lon": 10.7744342,
+  "tipo": "Point Address",
+  "score": 12.1801099777,
+  "comune": "Mantova",
+  "via": "Viale Fiume",
+  "civico": "59"
+ },
+ "101_7": {
+  "lat": 45.1540565,
+  "lon": 10.777591,
+  "tipo": "Point Address",
+  "score": 13.4233093262,
+  "comune": "Mantova",
+  "via": "Viale Fiume",
+  "civico": "25"
+ },
+ "102_0": {
+  "lat": 45.1543859,
+  "lon": 10.7763698,
+  "tipo": "Point Address",
+  "score": 16.5061340332,
+  "comune": "Mantova",
+  "via": "Viale Leonardo da Vinci",
+  "civico": "7"
+ },
+ "103_0": {
+  "lat": 45.1553748,
+  "lon": 10.7776809,
+  "tipo": "Point Address",
+  "score": 14.3641214371,
+  "comune": "Mantova",
+  "via": "Via Alessandro Manzoni",
+  "civico": "11"
+ },
+ "103_1": {
+  "lat": 45.1553237,
+  "lon": 10.7775574,
+  "tipo": "Point Address",
+  "score": 14.3641214371,
+  "comune": "Mantova",
+  "via": "Via Alessandro Manzoni",
+  "civico": "13"
+ },
+ "104_0": {
+  "lat": 45.1952816,
+  "lon": 10.7927654,
+  "tipo": "Point Address",
+  "score": 13.5353221893,
+  "comune": "Porto Mantovano",
+  "via": "Via Vittorio Alfieri",
+  "civico": "3"
+ },
+ "104_1": {
+  "lat": 45.1537669,
+  "lon": 10.7742232,
+  "tipo": "Point Address",
+  "score": 14.3641214371,
+  "comune": "Mantova",
+  "via": "Viale Vittorio Alfieri",
+  "civico": "18"
+ },
+ "105_0": {
+  "lat": 45.1549078,
+  "lon": 10.7773809,
+  "tipo": "Point Address",
+  "score": 11.7626628876,
+  "comune": "Mantova",
+  "via": "Largo Petrarca",
+  "civico": "2"
+ },
+ "106_0": {
+  "lat": 45.1544188,
+  "lon": 10.7777928,
+  "tipo": "Point Address",
+  "score": 14.3641214371,
+  "comune": "Mantova",
+  "via": "Viale Ugo Foscolo",
+  "civico": "2"
+ },
+ "107_0": {
+  "lat": 45.1538524,
+  "lon": 10.775954,
+  "tipo": "Point Address",
+  "score": 12.1730003357,
+  "comune": "Mantova",
+  "via": "Piazzale Michelangelo",
+  "civico": "18"
+ },
+ "107_1": {
+  "lat": 45.1532927,
+  "lon": 10.7756974,
+  "tipo": "Point Address",
+  "score": 12.1730003357,
+  "comune": "Mantova",
+  "via": "Piazzale Michelangelo",
+  "civico": "1"
+ },
+ "108_0": {
+  "lat": 45.1311888,
+  "lon": 10.8506146,
+  "tipo": "Address Range",
+  "score": 13.7269039154,
+  "comune": "Mantova",
+  "via": "Via Galileo Ferraris",
+  "civico": "2"
+ },
+ "109_0": {
+  "lat": 45.1536213,
+  "lon": 10.7806519,
+  "tipo": "Point Address",
+  "score": 10.7256479263,
+  "comune": "Mantova",
+  "via": "Viale Hermada",
+  "civico": "1A"
+ },
+ "109_1": {
+  "lat": 45.1533896,
+  "lon": 10.7804039,
+  "tipo": "Point Address",
+  "score": 12.1801099777,
+  "comune": "Mantova",
+  "via": "Viale Hermada",
+  "civico": "4"
+ },
+ "110_0": {
+  "lat": 45.1521283,
+  "lon": 10.7790429,
+  "tipo": "Point Address",
+  "score": 12.1801099777,
+  "comune": "Mantova",
+  "via": "Viale Carso",
+  "civico": "6"
+ },
+ "111_0": {
+  "lat": 45.1518349,
+  "lon": 10.7777257,
+  "tipo": "Point Address",
+  "score": 12.1801099777,
+  "comune": "Mantova",
+  "via": "Viale Sabotino",
+  "civico": "4"
+ },
+ "111_1": {
+  "lat": 45.1524369,
+  "lon": 10.7775742,
+  "tipo": "Point Address",
+  "score": 12.1801099777,
+  "comune": "Mantova",
+  "via": "Viale Sabotino",
+  "civico": "8"
+ },
+ "111_2": {
+  "lat": 45.1532633,
+  "lon": 10.7772499,
+  "tipo": "Point Address",
+  "score": 12.1801099777,
+  "comune": "Mantova",
+  "via": "Viale Sabotino",
+  "civico": "12"
+ },
+ "112_0": {
+  "lat": 45.1517187,
+  "lon": 10.7768099,
+  "tipo": "Point Address",
+  "score": 14.0846195221,
+  "comune": "Mantova",
+  "via": "Piazza Alcide De Gasperi",
+  "civico": "3"
+ },
+ "112_1": {
+  "lat": 45.1559613,
+  "lon": 10.7758766,
+  "tipo": "Street",
+  "score": 12.3825235367,
+  "comune": "Mantova",
+  "via": "Piazza Alcide De Gasperi",
+  "civico": null
+ },
+ "112_2": {
+  "lat": 45.1515628,
+  "lon": 10.7761656,
+  "tipo": "Point Address",
+  "score": 14.0846195221,
+  "comune": "Mantova",
+  "via": "Piazza Alcide De Gasperi",
+  "civico": "11"
+ },
+ "113_0": {
+  "lat": 45.1510038,
+  "lon": 10.7770288,
+  "tipo": "Point Address",
+  "score": 12.1801099777,
+  "comune": "Mantova",
+  "via": "Viale Ortigara",
+  "civico": "1"
+ },
+ "114_0": {
+  "lat": 45.1507794,
+  "lon": 10.7753416,
+  "tipo": "Point Address",
+  "score": 16.5061340332,
+  "comune": "Mantova",
+  "via": "Viale Don Luigi Sturzo",
+  "civico": "4"
+ },
+ "115_0": {
+  "lat": 45.1510301,
+  "lon": 10.7793588,
+  "tipo": "Point Address",
+  "score": 12.1801099777,
+  "comune": "Mantova",
+  "via": "Viale Gorizia",
+  "civico": "12"
+ },
+ "115_1": {
+  "lat": 45.1511274,
+  "lon": 10.777906,
+  "tipo": "Point Address",
+  "score": 12.1801099777,
+  "comune": "Mantova",
+  "via": "Viale Gorizia",
+  "civico": "17"
+ },
+ "115_2": {
+  "lat": 45.1510963,
+  "lon": 10.777784,
+  "tipo": "Point Address",
+  "score": 10.7256479263,
+  "comune": "Mantova",
+  "via": "Viale Gorizia",
+  "civico": "17A"
+ },
+ "115_3": {
+  "lat": 45.1508798,
+  "lon": 10.7761628,
+  "tipo": "Point Address",
+  "score": 12.1801099777,
+  "comune": "Mantova",
+  "via": "Viale Gorizia",
+  "civico": "21"
+ },
+ "116_0": {
+  "lat": 45.1521192,
+  "lon": 10.7830897,
+  "tipo": "Point Address",
+  "score": 14.3571500778,
+  "comune": "Mantova",
+  "via": "Piazzale Antonio Gramsci",
+  "civico": "2"
+ },
+ "116_1": {
+  "lat": 45.1521121,
+  "lon": 10.7817078,
+  "tipo": "Point Address",
+  "score": 14.3571500778,
+  "comune": "Mantova",
+  "via": "Piazzale Antonio Gramsci",
+  "civico": "14"
+ },
+ "117_0": {
+  "lat": 45.1501354,
+  "lon": 10.7758883,
+  "tipo": "Point Address",
+  "score": 10.7256479263,
+  "comune": "Mantova",
+  "via": "Viale Oslavia",
+  "civico": "1B"
+ },
+ "117_1": {
+  "lat": 45.1496224,
+  "lon": 10.7759589,
+  "tipo": "Point Address",
+  "score": 12.1801099777,
+  "comune": "Mantova",
+  "via": "Viale Oslavia",
+  "civico": "2"
+ },
+ "117_2": {
+  "lat": 45.1500257,
+  "lon": 10.7757515,
+  "tipo": "Point Address",
+  "score": 12.1801099777,
+  "comune": "Mantova",
+  "via": "Viale Oslavia",
+  "civico": "3"
+ },
+ "117_3": {
+  "lat": 45.15004,
+  "lon": 10.7754408,
+  "tipo": "Point Address",
+  "score": 10.7256479263,
+  "comune": "Mantova",
+  "via": "Viale Oslavia",
+  "civico": "3A"
+ },
+ "117_4": {
+  "lat": 45.1495299,
+  "lon": 10.7759926,
+  "tipo": "Point Address",
+  "score": 12.1801099777,
+  "comune": "Mantova",
+  "via": "Viale Oslavia",
+  "civico": "10"
+ },
+ "118_0": {
+  "lat": 45.1492338,
+  "lon": 10.7761953,
+  "tipo": "Point Address",
+  "score": 14.3641214371,
+  "comune": "Mantova",
+  "via": "Viale Divisione Acqui",
+  "civico": "7"
+ },
+ "118_1": {
+  "lat": 45.149591,
+  "lon": 10.7764008,
+  "tipo": "Point Address",
+  "score": 14.3641214371,
+  "comune": "Mantova",
+  "via": "Viale Divisione Acqui",
+  "civico": "10"
+ },
+ "119_0": {
+  "lat": 45.1488155,
+  "lon": 10.7780543,
+  "tipo": "Point Address",
+  "score": 12.1801099777,
+  "comune": "Mantova",
+  "via": "Viale Montenero",
+  "civico": "14"
+ },
+ "120_0": {
+  "lat": 45.1493928,
+  "lon": 10.7775262,
+  "tipo": "Point Address",
+  "score": 11.4721765518,
+  "comune": "Mantova",
+  "via": "Viale Angelo Parilla",
+  "civico": "3"
+ },
+ "120_1": {
+  "lat": 45.1500369,
+  "lon": 10.7768987,
+  "tipo": "Point Address",
+  "score": 11.4721765518,
+  "comune": "Mantova",
+  "via": "Viale Angelo Parilla",
+  "civico": "4"
+ },
+ "121_0": {
+  "lat": 45.1507278,
+  "lon": 10.7784435,
+  "tipo": "Point Address",
+  "score": 11.4721765518,
+  "comune": "Mantova",
+  "via": "Viale Gianevangelista Gobio",
+  "civico": "3"
+ },
+ "121_1": {
+  "lat": 45.15002,
+  "lon": 10.7783661,
+  "tipo": "Point Address",
+  "score": 11.4721765518,
+  "comune": "Mantova",
+  "via": "Viale Gianevangelista Gobio",
+  "civico": "8"
+ },
+ "121_2": {
+  "lat": 45.1495445,
+  "lon": 10.7789084,
+  "tipo": "Point Address",
+  "score": 11.4721765518,
+  "comune": "Mantova",
+  "via": "Viale Gianevangelista Gobio",
+  "civico": "17"
+ },
+ "122_0": {
+  "lat": 45.1495574,
+  "lon": 10.7793627,
+  "tipo": "Point Address",
+  "score": 14.0846195221,
+  "comune": "Mantova",
+  "via": "Piazza Salvo D'Acquisto",
+  "civico": "10"
+ },
+ "123_0": {
+  "lat": 45.1493409,
+  "lon": 10.7828193,
+  "tipo": "Point Address",
+  "score": 14.7378940582,
+  "comune": "Mantova",
+  "via": "Viale Brigata Mantova",
+  "civico": "1"
+ },
+ "123_1": {
+  "lat": 45.1494068,
+  "lon": 10.7818106,
+  "tipo": "Point Address",
+  "score": 14.7378940582,
+  "comune": "Mantova",
+  "via": "Viale Brigata Mantova",
+  "civico": "4"
+ },
+ "123_2": {
+  "lat": 45.1492427,
+  "lon": 10.780823,
+  "tipo": "Point Address",
+  "score": 14.7378940582,
+  "comune": "Mantova",
+  "via": "Viale Brigata Mantova",
+  "civico": "10"
+ },
+ "123_3": {
+  "lat": 45.1490425,
+  "lon": 10.7811513,
+  "tipo": "Point Address",
+  "score": 14.7378940582,
+  "comune": "Mantova",
+  "via": "Viale Brigata Mantova",
+  "civico": "17"
+ },
+ "124_0": {
+  "lat": 45.1509662,
+  "lon": 10.7797598,
+  "tipo": "Point Address",
+  "score": 14.3641214371,
+  "comune": "Mantova",
+  "via": "Viale Luigi Vaschi",
+  "civico": "1"
+ },
+ "124_1": {
+  "lat": 45.1494188,
+  "lon": 10.7798601,
+  "tipo": "Point Address",
+  "score": 14.3641214371,
+  "comune": "Mantova",
+  "via": "Viale Luigi Vaschi",
+  "civico": "12"
+ },
+ "124_2": {
+  "lat": 45.1491849,
+  "lon": 10.7799173,
+  "tipo": "Point Address",
+  "score": 12.9167690277,
+  "comune": "Mantova",
+  "via": "Viale Luigi Vaschi",
+  "civico": "12A"
+ },
+ "125_0": {
+  "lat": 45.1507883,
+  "lon": 10.7812641,
+  "tipo": "Point Address",
+  "score": 11.4721765518,
+  "comune": "Mantova",
+  "via": "Viale dei Partigiani",
+  "civico": "1"
+ },
+ "125_1": {
+  "lat": 45.150332,
+  "lon": 10.7807102,
+  "tipo": "Point Address",
+  "score": 12.7153759003,
+  "comune": "Mantova",
+  "via": "Viale dei Partigiani",
+  "civico": "25"
+ },
+ "125_2": {
+  "lat": 45.1500751,
+  "lon": 10.7803919,
+  "tipo": "Point Address",
+  "score": 11.4721765518,
+  "comune": "Mantova",
+  "via": "Viale dei Partigiani",
+  "civico": "39"
+ },
+ "126_0": {
+  "lat": 45.1497998,
+  "lon": 10.780755,
+  "tipo": "Point Address",
+  "score": 14.3641214371,
+  "comune": "Mantova",
+  "via": "Via Fratelli Rosselli",
+  "civico": "5"
+ },
+ "126_1": {
+  "lat": 45.1500069,
+  "lon": 10.7811316,
+  "tipo": "Point Address",
+  "score": 14.3641214371,
+  "comune": "Mantova",
+  "via": "Via Fratelli Rosselli",
+  "civico": "6"
+ },
+ "127_0": {
+  "lat": 45.1483346,
+  "lon": 10.7816769,
+  "tipo": "Point Address",
+  "score": 14.3641214371,
+  "comune": "Mantova",
+  "via": "Viale Erasmo Boschetti",
+  "civico": "1"
+ },
+ "128_0": {
+  "lat": 45.1503105,
+  "lon": 10.7816811,
+  "tipo": "Point Address",
+  "score": 14.110994339,
+  "comune": "Mantova",
+  "via": "Via Generale Giuseppe Tellera",
+  "civico": "6"
+ },
+ "128_1": {
+  "lat": 45.1500562,
+  "lon": 10.7817677,
+  "tipo": "Point Address",
+  "score": 14.110994339,
+  "comune": "Mantova",
+  "via": "Via Generale Giuseppe Tellera",
+  "civico": "8"
+ },
+ "128_2": {
+  "lat": 45.149622,
+  "lon": 10.7819157,
+  "tipo": "Point Address",
+  "score": 12.6706123352,
+  "comune": "Mantova",
+  "via": "Via Generale Giuseppe Tellera",
+  "civico": "10A"
+ },
+ "128_3": {
+  "lat": 45.1491463,
+  "lon": 10.7821084,
+  "tipo": "Point Address",
+  "score": 14.110994339,
+  "comune": "Mantova",
+  "via": "Via Generale Giuseppe Tellera",
+  "civico": "12"
+ },
+ "128_4": {
+  "lat": 45.1486412,
+  "lon": 10.7821831,
+  "tipo": "Point Address",
+  "score": 14.110994339,
+  "comune": "Mantova",
+  "via": "Via Generale Giuseppe Tellera",
+  "civico": "14"
+ },
+ "129_0": {
+  "lat": 45.1501943,
+  "lon": 10.7827244,
+  "tipo": "Point Address",
+  "score": 12.1801099777,
+  "comune": "Mantova",
+  "via": "Viale Montello",
+  "civico": "17"
+ },
+ "130_0": {
+  "lat": 45.150953,
+  "lon": 10.7718594,
+  "tipo": "Point Address",
+  "score": 10.5615673065,
+  "comune": "Mantova",
+  "via": "Via Stefano Davari",
+  "civico": "4"
+ },
+ "131_0": {
+  "lat": 45.1584388,
+  "lon": 10.7829454,
+  "tipo": "Point Address",
+  "score": 10.1161413193,
+  "comune": "Mantova",
+  "via": "Piazza Don Eugenio Leoni",
+  "civico": "13"
+ },
+ "132_0": {
+  "lat": 45.1483356,
+  "lon": 10.7918751,
+  "tipo": "Point Address",
+  "score": 12.1801099777,
+  "comune": "Mantova",
+  "via": "Via Tione",
+  "civico": "3"
+ },
+ "133_0": {
+  "lat": 45.1500392,
+  "lon": 10.7847396,
+  "tipo": "Point Address",
+  "score": 14.3641214371,
+  "comune": "Mantova",
+  "via": "Viale Monte Grappa",
+  "civico": "11"
+ },
+ "133_1": {
+  "lat": 45.1497894,
+  "lon": 10.7849153,
+  "tipo": "Street",
+  "score": 12.6512937546,
+  "comune": "Mantova",
+  "via": "Viale Monte Grappa",
+  "civico": null
+ },
+ "134_0": {
+  "lat": 45.147581,
+  "lon": 10.7959981,
+  "tipo": "Street",
+  "score": 12.6512937546,
+  "comune": "Mantova",
+  "via": "Piazza Cesare Mozzarelli",
+  "civico": null
+ },
+ "134_1": {
+  "lat": 45.147581,
+  "lon": 10.7959981,
+  "tipo": "Street",
+  "score": 12.6512937546,
+  "comune": "Mantova",
+  "via": "Piazza Cesare Mozzarelli",
+  "civico": null
+ },
+ "135_0": {
+  "lat": 45.1479251,
+  "lon": 10.796058,
+  "tipo": "Point Address",
+  "score": 14.3641214371,
+  "comune": "Mantova",
+  "via": "Viale Salvador Allende",
+  "civico": "2"
+ },
+ "135_1": {
+  "lat": 45.1479567,
+  "lon": 10.7965326,
+  "tipo": "Point Address",
+  "score": 14.3641214371,
+  "comune": "Mantova",
+  "via": "Viale Salvador Allende",
+  "civico": "6"
+ },
+ "135_2": {
+  "lat": 45.1476754,
+  "lon": 10.7977414,
+  "tipo": "Point Address",
+  "score": 14.3641214371,
+  "comune": "Mantova",
+  "via": "Viale Salvador Allende",
+  "civico": "23"
+ },
+ "135_3": {
+  "lat": 45.1476915,
+  "lon": 10.7979379,
+  "tipo": "Point Address",
+  "score": 14.3641214371,
+  "comune": "Mantova",
+  "via": "Viale Salvador Allende",
+  "civico": "31"
+ },
+ "136_0": {
+  "lat": 45.1476363,
+  "lon": 10.7987305,
+  "tipo": "Point Address",
+  "score": 16.5061340332,
+  "comune": "Mantova",
+  "via": "Via Leopoldo Camillo Volta",
+  "civico": "1"
+ },
+ "136_1": {
+  "lat": 45.1467601,
+  "lon": 10.7986281,
+  "tipo": "Point Address",
+  "score": 16.5061340332,
+  "comune": "Mantova",
+  "via": "Via Leopoldo Camillo Volta",
+  "civico": "5"
+ },
+ "136_2": {
+  "lat": 45.1463391,
+  "lon": 10.7987619,
+  "tipo": "Point Address",
+  "score": 16.5061340332,
+  "comune": "Mantova",
+  "via": "Via Leopoldo Camillo Volta",
+  "civico": "7"
+ },
+ "136_3": {
+  "lat": 45.1458457,
+  "lon": 10.798651,
+  "tipo": "Point Address",
+  "score": 15.0657529831,
+  "comune": "Mantova",
+  "via": "Via Leopoldo Camillo Volta",
+  "civico": "9A"
+ },
+ "136_4": {
+  "lat": 45.1465052,
+  "lon": 10.7984842,
+  "tipo": "Street",
+  "score": 14.8251695633,
+  "comune": "Mantova",
+  "via": "Via Leopoldo Camillo Volta",
+  "civico": null
+ },
+ "136_5": {
+  "lat": 45.1449622,
+  "lon": 10.7981935,
+  "tipo": "Point Address",
+  "score": 16.5061340332,
+  "comune": "Mantova",
+  "via": "Via Leopoldo Camillo Volta",
+  "civico": "12"
+ },
+ "136_6": {
+  "lat": 45.1451934,
+  "lon": 10.7986164,
+  "tipo": "Point Address",
+  "score": 16.5061340332,
+  "comune": "Mantova",
+  "via": "Via Leopoldo Camillo Volta",
+  "civico": "17"
+ },
+ "137_0": {
+  "lat": 45.1468807,
+  "lon": 10.7959318,
+  "tipo": "Point Address",
+  "score": 14.3641214371,
+  "comune": "Mantova",
+  "via": "Via Ludovico Grossi",
+  "civico": "2"
+ },
+ "137_1": {
+  "lat": 45.1461536,
+  "lon": 10.7968733,
+  "tipo": "Point Address",
+  "score": 14.3641214371,
+  "comune": "Mantova",
+  "via": "Via Ludovico Grossi",
+  "civico": "3"
+ },
+ "137_2": {
+  "lat": 45.1464316,
+  "lon": 10.7980669,
+  "tipo": "Point Address",
+  "score": 14.3641214371,
+  "comune": "Mantova",
+  "via": "Via Ludovico Grossi",
+  "civico": "5"
+ },
+ "137_3": {
+  "lat": 45.1465485,
+  "lon": 10.7975124,
+  "tipo": "Street",
+  "score": 12.6512937546,
+  "comune": "Mantova",
+  "via": "Via Ludovico Grossi",
+  "civico": null
+ },
+ "138_0": {
+  "lat": 45.1445427,
+  "lon": 10.7976636,
+  "tipo": "Point Address",
+  "score": 14.3641214371,
+  "comune": "Mantova",
+  "via": "Via Giuseppe Scalarini",
+  "civico": "6"
+ },
+ "139_0": {
+  "lat": 45.1455292,
+  "lon": 10.8006324,
+  "tipo": "Street",
+  "score": 12.6512937546,
+  "comune": "Mantova",
+  "via": "Strada Diga Masetti",
+  "civico": null
+ },
+ "139_1": {
+  "lat": 45.1458613,
+  "lon": 10.801784,
+  "tipo": "Point Address",
+  "score": 12.9167690277,
+  "comune": "Mantova",
+  "via": "Strada Diga Masetti",
+  "civico": "1F"
+ },
+ "139_2": {
+  "lat": 45.1459392,
+  "lon": 10.8020681,
+  "tipo": "Point Address",
+  "score": 12.9167690277,
+  "comune": "Mantova",
+  "via": "Strada Diga Masetti",
+  "civico": "1G"
+ },
+ "139_3": {
+  "lat": 45.1459459,
+  "lon": 10.8028951,
+  "tipo": "Point Address",
+  "score": 14.3641214371,
+  "comune": "Mantova",
+  "via": "Strada Diga Masetti",
+  "civico": "5"
+ },
+ "140_0": {
+  "lat": 45.1454931,
+  "lon": 10.8007998,
+  "tipo": "Point Address",
+  "score": 11.4452857971,
+  "comune": "Mantova",
+  "via": "Via Wolfgang Amadeus Mozart",
+  "civico": "2"
+ },
+ "140_1": {
+  "lat": 45.1448983,
+  "lon": 10.8011889,
+  "tipo": "Point Address",
+  "score": 11.4452857971,
+  "comune": "Mantova",
+  "via": "Via Wolfgang Amadeus Mozart",
+  "civico": "12"
+ },
+ "140_2": {
+  "lat": 45.1444611,
+  "lon": 10.8010934,
+  "tipo": "Point Address",
+  "score": 12.6884860992,
+  "comune": "Mantova",
+  "via": "Via Wolfgang Amadeus Mozart",
+  "civico": "25"
+ },
+ "140_3": {
+  "lat": 45.1439607,
+  "lon": 10.8011661,
+  "tipo": "Point Address",
+  "score": 11.4452857971,
+  "comune": "Mantova",
+  "via": "Via Wolfgang Amadeus Mozart",
+  "civico": "27"
+ },
+ "140_4": {
+  "lat": 45.1436159,
+  "lon": 10.8013335,
+  "tipo": "Point Address",
+  "score": 11.4452857971,
+  "comune": "Mantova",
+  "via": "Via Wolfgang Amadeus Mozart",
+  "civico": "29"
+ },
+ "141_0": {
+  "lat": 45.1449229,
+  "lon": 10.8020859,
+  "tipo": "Point Address",
+  "score": 13.2674026489,
+  "comune": "Mantova",
+  "via": "Via Lodovico Ariosto",
+  "civico": "22"
+ },
+ "141_1": {
+  "lat": 45.144781,
+  "lon": 10.8021387,
+  "tipo": "Point Address",
+  "score": 13.2674026489,
+  "comune": "Mantova",
+  "via": "Via Lodovico Ariosto",
+  "civico": "49"
+ },
+ "141_2": {
+  "lat": 45.1443921,
+  "lon": 10.7985521,
+  "tipo": "Point Address",
+  "score": 11.8200492859,
+  "comune": "Mantova",
+  "via": "Via Lodovico Ariosto",
+  "civico": "2B"
+ },
+ "141_3": {
+  "lat": 45.1450439,
+  "lon": 10.8028493,
+  "tipo": "Point Address",
+  "score": 13.2674026489,
+  "comune": "Mantova",
+  "via": "Via Lodovico Ariosto",
+  "civico": "63"
+ },
+ "142_0": {
+  "lat": 45.1457947,
+  "lon": 10.7895539,
+  "tipo": "Point Address",
+  "score": 13.4575166702,
+  "comune": "Mantova",
+  "via": "Via Gian Battista Visi",
+  "civico": "5"
+ },
+ "142_1": {
+  "lat": 45.1456945,
+  "lon": 10.7891614,
+  "tipo": "Street",
+  "score": 11.7412395477,
+  "comune": "Mantova",
+  "via": "Via Gian Battista Visi",
+  "civico": null
+ },
+ "142_2": {
+  "lat": 45.1471176,
+  "lon": 10.7842521,
+  "tipo": "Point Address",
+  "score": 13.4575166702,
+  "comune": "Mantova",
+  "via": "Via Gian Battista Visi",
+  "civico": "59"
+ },
+ "143_0": {
+  "lat": 45.1455376,
+  "lon": 10.7933823,
+  "tipo": "Street",
+  "score": 9.9794015884,
+  "comune": "Mantova",
+  "via": "Piazzale Monte Lungo",
+  "civico": null
+ },
+ "144_0": {
+  "lat": 45.1496027,
+  "lon": 10.7869615,
+  "tipo": "Point Address",
+  "score": 14.3571500778,
+  "comune": "Mantova",
+  "via": "Piazzale Vittorio Veneto",
+  "civico": "3"
+ },
+ "145_0": {
+  "lat": 45.1460894,
+  "lon": 10.7856895,
+  "tipo": "Point Address",
+  "score": 14.3641214371,
+  "comune": "Mantova",
+  "via": "Via Bartolomeo Platina",
+  "civico": "1"
+ },
+ "146_0": {
+  "lat": 45.1464185,
+  "lon": 10.7822734,
+  "tipo": "Point Address",
+  "score": 11.4721765518,
+  "comune": "Mantova",
+  "via": "Via Argentina Altobelli",
+  "civico": "3"
+ },
+ "146_1": {
+  "lat": 45.1464419,
+  "lon": 10.7814394,
+  "tipo": "Point Address",
+  "score": 11.4721765518,
+  "comune": "Mantova",
+  "via": "Via Argentina Altobelli",
+  "civico": "5"
+ },
+ "146_2": {
+  "lat": 45.1462622,
+  "lon": 10.780752,
+  "tipo": "Point Address",
+  "score": 11.4721765518,
+  "comune": "Mantova",
+  "via": "Via Argentina Altobelli",
+  "civico": "11"
+ },
+ "146_3": {
+  "lat": 45.1461997,
+  "lon": 10.7807077,
+  "tipo": "Point Address",
+  "score": 11.4721765518,
+  "comune": "Mantova",
+  "via": "Via Argentina Altobelli",
+  "civico": "13"
+ },
+ "147_0": {
+  "lat": 45.1458831,
+  "lon": 10.779204,
+  "tipo": "Point Address",
+  "score": 14.3641214371,
+  "comune": "Mantova",
+  "via": "Viale Pietro Nenni",
+  "civico": "2"
+ },
+ "147_1": {
+  "lat": 45.1457706,
+  "lon": 10.7803132,
+  "tipo": "Point Address",
+  "score": 14.3641214371,
+  "comune": "Mantova",
+  "via": "Viale Pietro Nenni",
+  "civico": "8"
+ },
+ "147_2": {
+  "lat": 45.1627509,
+  "lon": 10.8462501,
+  "tipo": "Point Address",
+  "score": 13.5353221893,
+  "comune": "San Giorgio Bigarello",
+  "via": "Via Pietro Nenni",
+  "civico": "12"
+ },
+ "148_0": {
+  "lat": 45.1464735,
+  "lon": 10.7782352,
+  "tipo": "Point Address",
+  "score": 14.3641214371,
+  "comune": "Mantova",
+  "via": "Via Ilaria Alpi",
+  "civico": "1"
+ },
+ "148_1": {
+  "lat": 45.1470786,
+  "lon": 10.7789625,
+  "tipo": "Street",
+  "score": 12.6512937546,
+  "comune": "Mantova",
+  "via": "Via Ilaria Alpi",
+  "civico": null
+ },
+ "149_0": {
+  "lat": 45.1468645,
+  "lon": 10.7821362,
+  "tipo": "Street",
+  "score": 14.8251695633,
+  "comune": "Mantova",
+  "via": "Via Don Maurizio Maraglio",
+  "civico": null
+ },
+ "150_0": {
+  "lat": 45.1459664,
+  "lon": 10.7695628,
+  "tipo": "Point Address",
+  "score": 14.3641214371,
+  "comune": "Mantova",
+  "via": "Via Achille Loria",
+  "civico": "2"
+ },
+ "151_0": {
+  "lat": 45.1434332,
+  "lon": 10.768423,
+  "tipo": "Point Address",
+  "score": 12.1801099777,
+  "comune": "Mantova",
+  "via": "Via Charleville",
+  "civico": "1"
+ },
+ "152_0": {
+  "lat": 45.1423728,
+  "lon": 10.7682436,
+  "tipo": "Point Address",
+  "score": 10.7256479263,
+  "comune": "Mantova",
+  "via": "Via Nevers",
+  "civico": "2A"
+ },
+ "152_1": {
+  "lat": 45.1424511,
+  "lon": 10.7685537,
+  "tipo": "Street",
+  "score": 10.4347925186,
+  "comune": "Mantova",
+  "via": "Via Nevers",
+  "civico": null
+ },
+ "152_2": {
+  "lat": 45.1424511,
+  "lon": 10.7685537,
+  "tipo": "Street",
+  "score": 10.4347925186,
+  "comune": "Mantova",
+  "via": "Via Nevers",
+  "civico": null
+ },
+ "153_0": {
+  "lat": 45.1418816,
+  "lon": 10.7716639,
+  "tipo": "Point Address",
+  "score": 14.3641214371,
+  "comune": "Mantova",
+  "via": "Strada Lago Paiolo",
+  "civico": "10"
+ },
+ "154_0": {
+  "lat": 45.1510362,
+  "lon": 10.7722564,
+  "tipo": "Point Address",
+  "score": 12.1801099777,
+  "comune": "Mantova",
+  "via": "Viale Pompilio",
+  "civico": "21"
+ },
+ "154_1": {
+  "lat": 45.1503401,
+  "lon": 10.7723118,
+  "tipo": "Point Address",
+  "score": 12.1801099777,
+  "comune": "Mantova",
+  "via": "Viale Pompilio",
+  "civico": "33"
+ },
+ "154_2": {
+  "lat": 45.1495739,
+  "lon": 10.7723553,
+  "tipo": "Point Address",
+  "score": 10.7256479263,
+  "comune": "Mantova",
+  "via": "Viale Pompilio",
+  "civico": "37A"
+ },
+ "154_3": {
+  "lat": 45.1494077,
+  "lon": 10.7730416,
+  "tipo": "Point Address",
+  "score": 12.1801099777,
+  "comune": "Mantova",
+  "via": "Viale Pompilio",
+  "civico": "38"
+ },
+ "155_0": {
+  "lat": 45.1504792,
+  "lon": 10.7689687,
+  "tipo": "Point Address",
+  "score": 14.3641214371,
+  "comune": "Mantova",
+  "via": "Via Aliano Bracci",
+  "civico": "13"
+ },
+ "155_1": {
+  "lat": 45.1505003,
+  "lon": 10.7693531,
+  "tipo": "Point Address",
+  "score": 14.3641214371,
+  "comune": "Mantova",
+  "via": "Via Aliano Bracci",
+  "civico": "15"
+ },
+ "155_2": {
+  "lat": 45.1495443,
+  "lon": 10.7689381,
+  "tipo": "Point Address",
+  "score": 14.3641214371,
+  "comune": "Mantova",
+  "via": "Via Aliano Bracci",
+  "civico": "31"
+ },
+ "155_3": {
+  "lat": 45.149765,
+  "lon": 10.7688351,
+  "tipo": "Point Address",
+  "score": 14.3641214371,
+  "comune": "Mantova",
+  "via": "Via Aliano Bracci",
+  "civico": "33"
+ },
+ "156_0": {
+  "lat": 45.1491585,
+  "lon": 10.7684895,
+  "tipo": "Point Address",
+  "score": 14.3641214371,
+  "comune": "Mantova",
+  "via": "Via Ernesto Soncini",
+  "civico": "1"
+ },
+ "157_0": {
+  "lat": 45.1500925,
+  "lon": 10.7665448,
+  "tipo": "Street",
+  "score": 10.4347925186,
+  "comune": "Mantova",
+  "via": "Piazza Puskin",
+  "civico": null
+ },
+ "158_0": {
+  "lat": 45.1505468,
+  "lon": 10.7652722,
+  "tipo": "Point Address",
+  "score": 12.1801099777,
+  "comune": "Mantova",
+  "via": "Viale Europa",
+  "civico": "29"
+ },
+ "158_1": {
+  "lat": 45.1497279,
+  "lon": 10.7638187,
+  "tipo": "Point Address",
+  "score": 12.1801099777,
+  "comune": "Mantova",
+  "via": "Viale Europa",
+  "civico": "43"
+ },
+ "159_0": {
+  "lat": 45.1493195,
+  "lon": 10.7643122,
+  "tipo": "Street",
+  "score": 10.4347925186,
+  "comune": "Mantova",
+  "via": "Via Azuchi",
+  "civico": null
+ },
+ "160_0": {
+  "lat": 45.1629879,
+  "lon": 10.8202375,
+  "tipo": "Street",
+  "score": 10.4347925186,
+  "comune": "Mantova",
+  "via": "Via Bolzano",
+  "civico": null
+ },
+ "161_0": {
+  "lat": 45.1595051,
+  "lon": 10.8275067,
+  "tipo": "Point Address",
+  "score": 12.1801099777,
+  "comune": "Mantova",
+  "via": "Viale Lombardia",
+  "civico": "11"
+ },
+ "161_1": {
+  "lat": 45.16031,
+  "lon": 10.8246865,
+  "tipo": "Point Address",
+  "score": 12.1801099777,
+  "comune": "Mantova",
+  "via": "Viale Lombardia",
+  "civico": "12"
+ },
+ "162_0": {
+  "lat": 45.1629814,
+  "lon": 10.8217646,
+  "tipo": "Point Address",
+  "score": 12.1801099777,
+  "comune": "Mantova",
+  "via": "Viale Marche",
+  "civico": "19"
+ },
+ "163_0": {
+  "lat": 45.145369,
+  "lon": 10.7973002,
+  "tipo": "Point Address",
+  "score": 11.0618391037,
+  "comune": "Mantova",
+  "via": "Via Alessandro Luzio",
+  "civico": "9"
+ },
+ "164_0": {
+  "lat": 45.1628105,
+  "lon": 10.8251433,
+  "tipo": "Point Address",
+  "score": 11.4721765518,
+  "comune": "Mantova",
+  "via": "Via Filippo Juvara",
+  "civico": "16"
+ },
+ "164_1": {
+  "lat": 45.1620936,
+  "lon": 10.8261112,
+  "tipo": "Point Address",
+  "score": 10.0248241425,
+  "comune": "Mantova",
+  "via": "Via Filippo Juvara",
+  "civico": "46A"
+ },
+ "164_2": {
+  "lat": 45.1608648,
+  "lon": 10.8286977,
+  "tipo": "Point Address",
+  "score": 11.4721765518,
+  "comune": "Mantova",
+  "via": "Via Filippo Juvara",
+  "civico": "52"
+ },
+ "165_0": {
+  "lat": 45.1614102,
+  "lon": 10.8255634,
+  "tipo": "Point Address",
+  "score": 10.7256479263,
+  "comune": "Mantova",
+  "via": "Viale Veneto",
+  "civico": "1B"
+ },
+ "165_1": {
+  "lat": 45.1617077,
+  "lon": 10.8226494,
+  "tipo": "Point Address",
+  "score": 10.7256479263,
+  "comune": "Mantova",
+  "via": "Viale Veneto",
+  "civico": "13B"
+ },
+ "165_2": {
+  "lat": 45.1610199,
+  "lon": 10.8221312,
+  "tipo": "Point Address",
+  "score": 10.7256479263,
+  "comune": "Mantova",
+  "via": "Viale Veneto",
+  "civico": "17B"
+ },
+ "165_3": {
+  "lat": 45.1606338,
+  "lon": 10.8218788,
+  "tipo": "Point Address",
+  "score": 10.7256479263,
+  "comune": "Mantova",
+  "via": "Viale Veneto",
+  "civico": "23A"
+ },
+ "166_0": {
+  "lat": 45.1594661,
+  "lon": 10.8222955,
+  "tipo": "Point Address",
+  "score": 16.5061340332,
+  "comune": "Mantova",
+  "via": "Viale Valle d'Aosta",
+  "civico": "1"
+ },
+ "166_1": {
+  "lat": 45.1609705,
+  "lon": 10.8232152,
+  "tipo": "Street",
+  "score": 14.8251686096,
+  "comune": "Mantova",
+  "via": "Viale Valle d'Aosta",
+  "civico": null
+ },
+ "166_2": {
+  "lat": 45.1609705,
+  "lon": 10.8232152,
+  "tipo": "Street",
+  "score": 14.8251686096,
+  "comune": "Mantova",
+  "via": "Viale Valle d'Aosta",
+  "civico": null
+ },
+ "167_0": {
+  "lat": 45.1727987,
+  "lon": 10.7873037,
+  "tipo": "Point Address",
+  "score": 14.3571500778,
+  "comune": "Mantova",
+  "via": "Piazza Porta Giulia",
+  "civico": "1"
+ },
+ "168_0": {
+  "lat": 45.1729817,
+  "lon": 10.791461,
+  "tipo": "Point Address",
+  "score": 14.0846195221,
+  "comune": "Mantova",
+  "via": "Piazza Felice Giovanni Tolazzi",
+  "civico": "1"
+ },
+ "169_0": {
+  "lat": 45.172468,
+  "lon": 10.7851683,
+  "tipo": "Point Address",
+  "score": 11.4721765518,
+  "comune": "Mantova",
+  "via": "Via Pasquale Zanardi",
+  "civico": "16"
+ },
+ "170_0": {
+  "lat": 45.1558641,
+  "lon": 10.8243303,
+  "tipo": "Street",
+  "score": 12.6512937546,
+  "comune": "Mantova",
+  "via": "Strada Cimitero Frassino",
+  "civico": null
+ },
+ "171_0": {
+  "lat": 45.1568662,
+  "lon": 10.8199503,
+  "tipo": "Point Address",
+  "score": 14.3641223907,
+  "comune": "Mantova",
+  "via": "Via del Vivaio",
+  "civico": "4"
+ },
+ "172_0": {
+  "lat": 45.1776405,
+  "lon": 10.7917524,
+  "tipo": "Street",
+  "score": 12.6512937546,
+  "comune": "Mantova",
+  "via": "Via Maria Goia",
+  "civico": null
+ },
+ "172_1": {
+  "lat": 45.1776405,
+  "lon": 10.7917524,
+  "tipo": "Street",
+  "score": 14.3280925751,
+  "comune": "Mantova",
+  "via": "Via Maria Goia",
+  "civico": null
+ },
+ "173_0": {
+  "lat": 45.1790624,
+  "lon": 10.7910112,
+  "tipo": "Point Address",
+  "score": 14.3641214371,
+  "comune": "Mantova",
+  "via": "Via Riccardo Lombardi",
+  "civico": "7"
+ },
+ "174_0": {
+  "lat": 45.182788,
+  "lon": 10.7889562,
+  "tipo": "Point Address",
+  "score": 14.3641214371,
+  "comune": "Mantova",
+  "via": "Via Piero Calamandrei",
+  "civico": "2"
+ },
+ "174_1": {
+  "lat": 45.1822364,
+  "lon": 10.7905486,
+  "tipo": "Point Address",
+  "score": 14.3641214371,
+  "comune": "Mantova",
+  "via": "Via Piero Calamandrei",
+  "civico": "7"
+ },
+ "175_0": {
+  "lat": 45.1797448,
+  "lon": 10.7979519,
+  "tipo": "Point Address",
+  "score": 14.3641214371,
+  "comune": "Mantova",
+  "via": "Via Nilde Jotti",
+  "civico": "23"
+ },
+ "176_0": {
+  "lat": 45.1786884,
+  "lon": 10.7948483,
+  "tipo": "Street",
+  "score": 12.6512937546,
+  "comune": "Mantova",
+  "via": "Via Sandro Pertini",
+  "civico": null
+ },
+ "176_1": {
+  "lat": 45.1785765,
+  "lon": 10.7941023,
+  "tipo": "Point Address",
+  "score": 14.3641214371,
+  "comune": "Mantova",
+  "via": "Via Sandro Pertini",
+  "civico": "3"
+ },
+ "176_2": {
+  "lat": 45.1789086,
+  "lon": 10.7942076,
+  "tipo": "Point Address",
+  "score": 14.3641214371,
+  "comune": "Mantova",
+  "via": "Via Sandro Pertini",
+  "civico": "4"
+ },
+ "176_3": {
+  "lat": 45.1794175,
+  "lon": 10.7946774,
+  "tipo": "Point Address",
+  "score": 14.3641214371,
+  "comune": "Mantova",
+  "via": "Via Sandro Pertini",
+  "civico": "10"
+ },
+ "177_0": {
+  "lat": 45.1463756,
+  "lon": 10.8297537,
+  "tipo": "Point Address",
+  "score": 14.3641214371,
+  "comune": "Mantova",
+  "via": "Via Giuseppe Taliercio",
+  "civico": "3"
+ },
+ "178_0": {
+  "lat": 45.1562888,
+  "lon": 10.7710874,
+  "tipo": "Point Address",
+  "score": 13.9568309784,
+  "comune": "Mantova",
+  "via": "Viale 7 Dicembre",
+  "civico": "7"
+ },
+ "179_0": {
+  "lat": 45.1567016,
+  "lon": 10.7769712,
+  "tipo": "Point Address",
+  "score": 16.5061340332,
+  "comune": "Mantova",
+  "via": "Viale Monsignor Luigi Martini",
+  "civico": "11"
+ },
+ "180_0": {
+  "lat": 45.1467413,
+  "lon": 10.7594899,
+  "tipo": "Point Address",
+  "score": 12.9167690277,
+  "comune": "Mantova",
+  "via": "Via Rinaldo Mantovano",
+  "civico": "4B"
+ },
+ "180_1": {
+  "lat": 45.1478635,
+  "lon": 10.7614033,
+  "tipo": "Point Address",
+  "score": 14.3641214371,
+  "comune": "Mantova",
+  "via": "Via Rinaldo Mantovano",
+  "civico": "10"
+ },
+ "181_0": {
+  "lat": 45.1460848,
+  "lon": 10.7621544,
+  "tipo": "Street",
+  "score": 12.6512937546,
+  "comune": "Mantova",
+  "via": "Via Pasquale Miglioretti",
+  "civico": null
+ },
+ "182_0": {
+  "lat": 45.1489122,
+  "lon": 10.7676155,
+  "tipo": "Point Address",
+  "score": 14.3641214371,
+  "comune": "Mantova",
+  "via": "Via Imre Nagy",
+  "civico": "7"
+ },
+ "183_0": {
+  "lat": 45.1673924,
+  "lon": 10.824526,
+  "tipo": "Street",
+  "score": 14.8251695633,
+  "comune": "Mantova",
+  "via": "Piazzale Martin Luther King",
+  "civico": null
+ },
+ "184_0": {
+  "lat": 45.1661487,
+  "lon": 10.8235834,
+  "tipo": "Street",
+  "score": 12.2173957825,
+  "comune": "Mantova",
+  "via": "Piazzetta Gaetano Filangieri",
+  "civico": null
+ },
+ "185_0": {
+  "lat": 45.1652722,
+  "lon": 10.8253972,
+  "tipo": "Point Address",
+  "score": 11.7158527374,
+  "comune": "Mantova",
+  "via": "Piazzale Aldo Levoni",
+  "civico": "7"
+ },
+ "185_1": {
+  "lat": 45.1653901,
+  "lon": 10.8242506,
+  "tipo": "Street",
+  "score": 9.9794015884,
+  "comune": "Mantova",
+  "via": "Piazzale Aldo Levoni",
+  "civico": null
+ },
+ "186_0": {
+  "lat": 45.1660836,
+  "lon": 10.8248784,
+  "tipo": "Street",
+  "score": 9.9794015884,
+  "comune": "Mantova",
+  "via": "Piazzale Silvio Bottoli",
+  "civico": null
+ },
+ "186_1": {
+  "lat": 45.1660836,
+  "lon": 10.8248784,
+  "tipo": "Street",
+  "score": 9.9794015884,
+  "comune": "Mantova",
+  "via": "Piazzale Silvio Bottoli",
+  "civico": null
+ },
+ "187_0": {
+  "lat": 45.1655037,
+  "lon": 10.8266161,
+  "tipo": "Street",
+  "score": 12.6512937546,
+  "comune": "Mantova",
+  "via": "Via Renzo Zanellini",
+  "civico": null
+ },
+ "188_0": {
+  "lat": 45.1666167,
+  "lon": 10.8265462,
+  "tipo": "Street",
+  "score": 12.6512937546,
+  "comune": "Mantova",
+  "via": "Via Pietro Verri",
+  "civico": null
+ },
+ "188_1": {
+  "lat": 45.1666167,
+  "lon": 10.8265462,
+  "tipo": "Street",
+  "score": 12.6512937546,
+  "comune": "Mantova",
+  "via": "Via Pietro Verri",
+  "civico": null
+ },
+ "189_0": {
+  "lat": 45.0993261,
+  "lon": 7.6542667,
+  "tipo": "Street",
+  "score": 11.0888395309,
+  "comune": "Torino",
+  "via": "Via Salvatore Cognetti De Martiis",
+  "civico": null
+ },
+ "190_0": {
+  "lat": 45.1432624,
+  "lon": 10.7920968,
+  "tipo": "Street",
+  "score": 7.9442505836,
+  "comune": "Mantova",
+  "via": "Piazzale Monferrato",
+  "civico": null
+ },
+ "191_0": {
+  "lat": 45.1680707,
+  "lon": 10.8358063,
+  "tipo": "Street",
+  "score": 12.6892471313,
+  "comune": "Mantova",
+  "via": "Via Cesare Pavese",
+  "civico": null
+ },
+ "192_0": {
+  "lat": 45.1509399,
+  "lon": 10.7815972,
+  "tipo": "Cross Street",
+  "score": 8.1492815018,
+  "comune": "Mantova",
+  "via": "Via Generale Giuseppe Tellera & Piazzale Antonio Gramsci",
+  "civico": null
+ },
+ "193_0": {
+  "lat": 45.1444887,
+  "lon": 10.7592419,
+  "tipo": "Street",
+  "score": 12.6512937546,
+  "comune": "Mantova",
+  "via": "Via Giorgio Gaber",
+  "civico": null
+ },
+ "194_0": {
+  "lat": 45.1423378,
+  "lon": 10.7625122,
+  "tipo": "Street",
+  "score": 14.8251686096,
+  "comune": "Mantova",
+  "via": "Via Fabrizio De André",
+  "civico": null
+ },
+ "195_0": {
+  "lat": 45.142504,
+  "lon": 10.7648581,
+  "tipo": "Point Address",
+  "score": 14.3641214371,
+  "comune": "Mantova",
+  "via": "Via Rino Gaetano",
+  "civico": "18"
+ },
+ "195_1": {
+  "lat": 45.1424034,
+  "lon": 10.7651956,
+  "tipo": "Point Address",
+  "score": 14.3641214371,
+  "comune": "Mantova",
+  "via": "Via Rino Gaetano",
+  "civico": "26"
+ },
+ "195_2": {
+  "lat": 45.1423264,
+  "lon": 10.7647519,
+  "tipo": "Street",
+  "score": 12.6512937546,
+  "comune": "Mantova",
+  "via": "Via Rino Gaetano",
+  "civico": null
+ },
+ "196_0": {
+  "lat": 45.1419285,
+  "lon": 10.767405,
+  "tipo": "Point Address",
+  "score": 12.1801099777,
+  "comune": "Mantova",
+  "via": "Strada Spolverina",
+  "civico": "1"
+ },
+ "197_0": {
+  "lat": 45.1369359,
+  "lon": 10.8777317,
+  "tipo": "Street",
+  "score": 16.9576396942,
+  "comune": "Mantova",
+  "via": "Via Carlo Alberto dalla Chiesa",
+  "civico": null
+ },
+ "198_0": {
+  "lat": 45.1376005,
+  "lon": 10.8730308,
+  "tipo": "Street",
+  "score": 14.8251695633,
+  "comune": "Mantova",
+  "via": "Via Don Giuseppe Puglisi",
+  "civico": null
+ },
+ "199_0": {
+  "lat": 45.1373453,
+  "lon": 10.8739268,
+  "tipo": "Point Address",
+  "score": 16.5061340332,
+  "comune": "Mantova",
+  "via": "Via San Padre Pio",
+  "civico": "14"
+ },
+ "200_0": {
+  "lat": 45.136725,
+  "lon": 10.8739173,
+  "tipo": "Point Address",
+  "score": 14.3641214371,
+  "comune": "Mantova",
+  "via": "Via Paolo Borsellino",
+  "civico": "1"
+ },
+ "200_1": {
+  "lat": 45.1366716,
+  "lon": 10.8745911,
+  "tipo": "Point Address",
+  "score": 12.7965116501,
+  "comune": "Mantova",
+  "via": "Via Paolo Borsellino",
+  "civico": "5"
+ },
+ "200_2": {
+  "lat": 45.1364098,
+  "lon": 10.8761324,
+  "tipo": "Point Address",
+  "score": 14.3641214371,
+  "comune": "Mantova",
+  "via": "Via Paolo Borsellino",
+  "civico": "12"
+ },
+ "200_3": {
+  "lat": 45.1364701,
+  "lon": 10.8770142,
+  "tipo": "Point Address",
+  "score": 12.9167690277,
+  "comune": "Mantova",
+  "via": "Via Paolo Borsellino",
+  "civico": "17A"
+ },
+ "201_0": {
+  "lat": 45.1358682,
+  "lon": 10.8736843,
+  "tipo": "Point Address",
+  "score": 14.3641214371,
+  "comune": "Mantova",
+  "via": "Via Giovanni Falcone",
+  "civico": "16"
+ },
+ "201_1": {
+  "lat": 45.1359504,
+  "lon": 10.8758282,
+  "tipo": "Point Address",
+  "score": 14.3641214371,
+  "comune": "Mantova",
+  "via": "Via Giovanni Falcone",
+  "civico": "22"
+ },
+ "202_0": {
+  "lat": 45.1358745,
+  "lon": 10.7704423,
+  "tipo": "Point Address",
+  "score": 12.9167690277,
+  "comune": "Mantova",
+  "via": "Strada Circonvallazione Sud",
+  "civico": "78A"
+ },
+ "203_0": {
+  "lat": 45.151707,
+  "lon": 10.7507307,
+  "tipo": "Point Address",
+  "score": 14.3641214371,
+  "comune": "Mantova",
+  "via": "Via Franco Cesana",
+  "civico": "2"
+ },
+ "204_0": {
+  "lat": 45.1549569,
+  "lon": 10.7516794,
+  "tipo": "Street",
+  "score": 10.4347925186,
+  "comune": "Mantova",
+  "via": "Via Cremona",
+  "civico": null
+ },
+ "205_0": {
+  "lat": 45.1431163,
+  "lon": 10.7953781,
+  "tipo": "Point Address",
+  "score": 12.9167690277,
+  "comune": "Mantova",
+  "via": "Viale Learco Guerra",
+  "civico": "3A"
+ },
+ "206_0": {
+  "lat": 45.1547028,
+  "lon": 10.7815917,
+  "tipo": "Point Address",
+  "score": 12.1801099777,
+  "comune": "Mantova",
+  "via": "Viale Piave",
+  "civico": "10"
+ },
+ "206_1": {
+  "lat": 45.1535786,
+  "lon": 10.7819684,
+  "tipo": "Point Address",
+  "score": 10.7256479263,
+  "comune": "Mantova",
+  "via": "Viale Piave",
+  "civico": "22B"
+ },
+ "207_0": {
+  "lat": 45.1813452,
+  "lon": 10.7910234,
+  "tipo": "Point Address",
+  "score": 14.3641214371,
+  "comune": "Mantova",
+  "via": "Via Piero Gobetti",
+  "civico": "6"
+ },
+ "208_0": {
+  "lat": 45.1812026,
+  "lon": 10.791541,
+  "tipo": "Point Address",
+  "score": 14.3641214371,
+  "comune": "Mantova",
+  "via": "Via Gaetano Salvemini",
+  "civico": "6"
+ },
+ "208_1": {
+  "lat": 45.1812026,
+  "lon": 10.791541,
+  "tipo": "Point Address",
+  "score": 12.7965116501,
+  "comune": "Mantova",
+  "via": "Via Gaetano Salvemini",
+  "civico": "6"
+ },
+ "209_0": {
+  "lat": 45.1794317,
+  "lon": 10.792678,
+  "tipo": "Point Address",
+  "score": 14.3641214371,
+  "comune": "Mantova",
+  "via": "Via Giovanni Giolitti",
+  "civico": "2"
+ },
+ "210_0": {
+  "lat": 45.1798252,
+  "lon": 10.7959606,
+  "tipo": "Point Address",
+  "score": 12.9167690277,
+  "comune": "Mantova",
+  "via": "Via Maria Montessori",
+  "civico": "18A"
+ },
+ "211_0": {
+  "lat": 45.1531329,
+  "lon": 10.7496434,
+  "tipo": "Street",
+  "score": 12.6512937546,
+  "comune": "Mantova",
+  "via": "Largo Primo Maggio",
+  "civico": null
+ },
+ "212_0": {
+  "lat": 45.1819685,
+  "lon": 10.7901883,
+  "tipo": "Point Address",
+  "score": 18.6141872406,
+  "comune": "Mantova",
+  "via": "Via Caduti di Via Fani",
+  "civico": "4"
+ },
+ "213_0": {
+  "lat": 45.1831277,
+  "lon": 10.7905762,
+  "tipo": "Point Address",
+  "score": 14.3641214371,
+  "comune": "Mantova",
+  "via": "Via Paolo Bentivoglio",
+  "civico": "10"
+ },
+ "214_0": {
+  "lat": 45.144666,
+  "lon": 10.8000426,
+  "tipo": "Point Address",
+  "score": 14.3641214371,
+  "comune": "Mantova",
+  "via": "Via Carlo Goldoni",
+  "civico": "4"
+ },
+ "214_1": {
+  "lat": 45.1438962,
+  "lon": 10.8001347,
+  "tipo": "Point Address",
+  "score": 14.3641214371,
+  "comune": "Mantova",
+  "via": "Via Carlo Goldoni",
+  "civico": "8"
+ },
+ "214_2": {
+  "lat": 45.1435773,
+  "lon": 10.8001492,
+  "tipo": "Point Address",
+  "score": 14.3641214371,
+  "comune": "Mantova",
+  "via": "Via Carlo Goldoni",
+  "civico": "10"
+ },
+ "215_0": {
+  "lat": 45.172917,
+  "lon": 10.7865025,
+  "tipo": "Point Address",
+  "score": 12.9167690277,
+  "comune": "Mantova",
+  "via": "Via San Michele",
+  "civico": "1C"
+ },
+ "216_0": {
+  "lat": 45.1748985,
+  "lon": 10.7892332,
+  "tipo": "Point Address",
+  "score": 14.3641214371,
+  "comune": "Mantova",
+  "via": "Via degli Spalti",
+  "civico": "7"
+ },
+ "216_1": {
+  "lat": 45.1737517,
+  "lon": 10.7904952,
+  "tipo": "Point Address",
+  "score": 12.9167690277,
+  "comune": "Mantova",
+  "via": "Via degli Spalti",
+  "civico": "13A"
+ },
+ "216_2": {
+  "lat": 45.174702,
+  "lon": 10.7900508,
+  "tipo": "Point Address",
+  "score": 14.3641214371,
+  "comune": "Mantova",
+  "via": "Via degli Spalti",
+  "civico": "50"
+ },
+ "217_0": {
+  "lat": 45.1517822,
+  "lon": 10.7806856,
+  "tipo": "Point Address",
+  "score": 10.7256479263,
+  "comune": "Mantova",
+  "via": "Viale Asiago",
+  "civico": "2A"
+ },
+ "217_1": {
+  "lat": 45.1524425,
+  "lon": 10.7783805,
+  "tipo": "Point Address",
+  "score": 12.1801099777,
+  "comune": "Mantova",
+  "via": "Viale Asiago",
+  "civico": "10"
+ },
+ "218_0": {
+  "lat": 45.1526408,
+  "lon": 10.7815989,
+  "tipo": "Point Address",
+  "score": 10.7256479263,
+  "comune": "Mantova",
+  "via": "Viale Podgora",
+  "civico": "2A"
+ },
+ "218_1": {
+  "lat": 45.152404,
+  "lon": 10.7800845,
+  "tipo": "Point Address",
+  "score": 12.1801099777,
+  "comune": "Mantova",
+  "via": "Viale Podgora",
+  "civico": "16"
+ },
+ "219_0": {
+  "lat": 45.1528524,
+  "lon": 10.7811615,
+  "tipo": "Point Address",
+  "score": 12.1801099777,
+  "comune": "Mantova",
+  "via": "Viale Pasubio",
+  "civico": "29"
+ },
+ "220_0": {
+  "lat": 45.1594936,
+  "lon": 10.8242683,
+  "tipo": "Point Address",
+  "score": 10.6053905487,
+  "comune": "Mantova",
+  "via": "Viale Toscana",
+  "civico": "6"
+ },
+ "221_0": {
+  "lat": 45.1534621,
+  "lon": 10.7458371,
+  "tipo": "Point Address",
+  "score": 15.6073207855,
+  "comune": "Mantova",
+  "via": "Via Cesare Boldrini",
+  "civico": "25"
+ },
+ "222_0": {
+  "lat": 45.181701,
+  "lon": 10.78539,
+  "tipo": "Point Address",
+  "score": 10.7256479263,
+  "comune": "Mantova",
+  "via": "Strada Gambarara",
+  "civico": "21A"
+ },
+ "222_1": {
+  "lat": 45.1832916,
+  "lon": 10.7856948,
+  "tipo": "Point Address",
+  "score": 10.7256479263,
+  "comune": "Mantova",
+  "via": "Strada Gambarara",
+  "civico": "57A"
+ },
+ "223_0": {
+  "lat": 45.1481952,
+  "lon": 10.7751034,
+  "tipo": "Point Address",
+  "score": 14.3641214371,
+  "comune": "Mantova",
+  "via": "Via Giorgio Susani",
+  "civico": "3"
+ },
+ "223_1": {
+  "lat": 45.1482021,
+  "lon": 10.7762319,
+  "tipo": "Point Address",
+  "score": 14.3641214371,
+  "comune": "Mantova",
+  "via": "Via Giorgio Susani",
+  "civico": "21"
+ },
+ "224_0": {
+  "lat": 45.1487908,
+  "lon": 10.7742483,
+  "tipo": "Point Address",
+  "score": 15.9838018417,
+  "comune": "Mantova",
+  "via": "Via delle Medaglie d'Oro",
+  "civico": "8"
+ },
+ "225_0": {
+  "lat": 45.145225,
+  "lon": 10.7947168,
+  "tipo": "Street",
+  "score": 14.8251686096,
+  "comune": "Mantova",
+  "via": "Piazzale Ragazzi del '99",
+  "civico": null
+ },
+ "226_0": {
+  "lat": 45.146767,
+  "lon": 10.7991836,
+  "tipo": "Point Address",
+  "score": 14.3641214371,
+  "comune": "Mantova",
+  "via": "Via Pietro Torelli",
+  "civico": "8"
+ },
+ "226_1": {
+  "lat": 45.1458692,
+  "lon": 10.7991945,
+  "tipo": "Point Address",
+  "score": 14.3641214371,
+  "comune": "Mantova",
+  "via": "Via Pietro Torelli",
+  "civico": "14"
+ },
+ "227_0": {
+  "lat": 45.1517877,
+  "lon": 10.7714832,
+  "tipo": "Point Address",
+  "score": 12.1801099777,
+  "comune": "Mantova",
+  "via": "Viale Belgioioso",
+  "civico": "6"
+ },
+ "227_1": {
+  "lat": 45.1514415,
+  "lon": 10.7711493,
+  "tipo": "Point Address",
+  "score": 12.1801099777,
+  "comune": "Mantova",
+  "via": "Viale Belgioioso",
+  "civico": "10"
+ },
+ "228_0": {
+  "lat": 45.1410247,
+  "lon": 10.7654761,
+  "tipo": "Street",
+  "score": 12.6512937546,
+  "comune": "Mantova",
+  "via": "Via Luigi Tenco",
+  "civico": null
+ },
+ "229_0": {
+  "lat": 45.1492815,
+  "lon": 10.7882148,
+  "tipo": "Point Address",
+  "score": 12.1801099777,
+  "comune": "Mantova",
+  "via": "Via Po",
+  "civico": "7"
+ },
+ "230_0": {
+  "lat": 45.1608279,
+  "lon": 10.8178571,
+  "tipo": "Point Address",
+  "score": 12.1801099777,
+  "comune": "Mantova",
+  "via": "Via Cadore",
+  "civico": "23"
+ },
+ "231_0": {
+  "lat": 45.12558,
+  "lon": 10.8647221,
+  "tipo": "Point Address",
+  "score": 10.6053905487,
+  "comune": "Mantova",
+  "via": "Strada Formigosa",
+  "civico": "27"
+ },
+ "231_1": {
+  "lat": 45.1214677,
+  "lon": 10.861333,
+  "tipo": "Point Address",
+  "score": 12.1801099777,
+  "comune": "Mantova",
+  "via": "Strada Formigosa",
+  "civico": "37"
+ },
+ "232_0": {
+  "lat": 45.1212319,
+  "lon": 10.8611446,
+  "tipo": "Point Address",
+  "score": 12.6510753632,
+  "comune": "Mantova",
+  "via": "Piazza Maresciallo Armando Diaz",
+  "civico": "2A"
+ },
+ "232_1": {
+  "lat": 45.121277,
+  "lon": 10.8606715,
+  "tipo": "Point Address",
+  "score": 12.6510753632,
+  "comune": "Mantova",
+  "via": "Piazza Maresciallo Armando Diaz",
+  "civico": "34B"
+ },
+ "233_0": {
+  "lat": 45.1480341,
+  "lon": 10.7848226,
+  "tipo": "Street",
+  "score": 10.4347925186,
+  "comune": "Mantova",
+  "via": "Via Primaticcio",
+  "civico": null
+ },
+ "234_0": {
+  "lat": 45.1468109,
+  "lon": 10.7979048,
+  "tipo": "Point Address",
+  "score": 11.4721765518,
+  "comune": "Mantova",
+  "via": "Via Felice Campi",
+  "civico": "6"
+ },
+ "235_0": {
+  "lat": 45.1521448,
+  "lon": 10.7772516,
+  "tipo": "Point Address",
+  "score": 11.4721765518,
+  "comune": "Mantova",
+  "via": "Viale Giovanni Amendola",
+  "civico": "13"
+ },
+ "236_0": {
+  "lat": 45.1613826,
+  "lon": 10.826141,
+  "tipo": "Street",
+  "score": 10.4347925186,
+  "comune": "Mantova",
+  "via": "Viale Piemonte",
+  "civico": null
+ },
+ "237_0": {
+  "lat": 45.1574078,
+  "lon": 10.7894676,
+  "tipo": "Point Address",
+  "score": 11.7158527374,
+  "comune": "Mantova",
+  "via": "Piazza Felice Cavallotti",
+  "civico": "9"
+ },
+ "238_0": {
+  "lat": 45.1260697,
+  "lon": 10.8677001,
+  "tipo": "Point Address",
+  "score": 14.3641214371,
+  "comune": "Mantova",
+  "via": "Via delle Fornaci",
+  "civico": "11"
+ },
+ "239_0": {
+  "lat": 45.1801702,
+  "lon": 10.789748,
+  "tipo": "Point Address",
+  "score": 14.3641214371,
+  "comune": "Mantova",
+  "via": "Via Umberto Terracini",
+  "civico": "1"
+ },
+ "240_0": {
+  "lat": 45.1417127,
+  "lon": 10.7906511,
+  "tipo": "Point Address",
+  "score": 14.3641214371,
+  "comune": "Mantova",
+  "via": "Via Bartolomeo Stefani",
+  "civico": "1"
+ },
+ "240_1": {
+  "lat": 45.141885,
+  "lon": 10.7908036,
+  "tipo": "Street",
+  "score": 12.6512937546,
+  "comune": "Mantova",
+  "via": "Via Bartolomeo Stefani",
+  "civico": null
+ },
+ "241_0": {
+  "lat": 45.1455018,
+  "lon": 10.7882249,
+  "tipo": "Point Address",
+  "score": 12.9167690277,
+  "comune": "Mantova",
+  "via": "Via Federigo Amadei",
+  "civico": "10A"
+ }
+}
