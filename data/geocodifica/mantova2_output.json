@@ -1,0 +1,65 @@
+{
+ "77_1": {
+  "lat": 45.1585767,
+  "lon": 10.7962186,
+  "tipo": "Point Address",
+  "score": 14.0288801193,
+  "comune": "Mantova",
+  "via": "Largo San Luigi Gonzaga",
+  "civico": "18"
+ },
+ "104_0": {
+  "lat": 45.1952816,
+  "lon": 10.7927654,
+  "tipo": "Point Address",
+  "score": 15.1929216385,
+  "comune": "Porto Mantovano",
+  "via": "Via Vittorio Alfieri",
+  "civico": "3"
+ },
+ "147_2": {
+  "lat": 45.1627509,
+  "lon": 10.8462501,
+  "tipo": "Point Address",
+  "score": 11.8777217865,
+  "comune": "San Giorgio Bigarello",
+  "via": "Via Pietro Nenni",
+  "civico": "12"
+ },
+ "163_0": {
+  "lat": 45.145369,
+  "lon": 10.7973002,
+  "tipo": "Point Address",
+  "score": 11.0618391037,
+  "comune": "Mantova",
+  "via": "Via Alessandro Luzio",
+  "civico": "9"
+ },
+ "189_0": {
+  "lat": 45.1370281,
+  "lon": 10.8765554,
+  "tipo": "Street",
+  "score": 9.705701828,
+  "comune": "Mantova",
+  "via": "Via Salomone de' Rossi",
+  "civico": null
+ },
+ "190_0": {
+  "lat": 45.1432624,
+  "lon": 10.7920968,
+  "tipo": "Street",
+  "score": 7.9442505836,
+  "comune": "Mantova",
+  "via": "Piazzale Monferrato",
+  "civico": null
+ },
+ "79_1": {
+  "lat": 45.1576231,
+  "lon": 10.7959056,
+  "tipo": "Street",
+  "score": 9.9794015884,
+  "comune": "Mantova",
+  "via": "Piazza Gabriele Bertazzolo",
+  "civico": null
+ }
+}
