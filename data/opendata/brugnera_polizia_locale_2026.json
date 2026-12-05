@@ -535,15 +535,15 @@
   },
   {
    "osm_id": "opendata:brugnera:42",
-   "lat": 45.8935508,
-   "lon": 12.5476376,
+   "lat": 45.892814,
+   "lon": 12.548872,
    "tipo": "generico",
    "posti": 2,
    "indirizzo": "Via Antonio Gramsci",
    "comune": "Brugnera",
    "dove": null,
-   "note": "Dato ufficiale (Comune, dicembre 2026; rilievo della Polizia Locale) · posizione approssimata sulla via: da verificare",
-   "stato": "proposto",
+   "note": "Dato ufficiale (Comune, dicembre 2026; rilievo della Polizia Locale) · posizione dal rilievo satellitare dello stallo in Via Gramsci",
+   "stato": "ufficiale",
    "fonte": "opendata"
   }
  ],
