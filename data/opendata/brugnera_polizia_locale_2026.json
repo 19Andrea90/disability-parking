@@ -428,6 +428,71 @@
    "note": "Dato ufficiale (Comune, dicembre 2026; rilievo della Polizia Locale) · posizione rilevata sul posto",
    "stato": "ufficiale",
    "fonte": "opendata"
+  },
+  {
+   "osm_id": "opendata:brugnera:34",
+   "lat": 45.9267035,
+   "lon": 12.5730513,
+   "tipo": "generico",
+   "posti": 1,
+   "indirizzo": "Via dei Frassini 1",
+   "comune": "Brugnera",
+   "dove": "Tamai",
+   "note": "Dato ufficiale (Comune, dicembre 2026; rilievo della Polizia Locale) · posizione rilevata sul posto",
+   "stato": "ufficiale",
+   "fonte": "opendata"
+  },
+  {
+   "osm_id": "opendata:brugnera:35",
+   "lat": 45.9272915,
+   "lon": 12.5751514,
+   "tipo": "generico",
+   "posti": 1,
+   "indirizzo": "Via dei Lecci",
+   "comune": "Brugnera",
+   "dove": "Tamai",
+   "note": "Dato ufficiale (Comune, dicembre 2026; rilievo della Polizia Locale) · posizione rilevata sul posto",
+   "stato": "ufficiale",
+   "fonte": "opendata"
+  },
+  {
+   "osm_id": "opendata:brugnera:36",
+   "lat": 45.9253133,
+   "lon": 12.571582,
+   "tipo": "generico",
+   "posti": 1,
+   "indirizzo": "Via Aldo Moro 11",
+   "comune": "Brugnera",
+   "dove": "Tamai",
+   "note": "Dato ufficiale (Comune, dicembre 2026; rilievo della Polizia Locale) · posizione rilevata sul posto",
+   "stato": "ufficiale",
+   "fonte": "opendata"
+  },
+  {
+   "osm_id": "opendata:brugnera:37",
+   "lat": 45.9214019,
+   "lon": 12.5758557,
+   "tipo": "generico",
+   "posti": 2,
+   "indirizzo": "Via Generale Morozzo della Rocca 5",
+   "comune": "Brugnera",
+   "dove": "Parcheggio della farmacia comunale (1) e del supermercato A&O (1) · Tamai",
+   "note": "Dato ufficiale (Comune, dicembre 2026; rilievo della Polizia Locale) · posizione rilevata sul posto",
+   "stato": "ufficiale",
+   "fonte": "opendata"
+  },
+  {
+   "osm_id": "opendata:brugnera:38",
+   "lat": 45.8922769,
+   "lon": 12.5581776,
+   "tipo": "generico",
+   "posti": 1,
+   "indirizzo": "Via Puia 2",
+   "comune": "Brugnera",
+   "dove": "Parcheggio della pizzeria Jolly Pizza",
+   "note": "Dato ufficiale (Comune, dicembre 2026; rilievo della Polizia Locale) · posizione rilevata sul posto",
+   "stato": "ufficiale",
+   "fonte": "opendata"
   }
  ],
  "senza_posizione": []
