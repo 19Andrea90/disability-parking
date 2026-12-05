@@ -250,7 +250,7 @@ button.handle::after{content:"";position:absolute;left:50%;top:10px;width:44px;h
 .p-top h1{margin:0;font-size:1.625rem;line-height:1.1}
 /* spaziatura tra i blocchi delle pagine: la stessa ovunque (menu, account, contributi, segnalazioni, zone, profilo) */
 :root{--sp-sez:20px}
-#m-body,#p-body,#ac-body,#co-body,#g-body{display:flex;flex-direction:column;gap:var(--sp-sez)}
+#m-body,#al-body,#p-body,#ac-body,#co-body,#g-body{display:flex;flex-direction:column;gap:var(--sp-sez)}
 .acc{border-radius:22px;background:var(--blu);color:#fff;padding:18px 16px;display:flex;flex-direction:column;gap:12px}
 .acc .b{font-size:1.25rem;line-height:1.2}
 .acc p{margin:0;font-size:0.9375rem;line-height:1.35;color:#d5e1f6}
