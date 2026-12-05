@@ -599,6 +599,8 @@ body.sat .me{background:rgba(255,255,255,.3)}
 .p-dove{display:flex;flex-direction:column;gap:4px;padding:12px 14px;border-radius:14px;background:var(--tinta);color:var(--ink);font-size:0.875rem}
 .p-dove b{font-size:0.9375rem}
 .p-note{display:flex;flex-direction:column;gap:4px;font-size:0.875rem;color:var(--muted)}
+.n-testo b{color:var(--ink);font-size:0.9375rem}
+.n-testo small{font-size:0.8125rem}
 .p-note textarea{border:1.5px solid var(--bordo);border-radius:12px;padding:10px 12px;font:inherit;font-size:1rem;color:var(--ink);background:var(--campo);resize:vertical;min-height:64px}
 #prob .primary{min-height:54px;font-size:1.125rem;border-radius:16px}
 #probpos{position:fixed;inset:0;z-index:9;pointer-events:none;display:flex;flex-direction:column;justify-content:flex-end}

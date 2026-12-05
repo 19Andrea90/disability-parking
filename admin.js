@@ -923,6 +923,7 @@
       </div>
       <label class="field">Indirizzo<input type="text" id="e-ind" value="${esc(s.indirizzo)}"></label>
       <label class="field">Orari<input type="text" id="e-orari" value="${esc(s.orari)}"></label>
+      ${s.nota_utente ? `<div class="field" style="background:#fff8db;border-radius:10px;padding:8px 10px"><b>Nota di chi l'ha segnalato</b> <small>(privata, non pubblicata)</small><div id="e-nu" style="margin:4px 0 6px;white-space:pre-wrap">${esc(s.nota_utente)}</div><button type="button" class="btn sm" id="e-usa-nota">↓ Usa come «Dove si trova»</button></div>` : ''}
       <label class="field">Dove si trova <small>(mostrato a tutti nella scheda, es. "Parcheggio del Municipio, accesso da Via Roma")</small><input id="e-dove" maxlength="160" value="${esc(s.dove)}"></label>
       <label class="field">Note<textarea id="e-note" rows="2">${esc(s.note)}</textarea></label>
       <div class="field two">
@@ -946,6 +947,7 @@
       }
       save(extra);
     });
+    if ($('#e-usa-nota')) $('#e-usa-nota').onclick = () => { $('#e-dove').value = sel.nota_utente.slice(0, 160); $('#e-dove').focus(); };
     $('#e-close').onclick = () => { sel = null; nuovaPos = null; sposto = false; $('#e-sposta').hidden = true; vuota(); drawPins(); };
     $('#e-save').onclick = () => save({});
     $('#e-move').onclick = avviaSposta;
@@ -1104,8 +1106,11 @@
         ${s.foto_url ? `<a href="${esc(s.foto_url)}" target="_blank" rel="noopener"><img src="${esc(s.foto_url)}" alt="Foto dello stallo"></a>` : ''}
         <dl class="dl"><dt>Indirizzo</dt><dd>${esc(s.indirizzo || '–')}</dd><dt>Comune</dt><dd>${esc(s.comune || '–')}</dd><dt>Nome</dt><dd>${esc(s.nome || '–')}</dd><dt>Posti</dt><dd>${s.posti}</dd><dt>Note</dt><dd>${esc(s.note || '–')}</dd>
         <dt>Segnalato il</dt><dd>${dataOra(s.created_at)}</dd>${!nonce ? `<dt>Conferme</dt><dd>esiste ${fmt(s.conferme_esiste)} · non esiste ${fmt(s.conferme_non_esiste)}</dd>` : ''}</dl>
+        ${s.nota_utente ? `<div class="field" style="background:#fff8db;border-radius:10px;padding:8px 10px;margin:8px 0"><b>Nota di chi l'ha segnalato</b> <small>(privata, non pubblicata)</small><div style="margin:4px 0 6px;white-space:pre-wrap">${esc(s.nota_utente)}</div><button type="button" class="btn sm" id="q-usa-nota">↓ Usa come «Dove si trova»</button></div>` : ''}
+        ${qTab === 'utenti' || qTab === 'proposti' || qTab === 'precisare' ? `<label class="field">Dove si trova <small>(pubblico, salvato con «Approva»)</small><input id="q-dove" maxlength="160" value="${esc(s.dove)}"></label>` : ''}
         <div class="sub">${coord} · <a href="#/mappa?id=${s.id}">Modifica tutti i campi nella mappa</a></div>`;
     }
+    if ($('#q-usa-nota')) $('#q-usa-nota').onclick = () => { if ($('#q-dove')) { $('#q-dove').value = qSel.nota_utente.slice(0, 160); $('#q-dove').focus(); } };
     qActs(); $('#q-msg').textContent = qFlash; qFlash = '';
   }
   // Problemi segnalati: dettaglio con la posizione attuale (pin pieno) e quella proposta (pin giallo con «?»)
@@ -1200,6 +1205,7 @@
       const upd = {}; if (pos) { upd.lat = pos[0]; upd.lon = pos[1]; }
       if (qTab === 'utenti' || qTab === 'proposti' || qTab === 'precisare' || qTab === 'dubbio') upd.stato = 'verificato'; else if (qTab === 'cand') upd.note = (it.note || '') + ' · controllato';
       if (qTab === 'precisare') upd.note = (it.note || '').replace(/posizione approssimata sulla via: da verificare;?\s*/i, pos ? 'posizione controllata sul satellite; ' : 'approvato senza spostare il pin; ').trim() || null;
+      if ($('#q-dove')) { const dv = $('#q-dove').value.trim() || null; if (dv !== (it.dove || null)) upd.dove = dv; }
       if (Object.keys(upd).length) chk(await sb.from('stalli').update(upd).eq('id', it.id));
       if (qTab === 'nonce') ignora(it.id);
     })) qFatto(kind() === 'cand' ? 'Stallo creato.' : qTab === 'nonce' ? 'Lasciato in mappa.' : qTab === 'cand' ? 'Confermato.' : 'Approvato.');

@@ -1634,7 +1634,7 @@
   function apriAggiungi() {
     const oggi = new Date().toISOString().slice(0, 10), fatti = ls.get('dp.segnalati', {});
     if ((fatti[oggi] || 0) >= 10) { toast('Per oggi hai già segnalato 10 posti. Grazie! Riprova domani.', 4000); return; }
-    aggiungo = true; nuovo.tipo = 'generico'; nuovo.posti = 1; $('#n-foto').value = ''; fotoStato(); segStato(); $('#n-posti').textContent = '1'; mostra();
+    aggiungo = true; nuovo.tipo = 'generico'; nuovo.posti = 1; $('#n-foto').value = ''; $('#n-testo').value = ''; fotoStato(); segStato(); $('#n-posti').textContent = '1'; mostra();
     const c = me && dist(me.lat, me.lon, map.getCenter().lat, map.getCenter().lng) < 400 ? [me.lon, me.lat] : map.getCenter();
     seguo = false; map.easeTo({ center: c, zoom: Math.max(map.getZoom(), 18), padding: padHome(), duration: 400 });
     const pad = padHome(); $('#n-pin').style.top = (pad.top + (window.innerHeight - pad.top - pad.bottom) / 2) + 'px'; $('#n-pin').style.left = (pad.left + (window.innerWidth - pad.left - pad.right) / 2) + 'px';
@@ -1685,6 +1685,7 @@
       }
       // l'id lo genera il telefono: così non serve rileggere la riga (la lettura libera della tabella è chiusa, vedi supabase/12)
       const rec = { id: uuid(), lat: +c.lat.toFixed(7), lon: +c.lng.toFixed(7), tipo: nuovo.tipo, posti: nuovo.posti, indirizzo: nuovo.via || null, comune: nuovo.comune || null, foto_url, stato: 'proposto', fonte: 'utente', device_id: deviceId };
+      const testo = $('#n-testo').value.trim().slice(0, 300); if (testo) rec.nota_utente = testo; // privata: la legge l'admin, che può copiarla in «Dove si trova»
       const r = await fetch(`${CFG.SB}/rest/v1/stalli`, { method: 'POST', headers: Object.assign({ 'Content-Type': 'application/json', Prefer: 'return=minimal' }, H), body: JSON.stringify(rec) });
       if (!r.ok) throw new Error('invio ' + r.status);
       if (rec.tipo !== 'personalizzato') stalli.set(rec.id, { id: rec.id, lat: rec.lat, lon: rec.lon, tipo: rec.tipo, posti: rec.posti, nome: null, indirizzo: rec.indirizzo, comune: rec.comune, note: null, coperto: false, stato: 'proposto', fonte: 'utente', conferme_esiste: 0, conferme_non_esiste: 0, ultima_conferma: null });
