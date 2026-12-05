@@ -600,6 +600,9 @@ body.sat .me{background:rgba(255,255,255,.3)}
 .p-dove b{font-size:0.9375rem}
 .p-note{display:flex;flex-direction:column;gap:4px;font-size:0.875rem;color:var(--muted)}
 .n-testo b{color:var(--ink);font-size:0.9375rem}
+.n-testo b span{font-weight:400;color:var(--muted)}
+.n-testo textarea{min-height:52px}
+#add .sheet{max-height:72vh;overflow-y:auto}
 .n-testo small{font-size:0.8125rem}
 .p-note textarea{border:1.5px solid var(--bordo);border-radius:12px;padding:10px 12px;font:inherit;font-size:1rem;color:var(--ink);background:var(--campo);resize:vertical;min-height:64px}
 #prob .primary{min-height:54px;font-size:1.125rem;border-radius:16px}
