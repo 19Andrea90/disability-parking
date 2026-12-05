@@ -20,7 +20,7 @@ def rete(ip):
     if ':' in ip: return 'v6 ' + ':'.join(ip.split(':')[:3])
     p = ip.split('.'); return '.'.join(p[:3]) if len(p) == 4 else ip
 
-print(f'Righe: {len(rows)} (una per indirizzo e giorno). Limiti attuali: 300 richieste in 10 minuti, 2000 al giorno per indirizzo.\n')
+print(f'Righe: {len(rows)} (una per indirizzo e giorno). Limiti (file 32): con verifica 300 in 10 minuti e 800 al giorno, senza verifica 200 e 500.\n')
 g = defaultdict(list)
 for r in rows: g[r['giorno']].append(r)
 print('GIORNO      indirizzi  richieste  mediana  massimo  >500  >1500  bloccati(ind.)  blocchi  con_passo  senza_passo')
