@@ -493,6 +493,19 @@
    "note": "Dato ufficiale (Comune, dicembre 2026; rilievo della Polizia Locale) · posizione rilevata sul posto",
    "stato": "ufficiale",
    "fonte": "opendata"
+  },
+  {
+   "osm_id": "opendata:brugnera:39",
+   "lat": 45.8881593,
+   "lon": 12.5528829,
+   "tipo": "generico",
+   "posti": 1,
+   "indirizzo": "Via Livenza",
+   "comune": "Brugnera",
+   "dove": "Distributore di benzina \"Loro\"",
+   "note": "Dato ufficiale (Comune, dicembre 2026; rilievo della Polizia Locale) · posizione rilevata sul posto",
+   "stato": "ufficiale",
+   "fonte": "opendata"
   }
  ],
  "senza_posizione": []
