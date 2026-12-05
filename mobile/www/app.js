@@ -744,15 +744,13 @@
     $('#c-title').textContent = titolo(s);
     sottotitolo(); if (me) { tempi(me, [{ s }], 'car').then((ok) => { if (ok && selId === id) sottotitolo(); }); chiediTraffico(s).then((ok) => { if (ok && selId === id) sottotitolo(); }); }
     const fonte = s.stato === 'ufficiale' ? (s.fonte === 'opendata' ? 'Dato ufficiale del Comune' : 'Ufficiale') : lab;
-    $('#c-badges').innerHTML = `<span class="badge ${cls}">${cls === 'uff' ? icon('shield') : ''}${fonte}</span><span class="badge">${posti(s.posti)}</span><span class="badge">Per tutti i contrassegni</span>${s.coperto ? '<span class="badge">Coperto</span>' : ''}`;
+    $('#c-badges').innerHTML = `<span class="badge ${cls}">${cls === 'uff' ? icon('shield') : ''}${fonte}</span><span class="badge">${posti(s.posti)}</span>${s.coperto ? '<span class="badge">Coperto</span>' : ''}`;
     // posti degli elenchi comunali con il solo indirizzo: pin messo sulla via (o presso un punto noto) finché non viene riposizionato
     const indicativa = /posizione approssimata/i.test(s.note || '');
-    if (indicativa) $('#c-badges').insertAdjacentHTML('beforeend', '<span class="badge">Posizione indicativa</span>');
+    if (indicativa) $('#c-badges').insertAdjacentHTML('beforeend', `<button type="button" class="badge tocca" id="c-ind" aria-haspopup="dialog">Posizione indicativa${icon('aiuto')}</button>`); // si tocca: apre la spiegazione (prima c'erano una frase e un link a parte)
     let nota = notaPubblica(s.note);
-    if (indicativa) nota = (nota ? nota + '. ' : '') + (/sul luogo indicato/i.test(s.note || '') ? 'Il Comune indica il luogo' : 'Il Comune indica la via') + ': il punto esatto non è ancora stato verificato.';
     const dove = (s.dove || '').trim(); $('#c-dove').hidden = !dove; $('#c-dove-t').textContent = dove;
     $('#c-note').hidden = !nota; $('#c-note').textContent = nota ? nota.charAt(0).toUpperCase() + nota.slice(1) : '';
-    $('#c-ind').hidden = !indicativa;
     $('#c-save').setAttribute('aria-pressed', salvati.has(id)); $('#c-save').querySelector('span').textContent = salvati.has(id) ? 'Salvato' : 'Salva';
     aggiornaConferma();
     mostra();
@@ -768,11 +766,11 @@
   }
   function chiudiAvvisoInd() {
     if ($('#vi-mai').checked) ls.set('dp.indMai', true);
-    $('#velo-ind').hidden = true; const l = $('#c-ind'); if (l && !$('#card').hidden && !l.hidden) l.focus({ preventScroll: true });
+    $('#velo-ind').hidden = true; const l = $('#c-ind'); if (l && !$('#card').hidden) l.focus({ preventScroll: true });
   }
   $('#vi-ok').onclick = chiudiAvvisoInd;
   $('#velo-ind').addEventListener('click', (e) => { if (e.target.id === 'velo-ind') chiudiAvvisoInd(); });
-  $('#c-ind').onclick = () => avvisoInd(true);
+  $('#c-badges').addEventListener('click', (e) => { if (e.target.closest('#c-ind')) avvisoInd(true); });
   function sottotitolo() {
     const s = stalli.get(selId); if (!s) return; const r = me && (traffico(s) || suStrada(me, s, 'car')), d = me ? dist(me.lat, me.lon, s.lat, s.lon) : null;
     $('#c-sub').textContent = [s.comune, r ? inAuto(r) : (d != null ? fmtDist(d) + ' da te' : '')].filter(Boolean).join(' · ');
@@ -2358,7 +2356,7 @@
     { id: 'fonti', t: 'Da dove arrivano i posti', r: 'Dai dati aperti delle amministrazioni, dagli elenchi che alcuni Comuni ci inviano, da OpenStreetMap, dal riconoscimento sulle foto aeree e dalle segnalazioni di chi usa l\'app. Ogni posto dice se è ufficiale, verificato o da verificare. Sul posto vale sempre la segnaletica.', c: { 'da dove arriv': 4, 'da dove prend': 4, 'where do you get': 4, 'da dove vengono': 4, fonti: 3, fonte: 2, affidabil: 3, aggiornat: 2, 'where does the data': 4, 'data come from': 4, reliable: 3, 'woher kommen': 4, zuverlassig: 3, quell: 2 } },
     { id: 'simboli', t: 'I simboli sulla mappa', r: 'Simbolo pieno: affidabile (dato ufficiale o confermato da chi c\'è stato). Vuoto: da verificare. Giallo: il posto che hai aperto o il più vicino. Un cerchio con un numero è un gruppo di posti vicini: il numero dice quanti sono.', c: { simbol: 3, icon: 3, color: 3, legenda: 4, 'pieno e vuoto': 4, cerchi: 3, significa: 2, 'cerchio con': 3, numer: 1, symbol: 3, legend: 4, farbe: 3 } },
     { id: 'segnala', t: 'Segnalare un posto che manca', r: 'Tocca «Segnala un posto», sposta la mappa finché il segnaposto giallo è sopra lo stallo, scegli chi può usarlo e quanti posti ci sono. Una foto è facoltativa ma aiuta. Il posto compare subito come «da verificare».', c: { 'segnala un posto': 4, 'segnalare un posto': 4, 'aggiungere un posto': 4, 'aggiungo un posto': 4, 'posto nuovo': 3, manca: 3, 'non c e sulla mappa': 4, 'non e sulla mappa': 4, 'non e in mappa': 4, aggiung: 2, 'add a space': 4, missing: 3, 'not on the map': 4, hinzufug: 3, fehlt: 3, 'nicht auf der karte': 4 }, a: ['segnala', 'Segnala un posto', 'plus'] },
-    { id: 'problema', t: 'Un posto non c\'è più o è sbagliato', r: 'Quando sei sul posto, la scheda ti chiede se lo stallo c\'è o non c\'è più. Per altri errori (è in un altro punto, è riservato a una targa, indirizzo o numero sbagliato) apri la scheda e tocca «C\'è un problema con questo posto?».', c: { 'non c e piu': 4, 'non esiste piu': 4, sbagliat: 3, errat: 3, 'e stato tolto': 4, spostat: 2, cancellat: 2, 'segnalare un errore': 4, 'no longer there': 4, 'gone': 2, wrong: 3, 'nicht mehr da': 4, falsch: 3 } },
+    { id: 'problema', t: 'Un posto non c\'è più o è sbagliato', r: 'Quando sei sul posto, la scheda ti chiede se lo stallo c\'è o non c\'è più. Per altri errori (è in un altro punto, è riservato a una targa, indirizzo o numero sbagliato) apri la scheda e tocca «C\'è un problema?».', c: { 'non c e piu': 4, 'non esiste piu': 4, sbagliat: 3, errat: 3, 'e stato tolto': 4, spostat: 2, cancellat: 2, 'segnalare un errore': 4, 'no longer there': 4, 'gone': 2, wrong: 3, 'nicht mehr da': 4, falsch: 3 } },
     { id: 'regole', t: 'Strisce blu, disco orario e ZTL', r: 'Con il contrassegno sosti gratis sulle strisce blu (art. 188 del Codice della strada); parcheggi privati in struttura, aeroporti e stazioni possono avere regole proprie. Nelle zone a disco orario non hai limiti di tempo. Nelle ZTL puoi circolare, ma di solito va comunicata prima la targa al Comune.', c: { 'strisce blu': 5, 'disco orario': 5, ztl: 5, pagare: 2, gratis: 1, ticket: 2, parchimetro: 4, 'quanto posso restare': 4, 'blue lines': 5, 'pay': 2, 'parking meter': 4, 'blaue zone': 5, parkuhr: 4, bezahlen: 2, regol: 2, rules: 2, regeln: 2 }, a: ['regole0', 'Regole della sosta', 'shield'] },
     { id: 'targa', t: 'Posti con un numero o una targa', r: 'Uno stallo con un numero o una targa è personalizzato: lo può usare solo la persona a cui è assegnato. Per questo non li mostriamo sulla mappa.', c: { targa: 4, personalizzat: 4, 'con il numero': 2, 'con un numero': 2, 'licence plate': 4, 'license plate': 4, kennzeichen: 4 } },
     { id: 'account', t: 'Serve un account?', r: 'No, è facoltativo: senza account l\'app funziona in tutto. Con un account ritrovi i tuoi posti su ogni telefono, ricevi l\'avviso prima che scada il contrassegno e segui le tue segnalazioni.', c: { account: 3, registr: 3, accedere: 2, login: 3, password: 3, iscriver: 3, 'sign up': 3, konto: 3, anmeld: 3 } },

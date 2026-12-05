@@ -106,6 +106,9 @@ body>.maplibregl-ctrl-bottom-right{position:fixed;z-index:12}
 #c-sub{font-size:1rem;margin-top:-8px}
 .badges{display:flex;flex-wrap:wrap;gap:8px}
 .badges .badge{min-height:32px;padding:0 12px;font-size:0.875rem}
+.badge.tocca{position:relative;border:0;font-family:inherit;cursor:pointer}
+.badge.tocca::before{content:'';position:absolute;inset:-6px -4px}
+.c-piede{display:flex;justify-content:space-between;gap:4px 16px;flex-wrap:wrap}
 #c-note{margin:0;font-size:0.9375rem}
 #c-dove{display:flex;gap:10px;align-items:flex-start;background:var(--soft);border-radius:16px;padding:12px 14px;color:var(--blu-t);font-weight:600}
 #c-dove[hidden]{display:none}
