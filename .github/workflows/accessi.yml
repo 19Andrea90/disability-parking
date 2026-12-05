@@ -1,0 +1,24 @@
+name: Analisi accessi
+
+# Riepilogo degli accessi ai dati degli stalli negli ultimi 30 giorni (tools/accessi.py): serve a capire se qualcuno
+# sta copiando i dati. Sola lettura; gli indirizzi IP sono mascherati. Si lancia a mano.
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  accessi:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: sostabile
+      - name: Riepilogo
+        env:
+          SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
+          SB_NOCACHE: 1
+        run: python3 -u tools/accessi.py
