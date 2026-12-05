@@ -506,6 +506,45 @@
    "note": "Dato ufficiale (Comune, dicembre 2026; rilievo della Polizia Locale) · posizione rilevata sul posto",
    "stato": "ufficiale",
    "fonte": "opendata"
+  },
+  {
+   "osm_id": "opendata:brugnera:40",
+   "lat": 45.8915561,
+   "lon": 12.5583616,
+   "tipo": "generico",
+   "posti": 1,
+   "indirizzo": "Via Borgo Nuovo",
+   "comune": "Brugnera",
+   "dove": "Dietro la pizzeria Jolly Pizza",
+   "note": "Dato ufficiale (Comune, dicembre 2026; rilievo della Polizia Locale) · posizione approssimata sulla via: da verificare",
+   "stato": "proposto",
+   "fonte": "opendata"
+  },
+  {
+   "osm_id": "opendata:brugnera:41",
+   "lat": 45.8921,
+   "lon": 12.5585,
+   "tipo": "generico",
+   "posti": 1,
+   "indirizzo": "Via Borgo Nuovo",
+   "comune": "Brugnera",
+   "dove": "All'ingresso della via da Via Puia",
+   "note": "Dato ufficiale (Comune, dicembre 2026; rilievo della Polizia Locale) · posizione approssimata sulla via: da verificare",
+   "stato": "proposto",
+   "fonte": "opendata"
+  },
+  {
+   "osm_id": "opendata:brugnera:42",
+   "lat": 45.8935508,
+   "lon": 12.5476376,
+   "tipo": "generico",
+   "posti": 2,
+   "indirizzo": "Via Antonio Gramsci",
+   "comune": "Brugnera",
+   "dove": null,
+   "note": "Dato ufficiale (Comune, dicembre 2026; rilievo della Polizia Locale) · posizione approssimata sulla via: da verificare",
+   "stato": "proposto",
+   "fonte": "opendata"
   }
  ],
  "senza_posizione": []
