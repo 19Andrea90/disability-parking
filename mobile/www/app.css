@@ -416,6 +416,9 @@ button.handle::after{content:"";position:absolute;left:50%;top:10px;width:44px;h
 .dlg p.aiuto{background:var(--soft);border-radius:14px;padding:10px 12px;color:inherit}
 .dlg .chk{display:flex;align-items:center;gap:10px;min-height:44px;font-size:1rem;color:var(--muted);cursor:pointer}
 .dlg .chk input{width:22px;height:22px;flex:none;accent-color:var(--blu)}
+.sn-ic{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;color:#fff}.sn-ic.ok{background:#1c7c3e}.sn-ic.no{background:#b3261e}.sn-ic .ic{width:28px;height:28px}
+.sn-posto{background:var(--soft);border-radius:14px;padding:10px 12px;display:flex;flex-direction:column;gap:2px}.sn-posto span{color:var(--muted);font-size:0.9375rem}
+.sn-ok{color:#1c7c3e}.sn-no{color:var(--rosso)}
 
 .testo a{color:var(--blu-t);font-weight:700;text-decoration:underline;text-underline-offset:3px;word-break:break-word}
 

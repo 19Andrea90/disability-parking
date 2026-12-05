@@ -790,8 +790,8 @@
   // tasto Indietro del telefono: chiude la scheda; sulla mappa mette l'app in secondo piano
   (function () {
     const cap = window.Capacitor, App = cap && cap.isNativePlatform && cap.isNativePlatform() && cap.Plugins && cap.Plugins.App;
-    if (App) App.addListener('backButton', () => { if (!$('#aggiorna').hidden || !$('#welcome').hidden) App.exitApp(); else if (!$('#velo-conf').hidden) $('#vc-no').click(); else if (!$('#as-cron').hidden) cronChiudi(); else if (!$('#velo-ind').hidden) chiudiAvvisoInd(); else if (!$('#velo-luogo').hidden) $('#velo-luogo').hidden = true; else if (!$('#regole').hidden) $('#regole').hidden = true; else if (!$('#contrib').hidden) $('#contrib').hidden = true; else if (!$('#zone').hidden) $('#zone').hidden = true; else if (!$('#assist').hidden) $('#assist').hidden = true; else if (!$('#velo-n').hidden) $('#vn-no').click(); else if (!$('#velo-nav').hidden) $('#vnv-no').click(); else if (probAperto()) probChiudi(); else if (fgStato) fgChiudi(); else if (!$('#nuova').hidden) $('#nuova').hidden = true; else if (!$('#elimina').hidden) $('#elimina').hidden = true; else if (!$('#dati').hidden) $('#dati').hidden = true; else if (!$('#fonti').hidden) $('#fonti').hidden = true; else if (!$('#segn').hidden) $('#segn').hidden = true; else if (!$('#sugg').hidden) $('#sugg').hidden = true; else if (!$('#regole').hidden) $('#regole').hidden = true; else if (!$('#altro').hidden) chiudiAltro(); else if (!$('#voto').hidden) $('#voto').hidden = true; else if (!$('#profilo').hidden) $('#profilo').hidden = true; else if (!$('#search').hidden) { if (catAperta) inizio(); else chiudiRicerca(); } else if (!$('#account').hidden) chiudiAccount(); else if (!$('#menu').hidden) $('#menu').hidden = true; else if (selId) chiudiScheda(true); else if (aggiungo) chiudiAggiungi(); else if (dest) chiudiDest(); else if (App.minimizeApp) App.minimizeApp(); else App.exitApp(); });
-    else window.addEventListener('keydown', (e) => { if (e.key === 'Escape') { if (!$('#velo-conf').hidden) $('#vc-no').click(); else if (!$('#as-cron').hidden) cronChiudi(); else if (!$('#velo-luogo').hidden) $('#velo-luogo').hidden = true; else if (!$('#velo-ind').hidden) chiudiAvvisoInd(); else if (probAperto()) probChiudi(); else if (fgStato) fgChiudi(); else chiudiScheda(true); } });
+    if (App) App.addListener('backButton', () => { if (!$('#aggiorna').hidden || !$('#welcome').hidden) App.exitApp(); else if (!$('#velo-conf').hidden) $('#vc-no').click(); else if (!$('#velo-segn').hidden) $('#velo-segn').hidden = true; else if (!$('#as-cron').hidden) cronChiudi(); else if (!$('#velo-ind').hidden) chiudiAvvisoInd(); else if (!$('#velo-luogo').hidden) $('#velo-luogo').hidden = true; else if (!$('#regole').hidden) $('#regole').hidden = true; else if (!$('#contrib').hidden) $('#contrib').hidden = true; else if (!$('#zone').hidden) $('#zone').hidden = true; else if (!$('#assist').hidden) $('#assist').hidden = true; else if (!$('#velo-n').hidden) $('#vn-no').click(); else if (!$('#velo-nav').hidden) $('#vnv-no').click(); else if (probAperto()) probChiudi(); else if (fgStato) fgChiudi(); else if (!$('#nuova').hidden) $('#nuova').hidden = true; else if (!$('#elimina').hidden) $('#elimina').hidden = true; else if (!$('#dati').hidden) $('#dati').hidden = true; else if (!$('#fonti').hidden) $('#fonti').hidden = true; else if (!$('#segn').hidden) $('#segn').hidden = true; else if (!$('#sugg').hidden) $('#sugg').hidden = true; else if (!$('#regole').hidden) $('#regole').hidden = true; else if (!$('#altro').hidden) chiudiAltro(); else if (!$('#voto').hidden) $('#voto').hidden = true; else if (!$('#profilo').hidden) $('#profilo').hidden = true; else if (!$('#search').hidden) { if (catAperta) inizio(); else chiudiRicerca(); } else if (!$('#account').hidden) chiudiAccount(); else if (!$('#menu').hidden) $('#menu').hidden = true; else if (selId) chiudiScheda(true); else if (aggiungo) chiudiAggiungi(); else if (dest) chiudiDest(); else if (App.minimizeApp) App.minimizeApp(); else App.exitApp(); });
+    else window.addEventListener('keydown', (e) => { if (e.key === 'Escape') { if (!$('#velo-conf').hidden) $('#vc-no').click(); else if (!$('#velo-segn').hidden) $('#velo-segn').hidden = true; else if (!$('#as-cron').hidden) cronChiudi(); else if (!$('#velo-luogo').hidden) $('#velo-luogo').hidden = true; else if (!$('#velo-ind').hidden) chiudiAvvisoInd(); else if (probAperto()) probChiudi(); else if (fgStato) fgChiudi(); else chiudiScheda(true); } });
   })();
   $('#c-close').onclick = () => chiudiScheda(false);
   $('#c-nav').onclick = () => naviga(stalli.get(selId));
@@ -1688,6 +1688,7 @@
       if (!r.ok) throw new Error('invio ' + r.status);
       if (rec.tipo !== 'personalizzato') stalli.set(rec.id, { id: rec.id, lat: rec.lat, lon: rec.lon, tipo: rec.tipo, posti: rec.posti, nome: null, indirizzo: rec.indirizzo, comune: rec.comune, note: null, coperto: false, stato: 'proposto', fonte: 'utente', conferme_esiste: 0, conferme_non_esiste: 0, ultima_conferma: null });
       const oggi = new Date().toISOString().slice(0, 10), fatti = ls.get('dp.segnalati', {}); ls.set('dp.segnalati', { [oggi]: (fatti[oggi] || 0) + 1 });
+      ls.set('dp.segnStati', Object.assign(ls.get('dp.segnStati', {}) || {}, { [rec.id]: 'proposto' })); // l'app controllerà se viene approvata (vedi controllaSegnalazioni)
       traccia('segnala', { comune: nuovo.comune || null, dettaglio: nuovo.tipo });
       chiudiAggiungi(); disegna(); toast(nuovo.tipo === 'personalizzato' ? 'Grazie! Posto registrato.' : 'Grazie! Il posto è in mappa come "da verificare".', 3500);
     } catch (err) { toast('Non sono riuscito a inviare la segnalazione. Controlla la connessione e riprova.', 4500); }
@@ -2448,6 +2449,53 @@
   }
   $('#g-back').onclick = () => { $('#segn').hidden = true; };
   $('#g-body').addEventListener('click', (e) => { if (e.target.closest('[data-v=segnala]')) { $('#segn').hidden = true; $('#menu').hidden = true; apriAggiungi(); } });
+
+  // ---------- novità sulle segnalazioni: all'apertura, un avviso quando una segnalazione in attesa è stata approvata o no ----------
+  // Niente push e niente permessi: si confronta lo stato di oggi con l'ultimo visto su questo telefono (dp.segnStati = { id: stato }).
+  // La richiesta parte solo se ci sono segnalazioni in attesa (o la prima volta, per fare la fotografia iniziale) e al massimo ogni 3 ore.
+  let segnNov = [];
+  async function controllaSegnalazioni() {
+    if (!navigator.onLine || !$('#welcome').hidden || !$('#aggiorna').hidden || document.querySelector('.velo:not([hidden])') || document.querySelector('.page:not([hidden])') || !$('#card').hidden || !$('#add').hidden || !$('#search').hidden || fgStato) return;
+    const visti = ls.get('dp.segnStati', null);
+    if (visti && !Object.values(visti).includes('proposto')) return;
+    if (Date.now() - ls.get('dp.segnCtl', 0) < 3 * 3600e3) return;
+    let v;
+    try {
+      const r = await fetch(CFG.SB + '/rest/v1/rpc/mie_segnalazioni', { method: 'POST', headers: { apikey: CFG.KEY, Authorization: 'Bearer ' + CFG.KEY, 'Content-Type': 'application/json' }, body: JSON.stringify({ p_device: dispositivi() }) });
+      if (!r.ok) return; v = await r.json();
+    } catch (e) { return; }
+    ls.set('dp.segnCtl', Date.now());
+    const ora = {}, nov = [];
+    v.forEach((x) => { ora[x.id] = x.stato; if (visti && visti[x.id] === 'proposto' && x.stato !== 'proposto') nov.push(x); });
+    ls.set('dp.segnStati', ora);
+    if (nov.length) mostraNovita(nov);
+  }
+  function mostraNovita(nov) {
+    segnNov = nov; const ok = (x) => x.stato === 'verificato' || x.stato === 'ufficiale';
+    const quando = (x) => { const g = new Date(x.created_at); return LINGUA === 'it' ? `${g.getDate()} ${MESI[g.getMonth()]}` : g.toLocaleDateString(LOCALE, { day: 'numeric', month: 'long' }); };
+    const tondo = (si) => `<span class="sn-ic ${si ? 'ok' : 'no'}" aria-hidden="true">${icon(si ? 'check' : 'x')}</span>`;
+    const posto = (x, sub) => `<div class="sn-posto"><b translate="no">${esc(x.indirizzo || 'Posto riservato')}</b><span>${sub}</span></div>`;
+    let h;
+    if (nov.length === 1) {
+      const x = nov[0], sub = `${x.comune ? `<span translate="no">${esc(x.comune)}</span> · ` : ''}<span>segnalata il ${quando(x)}</span>`;
+      h = ok(x)
+        ? `${tondo(true)}<h2 id="sn-h" tabindex="-1">La tua segnalazione è sulla mappa</h2>${posto(x, sub)}<p>L'abbiamo controllata e approvata. Grazie: da oggi aiuta chi cerca un posto qui.</p><button class="bp" data-sn="vedi">Vedi il posto</button><button class="bl" data-sn="chiudi">Chiudi</button>`
+        : `${tondo(false)}<h2 id="sn-h" tabindex="-1">Segnalazione non approvata</h2>${posto(x, sub)}${x.motivo_rifiuto ? `<p class="aiuto"><b>Motivo:</b> <span translate="no">${esc(x.motivo_rifiuto)}</span></p>` : ''}<p>Grazie comunque per l'aiuto.</p><button class="bp" data-sn="chiudi">Ho capito</button><button class="bl" data-sn="tutte">Le mie segnalazioni</button>`;
+    } else {
+      h = `${tondo(nov.some(ok))}<h2 id="sn-h" tabindex="-1">Novità sulle tue segnalazioni</h2>${nov.slice(0, 5).map((x) => posto(x, `${x.comune ? `<span translate="no">${esc(x.comune)}</span> · ` : ''}<b class="${ok(x) ? 'sn-ok' : 'sn-no'}">${ok(x) ? 'approvata' : 'non approvata'}</b>`)).join('')}<button class="bp" data-sn="tutte">Le mie segnalazioni</button><button class="bl" data-sn="chiudi">Chiudi</button>`;
+    }
+    $('#sn-dlg').innerHTML = h; $('#velo-segn').hidden = false; $('#sn-h').focus({ preventScroll: true });
+    traccia('segn_novita', { dettaglio: nov.length === 1 ? (ok(nov[0]) ? 'approvata' : 'non_approvata') : 'piu' });
+  }
+  function chiudiNovita() { $('#velo-segn').hidden = true; }
+  $('#velo-segn').addEventListener('click', (e) => {
+    if (e.target.id === 'velo-segn') { chiudiNovita(); return; }
+    const b = e.target.closest('[data-sn]'); if (!b) return; chiudiNovita();
+    if (b.dataset.sn === 'vedi' && segnNov[0]) apriSalvato(segnNov[0].id);
+    else if (b.dataset.sn === 'tutte') apriSegnalazioni();
+  });
+  setTimeout(controllaSegnalazioni, 6000);
+  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') setTimeout(controllaSegnalazioni, 2500); });
 
   // ---------- consiglia l'app e invito a lasciare una recensione su Play ----------
   async function consiglia() {
