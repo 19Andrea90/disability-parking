@@ -1,0 +1,380 @@
+{
+ "1": {
+  "lat": 45.907768,
+  "lon": 12.539763,
+  "tipo": null,
+  "score": null,
+  "comune": "Brugnera",
+  "via": "Via Ungaresca",
+  "civico": null
+ },
+ "2": {
+  "lat": 45.899666,
+  "lon": 12.537938,
+  "tipo": null,
+  "score": null,
+  "comune": "Brugnera",
+  "via": "Via Dante Alighieri",
+  "civico": "2G"
+ },
+ "3": {
+  "lat": 45.899029,
+  "lon": 12.538007,
+  "tipo": null,
+  "score": null,
+  "comune": "Brugnera",
+  "via": "Via Santissima Trinità",
+  "civico": "103"
+ },
+ "4": {
+  "lat": 45.899178,
+  "lon": 12.535294,
+  "tipo": null,
+  "score": null,
+  "comune": "Brugnera",
+  "via": "Via Giovanni Giolitti",
+  "civico": "13"
+ },
+ "5": {
+  "lat": 45.899178,
+  "lon": 12.535294,
+  "tipo": null,
+  "score": null,
+  "comune": "Brugnera",
+  "via": "Via Giovanni Giolitti",
+  "civico": "13"
+ },
+ "6": {
+  "lat": 45.888706,
+  "lon": 12.528603,
+  "tipo": null,
+  "score": null,
+  "comune": "Brugnera",
+  "via": "Via Villa Varda di San Cassiano",
+  "civico": "9"
+ },
+ "7": {
+  "lat": 45.877541,
+  "lon": 12.538253,
+  "tipo": null,
+  "score": null,
+  "comune": "Brugnera",
+  "via": "Via Borgo Milani",
+  "civico": "11"
+ },
+ "8": {
+  "lat": 45.877422,
+  "lon": 12.538676,
+  "tipo": null,
+  "score": null,
+  "comune": "Brugnera",
+  "via": "Via San Giuseppe",
+  "civico": "12"
+ },
+ "9": {
+  "lat": 45.875519,
+  "lon": 12.541632,
+  "tipo": null,
+  "score": null,
+  "comune": "Brugnera",
+  "via": "Via Rovere",
+  "civico": null
+ },
+ "10": {
+  "lat": 45.875263,
+  "lon": 12.542013,
+  "tipo": null,
+  "score": null,
+  "comune": "Brugnera",
+  "via": "Via Rovere",
+  "civico": null
+ },
+ "11": {
+  "lat": 45.894764,
+  "lon": 12.546088,
+  "tipo": null,
+  "score": null,
+  "comune": "Brugnera",
+  "via": "Via San Michele",
+  "civico": "3"
+ },
+ "12": {
+  "lat": 45.894932,
+  "lon": 12.555368,
+  "tipo": null,
+  "score": null,
+  "comune": "Brugnera",
+  "via": "Via Iginio Santarossa",
+  "civico": "17"
+ },
+ "13": {
+  "lat": 45.895218,
+  "lon": 12.555749,
+  "tipo": null,
+  "score": null,
+  "comune": "Brugnera",
+  "via": "Via 4 Novembre",
+  "civico": "14"
+ },
+ "14": {
+  "lat": 45.895565,
+  "lon": 12.555845,
+  "tipo": null,
+  "score": null,
+  "comune": "Brugnera",
+  "via": "Via 4 Novembre",
+  "civico": "7"
+ },
+ "15": {
+  "lat": 45.897087,
+  "lon": 12.556059,
+  "tipo": null,
+  "score": null,
+  "comune": "Brugnera",
+  "via": "Via 4 Novembre",
+  "civico": "28"
+ },
+ "16": {
+  "lat": 45.900379,
+  "lon": 12.5326,
+  "tipo": null,
+  "score": null,
+  "comune": "Brugnera",
+  "via": "Via Santissima Trinità",
+  "civico": "102"
+ },
+ "17": {
+  "lat": 45.900841,
+  "lon": 12.531057,
+  "tipo": null,
+  "score": null,
+  "comune": "Brugnera",
+  "via": "Via della Fratta",
+  "civico": "4"
+ },
+ "18": {
+  "lat": 45.903378,
+  "lon": 12.526181,
+  "tipo": null,
+  "score": null,
+  "comune": "Brugnera",
+  "via": "Via San Giacomo",
+  "civico": "12"
+ },
+ "19": {
+  "lat": 45.900902,
+  "lon": 12.525698,
+  "tipo": null,
+  "score": null,
+  "comune": "Brugnera",
+  "via": "Piazza Caduti di Guerra",
+  "civico": "1"
+ },
+ "20": {
+  "lat": 45.900284,
+  "lon": 12.524624,
+  "tipo": null,
+  "score": null,
+  "comune": "Brugnera",
+  "via": "Piazza Roma",
+  "civico": "7"
+ },
+ "21": {
+  "lat": 45.900101,
+  "lon": 12.528569,
+  "tipo": null,
+  "score": null,
+  "comune": "Brugnera",
+  "via": "Via della Fratta",
+  "civico": "27"
+ },
+ "22": {
+  "lat": 45.90099,
+  "lon": 12.531421,
+  "tipo": null,
+  "score": null,
+  "comune": "Brugnera",
+  "via": "Via Santissima Trinità",
+  "civico": "43"
+ },
+ "23": {
+  "lat": 45.903191,
+  "lon": 12.531864,
+  "tipo": null,
+  "score": null,
+  "comune": "Brugnera",
+  "via": "Via Galileo Galilei",
+  "civico": "5"
+ },
+ "24": {
+  "lat": 45.903019,
+  "lon": 12.532412,
+  "tipo": null,
+  "score": null,
+  "comune": "Brugnera",
+  "via": "Via Galileo Galilei",
+  "civico": "24"
+ },
+ "25": {
+  "lat": 45.903831,
+  "lon": 12.532184,
+  "tipo": null,
+  "score": null,
+  "comune": "Brugnera",
+  "via": "Via Enrico Fermi",
+  "civico": "4"
+ },
+ "26": {
+  "lat": 45.908207,
+  "lon": 12.537014,
+  "tipo": null,
+  "score": null,
+  "comune": "Brugnera",
+  "via": "Via del Mas",
+  "civico": "39"
+ },
+ "27": {
+  "lat": 45.905018,
+  "lon": 12.531343,
+  "tipo": null,
+  "score": null,
+  "comune": "Brugnera",
+  "via": "Via Ettore Majorana",
+  "civico": "17"
+ },
+ "28": {
+  "lat": 45.904991,
+  "lon": 12.529766,
+  "tipo": null,
+  "score": null,
+  "comune": "Brugnera",
+  "via": "Via Antonio Meucci",
+  "civico": "6"
+ },
+ "29": {
+  "lat": 45.921974,
+  "lon": 12.567657,
+  "tipo": null,
+  "score": null,
+  "comune": "Brugnera",
+  "via": "Via Celestino Conedera",
+  "civico": null
+ },
+ "30": {
+  "lat": 45.923542,
+  "lon": 12.566416,
+  "tipo": null,
+  "score": null,
+  "comune": "Brugnera",
+  "via": "Via dei Carpini",
+  "civico": "1"
+ },
+ "31": {
+  "lat": 45.923965,
+  "lon": 12.571395,
+  "tipo": null,
+  "score": null,
+  "comune": "Brugnera",
+  "via": "Via Aldo Moro",
+  "civico": "3/1"
+ },
+ "32": {
+  "lat": 45.924698,
+  "lon": 12.569942,
+  "tipo": null,
+  "score": null,
+  "comune": "Brugnera",
+  "via": "Via Alcide De Gasperi",
+  "civico": "1"
+ },
+ "33": {
+  "lat": 45.9231,
+  "lon": 12.572775,
+  "tipo": null,
+  "score": null,
+  "comune": "Brugnera",
+  "via": "Via Santa Margherita",
+  "civico": "21"
+ },
+ "34": {
+  "lat": 45.92683,
+  "lon": 12.572956,
+  "tipo": null,
+  "score": null,
+  "comune": "Brugnera",
+  "via": "Via dei Frassini",
+  "civico": "23"
+ },
+ "35": {
+  "lat": 45.927261,
+  "lon": 12.575111,
+  "tipo": null,
+  "score": null,
+  "comune": "Brugnera",
+  "via": "Via dei Lecci",
+  "civico": "29"
+ },
+ "36": {
+  "lat": 45.925579,
+  "lon": 12.571417,
+  "tipo": null,
+  "score": null,
+  "comune": "Brugnera",
+  "via": "Via Aldo Moro",
+  "civico": "26"
+ },
+ "37": {
+  "lat": 45.921185,
+  "lon": 12.576311,
+  "tipo": null,
+  "score": null,
+  "comune": "Brugnera",
+  "via": "Via Prata",
+  "civico": "1"
+ },
+ "38": {
+  "lat": 45.892204,
+  "lon": 12.558709,
+  "tipo": null,
+  "score": null,
+  "comune": "Brugnera",
+  "via": "Via Puia",
+  "civico": "2B"
+ },
+ "39": {
+  "lat": 45.887814,
+  "lon": 12.5528,
+  "tipo": null,
+  "score": null,
+  "comune": "Brugnera",
+  "via": "Viale Livenza",
+  "civico": null
+ },
+ "40": {
+  "lat": 45.891556,
+  "lon": 12.558362,
+  "tipo": null,
+  "score": null,
+  "comune": "Brugnera",
+  "via": "Via Borgo Nuovo",
+  "civico": "30"
+ },
+ "41": {
+  "lat": 45.892204,
+  "lon": 12.558709,
+  "tipo": null,
+  "score": null,
+  "comune": "Brugnera",
+  "via": "Via Puia",
+  "civico": "2B"
+ },
+ "42": {
+  "lat": 45.893536,
+  "lon": 12.547589,
+  "tipo": null,
+  "score": null,
+  "comune": "Brugnera",
+  "via": "Via Antonio Gramsci",
+  "civico": "18"
+ }
+}
