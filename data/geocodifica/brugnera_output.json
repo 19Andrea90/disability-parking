@@ -1,0 +1,29 @@
+{
+ "gramsci": {
+  "lat": 45.8935508,
+  "lon": 12.5476376,
+  "tipo": "Street",
+  "score": 12.441693306,
+  "comune": "Brugnera",
+  "via": "Via Antonio Gramsci",
+  "civico": null
+ },
+ "borgonuovo": {
+  "lat": 45.8915561,
+  "lon": 12.5583616,
+  "tipo": "Street",
+  "score": 12.3764762878,
+  "comune": "Brugnera",
+  "via": "Via Borgo Nuovo",
+  "civico": null
+ },
+ "puia": {
+  "lat": 45.8865149,
+  "lon": 12.5610893,
+  "tipo": "Street",
+  "score": 10.22519207,
+  "comune": "Brugnera",
+  "via": "Via Puia",
+  "civico": null
+ }
+}
