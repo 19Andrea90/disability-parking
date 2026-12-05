@@ -1071,6 +1071,8 @@
 
   function ensureCmap() {
     if (cmap) return; cmap = L.map('cmap').setView([C.HOME.lat, C.HOME.lon], 18);
+    // Sul telefono trascinare il pin con il dito è difficile (si sposta la mappa o la pagina): in «Riposiziona» il pin resta al centro e si muove la mappa sotto.
+    cmap.on('move', () => { if (qRip && TOCCO && cmarker) cmarker.setLatLng(cmap.getCenter()); });
     cBase = baseCtl(cmap, mkBases(), $('#c-bases'), 'cbase', 'esri');
     $('#c-bases').addEventListener('change', () => { cBaseUser = true; });
   }
@@ -1143,6 +1145,7 @@
     })) qFatto(az === 'sposta' ? 'Posto spostato.' : az === 'rimuovi' ? 'Posto rimosso dalla mappa.' : az === 'dubbio' ? 'Posto rimesso tra i da verificare.' : az === 'scarta' ? 'Scartato.' : 'Segnato come risolto.');
   }
   function qActs() {
+    $('#q-mapbox').classList.toggle('rip', qRip);
     if (qTab === 'problemi') {
       const prop = qSel && qSel.lat != null && qSel.lon != null;
       $('#q-acts').innerHTML = `<button class="btn ap" data-act="p-sposta" ${prop ? '' : 'disabled title="L\'utente non ha indicato un punto"'}>📍 Sposta qui</button><button class="btn danger" data-act="p-rimuovi">Rimuovi il posto</button><button class="btn" data-act="p-dubbio" title="Il posto resta in mappa con il simbolo vuoto: decidono le prossime conferme">Rimetti da verificare</button><a class="btn" style="display:inline-flex;align-items:center;text-decoration:none" href="#/mappa?id=${qSel ? qSel.stallo_id : ''}">Correggi dati</a><button class="btn" data-act="p-risolto">✓ Segna risolto</button><button class="btn" data-act="p-scarta">Scarta</button><button class="btn" data-act="skip">Salta › <kbd>→</kbd></button>`; return;
@@ -1156,12 +1159,13 @@
     }
     $('#q-acts').innerHTML = h;
   }
+  const TOCCO = !!(window.matchMedia && window.matchMedia('(pointer:coarse)').matches);
   const flash = (t) => { $('#q-msg').textContent = t || ''; };
   $('#q-acts').addEventListener('click', (e) => {
     const b = e.target.closest('[data-act]'); if (!b || !qSel || qBusy) return; const a = b.dataset.act;
     if (a.startsWith('p-')) qProb(a.slice(2)); else if (a === 'ok') qOk(null); else if (a === 'no') qNo(); else if (a === 'skip') qSkip(); else if (a === 'reset') qReset();
-    else if (a === 'rip') { qRip = true; cmarker.dragging.enable(); cmap.setView([qSel.lat, qSel.lon], 20); qActs(); flash('Trascina il pin nel punto giusto (puoi cambiare la vista della mappa), poi premi "Salva posizione e approva".'); const m = $('#cmap'); if (m) m.scrollIntoView({ block: 'nearest' }); }
-    else if (a === 'ripno') { qRip = false; cmarker.dragging.disable(); cmarker.setLatLng([qSel.lat, qSel.lon]); qActs(); flash(''); }
+    else if (a === 'rip') { qRip = true; if (!TOCCO) cmarker.dragging.enable(); qActs(); cmap.invalidateSize(); cmap.setView([qSel.lat, qSel.lon], 20, { animate: false }); flash(TOCCO ? 'Sposta la mappa finché il pin è sul punto giusto, poi premi «Salva posizione e approva».' : 'Trascina il pin nel punto giusto (puoi cambiare la vista della mappa), poi premi "Salva posizione e approva".'); const m = $('#cmap'); if (m) m.scrollIntoView({ block: TOCCO ? 'center' : 'nearest' }); }
+    else if (a === 'ripno') { qRip = false; cmarker.dragging.disable(); cmarker.setLatLng([qSel.lat, qSel.lon]); qActs(); cmap.invalidateSize(); cmap.setView([qSel.lat, qSel.lon], 20, { animate: false }); flash(''); }
     else if (a === 'ripok') { const p = cmarker.getLatLng(); qOk([+p.lat.toFixed(6), +p.lng.toFixed(6)]); }
   });
   // scorciatoie: solo se il focus non è in un campo di testo

@@ -240,6 +240,8 @@ button.sf-riga:not(:disabled){cursor:pointer}button.sf-riga:hover,.sf-riga.on{ba
   .mbody .edit{overflow:visible}
   .queue,.two-col,.st-cols{grid-template-columns:1fr}
   .q-list{max-height:none}.q-det{position:static}
+  #q-mapbox.rip #cmap{height:58vh;min-height:320px}
+  .q-det:has(#q-mapbox.rip) #q-info{order:2}
   .ph h2{font-size:21px}
   .msearch{flex-basis:100%}
 }
@@ -422,6 +424,6 @@ button.sf-riga:not(:disabled){cursor:pointer}button.sf-riga:hover,.sf-riga.on{ba
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
 <script src="config.js?v=0.9.0"></script>
-<script src="admin.js?v=0.15.0"></script>
+<script src="admin.js?v=0.15.1"></script>
 </body>
 </html>
