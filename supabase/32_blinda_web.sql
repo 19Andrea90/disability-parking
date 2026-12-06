@@ -97,7 +97,7 @@ begin
 end $$;
 revoke all on function public._limite_dati(integer) from public, anon, authenticated;
 
--- app_config(): come nel file 24, ma il modo "web" viene comunicato come "obbliga" (l'app web chiede il passo prima dei dati;
+-- app_config(): come nel file 28 (con assistente_ai), ma il modo "web" viene comunicato come "obbliga" (l'app web chiede il passo prima dei dati;
 -- l'app Android ignora questo valore).
 create or replace function public.app_config()
 returns jsonb
@@ -107,7 +107,8 @@ language sql stable security definer set search_path = public, pg_temp as $$
     'messaggio', coalesce((select valore from public.app_config_valori where chiave = 'messaggio'), 'null'::jsonb),
     'chiave_esri', coalesce((select valore from public.app_config_valori where chiave = 'chiave_esri'), 'null'::jsonb),
     'anti_bot_modo', coalesce((select to_jsonb(case when valore ->> 'modo' = 'web' then 'obbliga' else valore ->> 'modo' end)
-                               from public.app_config_valori where chiave = 'anti_bot'), '"spento"'::jsonb))
+                               from public.app_config_valori where chiave = 'anti_bot'), '"spento"'::jsonb),
+    'assistente_ai', coalesce((select valore from public.app_config_valori where chiave = 'assistente_ai'), 'false'::jsonb))
 $$;
 revoke all on function public.app_config() from public;
 grant execute on function public.app_config() to anon, authenticated;
