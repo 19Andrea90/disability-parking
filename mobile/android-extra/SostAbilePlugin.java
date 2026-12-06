@@ -17,6 +17,8 @@ import java.io.InputStream;
 import java.io.ByteArrayOutputStream;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
+import com.google.android.play.core.integrity.IntegrityManagerFactory;
+import com.google.android.play.core.integrity.StandardIntegrityManager;
 
 /**
  * Plugin Capacitor locale "SostAbile". Tre cose che il solo JavaScript non può fare:
@@ -27,6 +29,8 @@ import java.util.regex.Pattern;
  *    Se l'app è già aperta, lo stesso contenuto arriva come evento "intent" (addListener).
  *  - condividiFile({ nome, testo, tipo }): salva un file di testo nella cache dell'app e apre «Condividi» (Salva su Drive, File, email…).
  *      Serve a «Scarica i miei dati»: nella WebView di Android i download dal browser non funzionano.
+ *  - integrita({ progetto, hash }): chiede a Google Play un token Play Integrity (richiesta standard) legato a quell'hash -> { token }.
+ *      Il server lo fa verificare a Google e rilascia il «passo» anti-bot (supabase/functions/passo). progetto = numero del progetto Google Cloud.
  *  - risolviLink({ url }): segue i reindirizzamenti dei link corti di Google Maps (maps.app.goo.gl) per ricavare le coordinate -> { url: "<indirizzo finale>" }
  * Questo file è copiato nel progetto Android generato dai workflow (android.yml, play.yml): vedi mobile/android-extra/.
  */
@@ -147,6 +151,59 @@ public class SostAbilePlugin extends Plugin {
     private static boolean ammesso(URL u) {
         String h = u.getHost() == null ? "" : u.getHost().toLowerCase();
         return "https".equals(u.getProtocol()) && (h.equals("goo.gl") || h.endsWith(".goo.gl") || h.equals("g.co") || h.endsWith(".google.com") || h.endsWith(".google.it") || h.equals("google.com") || h.equals("google.it"));
+    }
+
+    private StandardIntegrityManager.StandardIntegrityTokenProvider fornitore = null;
+    private long fornitoreProgetto = 0;
+
+    @PluginMethod
+    public void integrita(final PluginCall call) {
+        final String hash = call.getString("hash");
+        long p = 0;
+        try { p = Long.parseLong(String.valueOf(call.getString("progetto"))); } catch (Throwable e) { p = 0; }
+        if (hash == null || p <= 0) {
+            call.reject("dati mancanti");
+            return;
+        }
+        final long progetto = p;
+        try {
+            if (fornitore != null && fornitoreProgetto == progetto) {
+                chiediIntegrita(call, hash, progetto, true);
+                return;
+            }
+            StandardIntegrityManager m = IntegrityManagerFactory.createStandard(getContext().getApplicationContext());
+            m.prepareIntegrityToken(StandardIntegrityManager.PrepareIntegrityTokenRequest.builder().setCloudProjectNumber(progetto).build())
+                .addOnSuccessListener(tp -> {
+                    fornitore = tp;
+                    fornitoreProgetto = progetto;
+                    chiediIntegrita(call, hash, progetto, false);
+                })
+                .addOnFailureListener(e -> call.reject("integrita: " + e.getClass().getSimpleName()));
+        } catch (Throwable e) {
+            call.reject("integrita: " + e.getClass().getSimpleName());
+        }
+    }
+
+    /** Chiede il token al fornitore già preparato; se il fornitore è scaduto (riprova=true) lo si prepara di nuovo una volta. */
+    private void chiediIntegrita(final PluginCall call, final String hash, final long progetto, final boolean riprova) {
+        try {
+            fornitore.request(StandardIntegrityManager.StandardIntegrityTokenRequest.builder().setRequestHash(hash).build())
+                .addOnSuccessListener(t -> {
+                    JSObject o = new JSObject();
+                    o.put("token", t.token());
+                    call.resolve(o);
+                })
+                .addOnFailureListener(e -> {
+                    if (riprova) {
+                        fornitore = null;
+                        integrita(call);
+                    } else {
+                        call.reject("integrita: " + e.getClass().getSimpleName());
+                    }
+                });
+        } catch (Throwable e) {
+            call.reject("integrita: " + e.getClass().getSimpleName());
+        }
     }
 
     @PluginMethod

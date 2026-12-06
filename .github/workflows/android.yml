@@ -65,6 +65,11 @@ jobs:
           cp android-extra/TestLabPlugin.java android-extra/SostAbilePlugin.java android-extra/MainActivity.java $d/
           grep -q 'registerPlugin(TestLabPlugin.class)' $d/MainActivity.java
           grep -q 'registerPlugin(SostAbilePlugin.class)' $d/MainActivity.java
+      - name: Libreria Play Integrity (verifica che l'app sia quella installata da Google Play; la usa SostAbilePlugin.integrita)
+        run: |
+          g=android/app/build.gradle
+          sed -i '0,/^dependencies {/s//dependencies {\n    implementation "com.google.android.play:integrity:1.4.0"/' $g
+          grep -q 'com.google.android.play:integrity' $g
       - name: Cartella della cache condivisibile (per «Scarica i miei dati»)
         run: |
           x=android/app/src/main/res/xml/file_paths.xml

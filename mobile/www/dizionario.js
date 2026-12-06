@@ -38,6 +38,7 @@ window.DP_DIZIONARIO = [
 [`Per trovarti serve il permesso alla posizione. Lo trovi nelle impostazioni del telefono.`, `To find you, the app needs location permission. You'll find it in your phone settings.`, `Um Sie zu finden, braucht die App die Standortberechtigung. Sie finden sie in den Einstellungen des Telefons.`],
 [`Sei offline: vedi solo i posti già caricati`, `You're offline: only spaces already loaded are shown`, `Sie sind offline: Es werden nur bereits geladene Parkplätze angezeigt`],
 [`Sei di nuovo online`, `You're back online`, `Sie sind wieder online`],
+[`Non riesco a verificare l'app. Aggiornala da Google Play e riprova.`, `I can't verify the app. Please update it from Google Play and try again.`, `Die App kann nicht geprüft werden. Bitte aktualisieren Sie sie über Google Play und versuchen Sie es erneut.`],
 [`Non riesco a verificare il dispositivo. Ricarica la pagina.`, `I can't verify this device. Please reload the page.`, `Das Gerät kann nicht geprüft werden. Bitte laden Sie die Seite neu.`],
 [`Troppe richieste in poco tempo. Riprova tra qualche minuto.`, `Too many requests in a short time. Try again in a few minutes.`, `Zu viele Anfragen in kurzer Zeit. Bitte versuchen Sie es in ein paar Minuten erneut.`],
 [`Non riesco a caricare i posti. Controlla la connessione.`, `I can't load the spaces. Check your connection.`, `Die Parkplätze können nicht geladen werden. Bitte prüfen Sie die Verbindung.`],

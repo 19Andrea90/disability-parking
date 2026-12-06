@@ -220,10 +220,23 @@
   // Passo anti-bot (DORMIENTE: con CFG.TURNSTILE vuota, su Android o con modo "spento" non cambia nulla, non carica nulla e non
   // aggiunge intestazioni). Quando il database è in "osserva" o "obbliga", il web dimostra di essere un browser vero con
   // Turnstile, la funzione Edge «passo» lo cambia in un passo (30 minuti) che si manda in x-dp-passo. Resta solo in memoria.
-  let passo = null, passoP = null, modoAB = null, tsScript = null;
+  // Nell'app Android la prova è un token Play Integrity (plugin SostAbile.integrita): Google conferma che l'app è quella installata da Play.
+  // Il modo per Android (anti_bot_android) e il numero del progetto Google Cloud (integrita_progetto) arrivano da app_config.
+  let passo = null, passoP = null, modoAB = null, tsScript = null, abProgetto = null;
   // modo letto dal database una volta per sessione: 'spento' | 'osserva' | 'obbliga' (errore = 'spento', si riprova alla prossima)
   const modoAntiBot = () => modoAB || (modoAB = fetch(`${CFG.SB}/rest/v1/rpc/app_config`, { method: 'POST', headers: Object.assign({ 'Content-Type': 'application/json' }, H), body: '{}' })
-    .then((r) => r.ok ? r.json() : null).then((c) => (c && (c.anti_bot_modo === 'osserva' || c.anti_bot_modo === 'obbliga')) ? c.anti_bot_modo : 'spento').catch(() => { modoAB = null; return 'spento'; }));
+    .then((r) => r.ok ? r.json() : null).then((c) => {
+      const m = c && (NATIVO() ? c.anti_bot_android : c.anti_bot_modo);
+      if (c && NATIVO()) { abProgetto = /^\d{6,20}$/.test(String(c.integrita_progetto || '')) ? String(c.integrita_progetto) : null; if (!abProgetto) return 'spento'; }
+      return (m === 'osserva' || m === 'obbliga') ? m : 'spento';
+    }).catch(() => { modoAB = null; return 'spento'; }));
+  async function provaIntegrita() { // token Play Integrity legato a un hash casuale; al massimo 20 secondi
+    const cap = window.Capacitor, pl = (cap.Plugins && cap.Plugins.SostAbile) || (cap.registerPlugin && cap.registerPlugin('SostAbile'));
+    const b = crypto.getRandomValues(new Uint8Array(32)), hash = btoa(String.fromCharCode.apply(null, b)).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+    const r = await Promise.race([pl.integrita({ progetto: abProgetto, hash }), new Promise((ok, ko) => setTimeout(() => ko(new Error('integrita')), 20000))]);
+    if (!r || !r.token) throw new Error('integrita');
+    return { origine: 'android', prova: r.token, hash };
+  }
   const caricaTurnstile = () => tsScript || (tsScript = new Promise((ok, ko) => {
     const el = document.createElement('script'); el.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit'; el.async = true;
     el.onload = () => ok(window.turnstile); el.onerror = () => { tsScript = null; ko(new Error('turnstile')); }; document.head.appendChild(el);
@@ -244,8 +257,8 @@
     if (passoP) return passoP;
     return passoP = (async () => {
       try {
-        const prova = await provaTurnstile();
-        const r = await fetch(CFG.PASSO_URL, { method: 'POST', headers: Object.assign({ 'Content-Type': 'application/json' }, H), body: JSON.stringify({ origine: 'web', prova }) });
+        const corpo = NATIVO() ? await provaIntegrita() : { origine: 'web', prova: await provaTurnstile() };
+        const r = await fetch(CFG.PASSO_URL, { method: 'POST', headers: Object.assign({ 'Content-Type': 'application/json' }, H), body: JSON.stringify(corpo) });
         if (!r.ok) throw new Error(r.status);
         const j = await r.json(); passo = { t: j.passo, scade: Date.parse(j.scade) || Date.now() + 25 * 60000 }; return passo.t;
       } catch (e) { passo = null; return null; } finally { passoP = null; }
@@ -254,7 +267,7 @@
   async function rpc(nome, args, signal) { // chiama una funzione del database; 429 = troppe richieste, non si ripete da soli
     const limite = () => Object.assign(new Error('429'), { status: 429 });
     if (Date.now() < pausa429) throw limite(); // già bloccati da poco: inutile insistere (si riprova da soli dopo 30 secondi, solo se l'utente muove la mappa)
-    const web = !!CFG.TURNSTILE && !NATIVO();
+    const web = NATIVO() ? !!CFG.PASSO_URL : !!CFG.TURNSTILE; // chi può chiedere un passo: il web con Turnstile, l'app Android con Play Integrity
     let modo = web ? await modoAntiBot() : 'spento', ab = modo !== 'spento';
     for (let giro = 0; ; giro++) {
       const h = Object.assign({ 'Content-Type': 'application/json' }, H);
@@ -266,7 +279,7 @@
       catch (e) { if (e.name !== 'AbortError') segnalaRete(true); throw e; } // senza rete: avviso fisso «Sei offline»
       segnalaRete(false);
       if (r.status === 401 && web && giro === 0) { if (!ab) { modoAB = null; modo = await modoAntiBot(); ab = modo !== 'spento'; } if (ab) continue; } // 401: il database ha acceso il controllo o il passo è scaduto, una sola ripetizione
-      if (r.status === 401 && ab) { toast('Non riesco a verificare il dispositivo. Ricarica la pagina.', 5000); throw Object.assign(new Error('401'), { status: 401, avvisato: true }); }
+      if (r.status === 401 && ab) { toast(NATIVO() ? 'Non riesco a verificare l\'app. Aggiornala da Google Play e riprova.' : 'Non riesco a verificare il dispositivo. Ricarica la pagina.', 5000); throw Object.assign(new Error('401'), { status: 401, avvisato: true }); }
       if (r.status === 429) { pausa429 = Date.now() + 30000; throw limite(); }
       if (!r.ok) throw Object.assign(new Error(r.status), { status: r.status });
       return r.json();

@@ -44,3 +44,16 @@ Finché Android non ha il suo passo, il modo `obbliga` **blocca l'app Android** 
 Limite noto: uno script può omettere `Origin` e passare per l'app Android; lo frenano solo i limiti per IP, finché non c'è Play Integrity. Se Turnstile non carica (blocco di rete, estensioni), sul web non si vedono posti: tenere d'occhio `accessi_dati.web_negati`.
 
 Avvisi: `tools/notifiche.py` manda un'email quando un indirizzo supera 400 richieste in un giorno, viene bloccato o accumula più di 50 rifiuti dal web (IP mascherato, un avviso per livello e per giorno). Dettaglio con il workflow «Analisi accessi».
+
+## Play Integrity per l'app Android (file 33, 6 dicembre 2026)
+L'app Android ottiene il passo con Play Integrity (richiesta standard): `SostAbilePlugin.integrita({progetto, hash})` chiede il token a Google Play, la funzione Edge `passo` (`origine: 'android'`) lo fa decifrare a Google con l'account di servizio del segreto `PLAY_INTEGRITY_SA` e rilascia il passo solo se l'app è `PLAY_RECOGNIZED`, il pacchetto è `it.disabilityparking.app`, il telefono ha un verdetto e la richiesta ha meno di 5 minuti.
+
+Per accenderlo servono, nell'ordine:
+1. Play Console → Protetto con Play → API Play Integrity → collegare il progetto Google Cloud (l'API si abilita da sola).
+2. Nel progetto Google Cloud: un account di servizio, con una chiave JSON. Non servono ruoli sul progetto: basta che l'API Play Integrity sia abilitata.
+3. Supabase → Edge Functions → Secrets: `PLAY_INTEGRITY_SA` = contenuto del file JSON. Poi nuovo deploy della funzione `passo`.
+4. `supabase/33_integrita_android.sql`, poi `update public.app_config_valori set valore = '{"modo":"web","android":"osserva","progetto":"<numero progetto>"}'::jsonb where chiave = 'anti_bot';`
+5. Una versione dell'app con il plugin (dalla 1.0.26). Controllo: `select origine, count(*) from public.passi where creato > now() - interval '1 day' group by 1;` deve mostrare righe `android`.
+6. Solo quando tutti hanno quella versione: `versione_minima_android` alzata e modo `obbliga`.
+
+L'APK di prova (android.yml) non è firmato da Play: riceve `UNRECOGNIZED_VERSION`, niente passo, e funziona solo finché il modo non è `obbliga`.
